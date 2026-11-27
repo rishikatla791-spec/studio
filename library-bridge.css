@@ -1,0 +1,127 @@
+/* Rishi's identity library bridge: makes the whole site-craft component library render in the Rishi's identity identity,
+ * without editing a single library file.
+ *
+ * HOW TO USE
+ *   Library pages link the older "dusk" token set, ../identity/rk-tokens.css. Replace that ONE link with these two,
+ *   in this order, after world.css / components.css and before the library CSS (fields.css, base.css, pages.css …):
+ *
+ *     <link rel="stylesheet" href="…/identity/rishi/tokens.css">
+ *     <link rel="stylesheet" href="…/identity/rishi/library-bridge.css">
+ *
+ *   It also works loaded AFTER rk-tokens.css (it re-declares every token rk-tokens sets, with the same or a higher
+ *   specificity, so the later file wins). Do not load it before tokens.css: it reads the --ln-* / --soft-* / --text-*
+ *   values from there.
+ *
+ * WHAT IT DOES
+ *   1. Maps every custom property the library and the kit (components.css, world.css, motion.css) read to a Rishi's identity
+ *      value: grounds, surfaces, ink tiers, lines, brand, spark, focus, the four states (+ on-, -soft, -text), the kit
+ *      aliases (--ground, --ground-2, --accent, --accent-2, --on-accent, --shade, --glow, --grain-opacity), lifts,
+ *      ring, radii, control heights, timing and easing, fonts.
+ *   2. Values point at tokens.css with var() wherever Rishi's identity has the token. Derived values say what they were
+ *      checked against. His nine colours are only ever referenced through --ln-*, never re-typed or re-mixed.
+ *   3. Shadows: --shade is soft-900 (54 31 119), so every --lift-* and every rgb(var(--shade) / a) in the kit is
+ *      soft-tinted, never grey.
+ *
+ * WHY DARK ALSO RESOLVES TO LAVENDER
+ *   Rishi's rule for this identity: the background is soft, never dark blue ("remove that dark blue as background
+ *   and make it soft"). The library has a dark theme: demo pages flip <html data-theme="dark"> with a toggle, some
+ *   sections carry data-theme="dark" on themselves (ambient hero, CTA band, terminal tile), and rk-tokens.css follows
+ *   prefers-color-scheme. Every one of those would paint a dark-blue ground. So [data-theme="dark"] and the
+ *   no-attribute dark-scheme case receive the SAME soft values as light. The toggle still works; it just has
+ *   nothing dark to switch to. A small dark panel is still allowed in Rishi's identity: put class="ln-night" on the card
+ *   (tokens.css), never on a page or section.
+ *
+ * Fonts: Bricolage Grotesque (display), Plus Jakarta Sans (text), Geist Mono (labels). Library pages declare their
+ * own --font-* on :root AFTER this file (inline <style>, sections/base.css), so the font block uses :root:root to win.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&family=Geist+Mono:wght@400..600&display=swap");
+
+/* ------------------------------------------------------------------ colour roles: light, and dark forced to light */
+:root,
+:root:not([data-theme]),
+[data-theme="light"],
+[data-theme="dark"] {
+  color-scheme: light;
+
+  /* grounds and surfaces */
+  --bg: var(--soft-50);              /* #F6F6FF page background */
+  --bg-2: var(--soft-100);           /* #EDECFF alt sections, wells, segmented tracks */
+  --surface: #FFFFFF;               /* cards, inputs, menus, dialogs */
+  --surface-2: var(--soft-50);       /* hover fill of a white control, raised rows */
+
+  /* ink: his night is the heading ink; derived soft-grey tiers for the rest (WCAG 2 ratios on --bg / white) */
+  --ink: var(--ln-night);           /* #020921  17.0 / 19.7 */
+  --ink-soft: var(--text-3);        /* #434560   8.0 /  9.3  ledes and secondary copy */
+  --ink-faint: var(--text-4);       /* #585B7A   5.7 /  6.6  captions, placeholders, meta */
+
+  /* lines (decorative; inputs and checkboxes in the library draw with --line-strong, as they did with rk) */
+  --line: #D5D3F7;                  /* hairlines, card edges */
+  --line-strong: #B4AFEE;           /* chip and control outlines, switch track (off) */
+
+  /* brand: soft is the main colour */
+  --brand: var(--soft-700);          /* #7359DB  main button fill, white label 5.0 */
+  --brand-hover: var(--soft-800);    /* #5639B1  white label 8.0 */
+  --brand-press: var(--soft-900);    /* #361F77  white label 13.0 */
+  --on-brand: #FFFFFF;
+  --brand-soft: rgb(115 89 219 / .1);
+  --brand-text: var(--soft-800);     /* #5639B1  soft text and links: 6.9 on --bg, 6.1 on --brand-soft */
+  --focus: var(--soft-800);          /* #5639B1  focus ring: 6.9 on --bg, 8.0 on white */
+
+  /* spark: a shape, never text on soft */
+  --spark: #FF7A45;                 /* dots, the spark mark, small warm points */
+  --spark-strong: #FF7A45;          /* rk had a darker fill; Rishi's identity keeps one spark */
+  --on-spark: var(--ln-night);      /* label on a spark fill: 7.6 */
+  --spark-text: #B23A00;            /* ember that must be read as text: 5.2 on --bg, 6.0 on white */
+
+  /* states: meaning only. Fill = the deep tone with a white label; -text = same tone; -soft = tinted fill.
+   * Ratios: white label on fill / -text on -soft / -text on --bg */
+  --ok: #006D54;    --on-ok: #FFFFFF;    --ok-soft: #D8F7EB;    --ok-text: #006D54;    /* 6.3 / 5.6 / 5.4 */
+  --warn: #8B4800;  --on-warn: #FFFFFF;  --warn-soft: #FFEAD9;  --warn-text: #8B4800;  /* 6.9 / 6.0 / 6.0 */
+  --bad: #A91240;   --on-bad: #FFFFFF;   --bad-soft: #FFE8EA;   --bad-text: #A91240;   /* 7.4 / 6.3 / 6.3 */
+  /* info: Rishi's identity has no blue state, so info speaks in soft */
+  --info: var(--soft-800); --on-info: #FFFFFF; --info-soft: var(--soft-200); --info-text: var(--soft-800);  /* 8.0 / 6.1 / 6.9 */
+
+  /* kit aliases (world.css, motion.css, the s- sections and page templates) */
+  --ground: var(--soft-50);
+  --ground-2: var(--soft-50);
+  --accent: var(--soft-700);         /* CTAs, key words, eyebrow dot, coloured full stop */
+  --accent-2: var(--soft-800);       /* end of the key-word gradient and the .sc-page focus outline: must stay readable */
+  --on-accent: #FFFFFF;
+  --shade: 54 31 119;               /* soft-900 as r g b: every shadow is soft-tinted, never grey */
+  --glow: 143 127 237;              /* soft-600 as r g b, for inner highlights and blooms */
+  --grain-opacity: .05;
+  --paper: #FFFFFF; --paper-ink: var(--ln-night);   /* .sc-card.is-paper on a soft page */
+
+  /* depth (same recipes as tokens.css, re-declared so a dark subtree inherits nothing grey) */
+  --lift-1: 0 0 0 1px rgb(54 31 119 / .06), 0 1px 2px rgb(54 31 119 / .08);
+  --lift-2: 0 0 0 1px rgb(54 31 119 / .06), 0 2px 4px rgb(54 31 119 / .05), 0 16px 36px -18px rgb(54 31 119 / .32);
+  --lift-3: 0 0 0 1px rgb(54 31 119 / .07), 0 6px 12px -4px rgb(54 31 119 / .08), 0 34px 70px -28px rgb(54 31 119 / .5);
+  --ring: 0 0 0 2px var(--soft-100), 0 0 0 4px var(--soft-800);
+
+  /* library-local tokens that switch on [data-theme="dark"]: pin them to their light meaning */
+  --fm-thumb: #FFFFFF;              /* forms/choices.css slider thumb would turn night in dark */
+}
+
+/* ------------------------------------------------------------------ shape, size, motion (theme-independent) */
+:root {
+  /* radii: --r-sm … --r-pill come from tokens.css (10 / 14 / 20 / 28 / 999); these are the kit's extra steps */
+  --r-xs: 6px;
+  --radius-sm: 10px; --radius: 20px; --radius-lg: 28px; --radius-sheet: clamp(24px, 3vw, 40px);
+  --h-sm: 36px; --h-md: 44px; --h-lg: 52px;
+
+  /* timing: one family. Kit names map to Rishi's identity's */
+  --t-press: 120ms; --t-ui: 220ms; --t-move: 420ms; --t-panel: 360ms; --t-reveal: 860ms;
+  --dur-press: 120ms; --dur-ui: 220ms; --dur-reveal: 860ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-ui: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);   /* = Rishi's identity --ease-quick */
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* ------------------------------------------------------------------ fonts
+ * :root:root (specificity 0,2,0) because library pages re-declare --font-* on :root after this file. */
+:root:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}

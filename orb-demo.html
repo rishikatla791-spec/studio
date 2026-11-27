@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 3D orb · Rishi's brand identity</title>
+  <meta name="description" content="Rishi's 3D orb: a glossy WebGL sphere with a living inner flow, its night variant, the tiny CSS pearl and the CSS fallback.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="orb.css">
+  <style>
+    /* demo layout only */
+    .demo { padding-block: 72px 96px; display: grid; gap: 72px; }
+    .demo-head { display: grid; gap: 14px; max-width: 720px; }
+    .stage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: clamp(36px, 6vw, 80px); padding: 56px 20px 64px; border-radius: var(--r-xl); background: var(--bg-2); }
+    .stage.is-plain { background: transparent; }
+    .cell { display: grid; justify-items: center; gap: 30px; }
+    .cap { font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-4); text-align: center; }
+    .o-280 { width: min(280px, 70vw); }
+    .o-160 { width: 160px; }
+    .o-64 { width: 64px; }
+    .night-card { border-radius: var(--r-xl); padding: 56px 20px 64px; display: flex; flex-wrap: wrap; gap: 64px; justify-content: center; align-items: flex-end; }
+    .pearls { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; justify-content: center; }
+    .pearls .ln-orb-css.s8 { width: 8px; } .pearls .ln-orb-css.s12 { width: 12px; } .pearls .ln-orb-css.s28 { width: 28px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; font: 600 18px/1 var(--font-display); color: var(--ink); letter-spacing: -.02em; }
+    /* how the eyebrow dot looks with the pearl (brand.css is not edited here, this only previews it) */
+    .with-pearl.ln-eyebrow::before { background: var(--g-pearl); box-shadow: inset 0 -1px 1px rgb(27 14 65 / .3), 0 1px 2px rgb(54 31 119 / .35); }
+  </style>
+</head>
+<body>
+  <main class="ln-wrap demo">
+    <header class="demo-head">
+      <span class="ln-eyebrow with-pearl">Identity · the orb</span>
+      <h1 class="ln-h1">The orb, in 3D</h1>
+      <p class="ln-lede">A glossy sphere lit from the top left, with a fresnel rim in the soft colours and a slow pearl flow turning inside it. Move your cursor around: the highlight and the inner flow follow it.</p>
+    </header>
+
+    <section class="stage is-plain" aria-label="Soft orb at three sizes">
+      <div class="cell"><div class="ln-orb3d o-280" data-orb></div><span class="cap">Soft · 280px</span></div>
+      <div class="cell"><div class="ln-orb3d o-160" data-orb></div><span class="cap">Soft · 160px</span></div>
+      <div class="cell"><div class="ln-orb3d o-64" data-orb></div><span class="cap">Soft · 64px</span></div>
+    </section>
+
+    <section class="stage" aria-label="Night variant">
+      <div class="cell"><div class="ln-orb3d o-160" data-orb="night"></div><span class="cap">Night · 160px</span></div>
+      <div class="cell"><div class="ln-orb3d o-64" data-orb="night"></div><span class="cap">Night · 64px</span></div>
+    </section>
+
+    <section class="ln-night night-card" aria-label="Soft orb on a night card">
+      <div class="cell"><div class="ln-orb3d o-160" data-orb></div><span class="cap" style="color:var(--ink-faint)">Soft on a night card</span></div>
+    </section>
+
+    <section class="stage" aria-label="Tiny CSS pearls">
+      <div class="cell">
+        <div class="pearls">
+          <span class="ln-orb-css s8"></span><span class="ln-orb-css s12"></span><span class="ln-orb-css"></span><span class="ln-orb-css s28"></span>
+          <span class="ln-orb-css is-night s8"></span><span class="ln-orb-css is-night s12"></span><span class="ln-orb-css is-night"></span><span class="ln-orb-css is-night s28"></span>
+        </div>
+        <span class="cap">.ln-orb-css · 8, 12, 18, 28px</span>
+      </div>
+      <div class="cell">
+        <div class="brand-row"><span class="ln-orb-css"></span>Rishi</div>
+        <span class="ln-eyebrow with-pearl">Eyebrow dot</span>
+        <span class="cap">Brand mark and eyebrow</span>
+      </div>
+    </section>
+
+    <section class="stage is-plain" aria-label="Fallback and still frame">
+      <div class="cell no-webgl"><div class="ln-orb3d o-160" data-orb></div><span class="cap">CSS fallback · soft</span></div>
+      <div class="cell no-webgl"><div class="ln-orb3d o-160" data-orb="night"></div><span class="cap">CSS fallback · night</span></div>
+      <div class="cell"><div class="ln-orb3d o-160" data-orb data-orb-still></div><span class="cap">Reduced motion · one frame</span></div>
+    </section>
+  </main>
+  <script src="orb.js"></script>
+</body>
+</html>

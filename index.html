@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rishi · brand identity</title>
+  <meta name="description" content="Rishi's personal brand identity: soft colours, his exact dark colours as ink, type, icons, components, transitions and words.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <style>html{background:#F6F6FF;color:#2A2C42;color-scheme:light}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.34' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.3' stop-color='%23CECAFD'/%3E%3Cstop offset='.7' stop-color='%238F7FED'/%3E%3Cstop offset='1' stop-color='%235639B1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='11' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="orb.css">
+  <link rel="stylesheet" href="motion-plus.css">
+  <style>
+    /* ---------- page layout only; every reusable piece lives in brand.css */
+    .sec-head { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); max-width: 760px; }
+    .grid { display: grid; gap: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .label { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-4); margin: 40px 0 16px; }
+    
+
+    /* hero */
+    .hero { position: relative; min-height: max(700px, 100svh); display: grid; place-items: center; overflow: clip; padding: 130px 20px 90px; box-sizing: border-box; isolation: isolate; margin-top: -72px; }
+    .hero-plate { position: absolute; inset: -4%; z-index: -2; }
+    /* the stage is exactly as wide as the headline: floating pieces sit in the gutters beside it, above line one,
+       or below the buttons, measured from this box, so they never land on the words at any width or height */
+    .hero-stage { position: relative; width: min(100%, 1000px); display: grid; justify-items: center; }
+    .hero-mid { position: relative; z-index: 2; display: grid; justify-items: center; gap: 26px; text-align: center; max-width: 1000px; }
+    .hero-mid .ln-display { font-size: clamp(50px, min(10vw, 17svh), 156px); line-height: .88; }
+    .hero-mid .ln-lede { max-width: 46ch; }
+    @media (min-width: 900px) { .hero-stage { width: fit-content; } }
+    .hero-orb { position: absolute; z-index: 0; }
+    .orb-a { left: calc(100% + 3vw); top: -24px; }                    /* right gutter, beside line one */
+    .orb-a .ln-orb3d { width: clamp(84px, 10.5vw, 176px); }
+    .orb-b { right: calc(100% + 6vw); top: -8%; }                     /* left gutter, high */
+    .orb-b .ln-orb3d { width: clamp(44px, 5vw, 80px); }
+    .orb-c { left: 36%; top: calc(100% + 48px); }                     /* under the buttons, between the notes and the stat */
+    .orb-c .ln-orb3d { width: clamp(28px, 3vw, 44px); }
+    .hero-notes { position: absolute; z-index: 3; right: calc(50% + 230px); top: calc(100% - 40px); text-align: left; }
+    .hero-notes .ln-notes { width: min(300px, 50vw - 254px); }
+    .hero-stat { position: absolute; z-index: 3; left: calc(50% + 250px); top: calc(100% - 46px); width: 210px; text-align: left; }
+    .hero-chip { position: absolute; z-index: 3; }
+    .chip-a { right: calc(100% + 2.5vw); top: 50%; }                  /* left gutter, beside line two */
+    .chip-b { left: calc(100% + 2.5vw); top: 64%; }                   /* right gutter, under the big orb */                              /* above line one, clear of the eyebrow */
+    .hero-chip > span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r-pill); background: var(--glass);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 var(--hairline-top), inset 0 0 0 1px var(--glass-line), 0 16px 34px -18px rgb(var(--shade) / .5); font: 500 13px/1 var(--font-mono); color: var(--ink); }
+    .hero-chip i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
+    .stat-num { font: 600 44px/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); margin-top: 10px; }
+    .stat-num small { font-size: 22px; color: var(--brand-text); }
+    @media (max-width: 1099px) { .hero-notes, .hero-stat { display: none; } }
+    @media (max-width: 899px) {
+      .hero { min-height: auto; padding: 150px 20px 96px; }
+      .hero-chip, .hero-spark, .orb-a, .orb-b { display: none; }
+      .orb-c { left: auto; right: 4px; top: calc(100% + 30px); }
+      .orb-c .ln-orb3d { width: 46px; }
+    }
+
+    /* colour */
+    .his { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+    .sw { all: unset; box-sizing: border-box; display: grid; grid-template-rows: 132px auto; border-radius: var(--r-lg); overflow: hidden; cursor: pointer; background: var(--surface);
+      box-shadow: var(--lift-2); transition: transform var(--t-ui) var(--ease-ui), box-shadow var(--t-ui); }
+    .sw:hover { translate: 0 -3px; box-shadow: var(--lift-3); } /* translate, so the reveal's transform never cancels it */
+    .sw { transition: translate var(--t-ui) var(--ease-ui), box-shadow var(--t-ui), opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out); }
+    .sw:focus-visible { box-shadow: var(--ring); }
+    .sw-fill { position: relative; }
+    .sw-fill .ln-badge { position: absolute; top: 12px; left: 12px; background: rgb(255 255 255 / .12); color: #F2F3FC; }
+    .sw-body { display: grid; gap: 4px; padding: 14px 16px 16px; }
+    .sw-name { font: 600 15px/1.2 var(--font-display); color: var(--text-1); }
+    .sw-hex { font: 500 13px/1.2 var(--font-mono); color: var(--brand-text); }
+    .sw-role { font-size: 13px; line-height: 1.45; color: var(--text-3); }
+    .scale { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--lift-2); }
+    .scale button { all: unset; cursor: pointer; display: grid; align-content: end; gap: 4px; min-height: 150px; padding: 12px 10px; font: 500 12px/1.25 var(--font-mono); transition: transform var(--t-ui) var(--ease-ui); }
+    .scale button:hover { transform: translateY(-4px); }
+    .scale button:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+    .scale b { font: 600 13px/1 var(--font-display); }
+    .scale .is-main { box-shadow: inset 0 0 0 2px var(--ln-night); }
+    .scale { background: #fff; }
+    @media (max-width: 760px) { .scale { grid-template-columns: repeat(4, 1fr); } .scale button { min-height: 96px; } }
+    .tiers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .tier { padding: 20px; border-radius: var(--r-lg); background: var(--soft-100); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .tier p { margin: 0 0 10px; font-size: 17px; }
+    .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+    .rung { all: unset; cursor: pointer; display: grid; gap: 6px; padding: 16px; min-height: 92px; align-content: end; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgb(54 31 119 / .1); font: 500 12px/1.3 var(--font-mono); color: var(--text-3); }
+    .rung b { font: 600 14px/1 var(--font-display); color: var(--text-1); }
+    .rung:focus-visible { box-shadow: var(--ring); }
+    .grads { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .grad { position: relative; min-height: 180px; border-radius: var(--r-lg); overflow: hidden; background: var(--soft-100); box-shadow: inset 0 0 0 1px var(--line-strong); display: grid; align-content: end; padding: 16px; }
+    .grad span { position: relative; font: 500 13px/1.3 var(--font-mono); color: var(--text-2); }
+    .rules { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+    .rules li { display: flex; gap: 12px; padding: 16px 18px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--lift-1); color: var(--text-2); font-size: 15px; line-height: 1.5; }
+    .rules .ln-i { color: var(--soft-700); margin-top: 2px; }
+
+    /* type */
+    .spec { display: grid; gap: 28px; }
+    .spec-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .spec-row code { font: 500 12px/1.5 var(--font-mono); color: var(--text-4); }
+    @media (max-width: 760px) { .spec-row { grid-template-columns: 1fr; gap: 8px; } }
+
+    /* icons */
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-top: 24px; }
+    .icon-cell { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 10px; padding: 20px 8px 14px; border-radius: var(--r-md); background: var(--surface);
+      color: var(--ink); font: 500 12px/1.2 var(--font-mono); box-shadow: var(--lift-1); transition: background-color var(--t-ui), color var(--t-ui), transform var(--t-ui) var(--ease-ui); }
+    .icon-cell span { font-size: 12px; color: var(--text-4); }
+    .icon-cell .ln-i { width: 26px; height: 26px; transition: transform var(--spring-pop-ms) var(--spring-pop); }
+    .icon-cell:hover { background: var(--ln-night); color: #fff; transform: translateY(-2px); }
+    .icon-cell:hover .ln-i { transform: scale(1.14); }
+    .icon-cell:focus-visible { box-shadow: var(--ring); }
+    .icon-cell[hidden] { display: none; }
+
+    /* pieces */
+    .pieces { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+    .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; padding: 26px; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-2); }
+    .panel h3 { margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-4); }
+    .well { padding: 20px; border-radius: var(--r-lg); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+
+    /* cards */
+    .cards { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+    @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+    .tilt-card { min-height: 420px; padding: 32px; border-radius: var(--r-xl); overflow: visible; background: radial-gradient(ellipse 90% 80% at 20% 0% in oklab, #fff, transparent 70%), linear-gradient(160deg in oklab, var(--soft-200), var(--soft-400)); }
+    .tilt-ui { position: absolute; right: 28px; bottom: 28px; width: 62%; padding: 18px; border-radius: 18px; background: rgb(255 255 255 / .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--lift-3); }
+    .tilt-ui .bar { height: 8px; border-radius: 99px; background: var(--soft-200); overflow: hidden; margin-top: 12px; }
+    .tilt-ui .bar i { display: block; height: 100%; width: 72%; border-radius: inherit; background: linear-gradient(90deg in oklab, var(--soft-500), var(--soft-800)); }
+    .tilt-orb { position: absolute; left: 38%; top: 30%; width: 120px; height: 120px; }
+    .spots { grid-template-columns: 1fr; gap: 16px; }
+    .spots .ln-card { padding: 24px 24px 22px; }
+    .spots .ln-card .ln-i { width: 24px; height: 24px; color: var(--soft-700); margin-bottom: 14px; }
+
+    /* motion catalogue */
+    .moves { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+    .move { display: grid; gap: 14px; align-content: start; padding: 24px; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-2); }
+    .move h3 { margin: 0; font: 600 19px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--text-1); }
+    .move p { margin: 0; color: var(--text-3); font-size: 15px; }
+    .move code { font: 500 12px/1.5 var(--font-mono); color: var(--brand-text); }
+    .stage { position: relative; display: grid; place-items: center; min-height: 170px; border-radius: var(--r-lg); background: var(--soft-100); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+    .stage .ln-h2 { font-size: clamp(30px, 3.4vw, 40px); text-align: center; }
+    .timing { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 14px; }
+    .timing th, .timing td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .timing th { font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-4); }
+    .timing td:first-child { color: var(--text-1); font-weight: 600; }
+    .timing code { font: 500 12.5px/1.4 var(--font-mono); color: var(--brand-text); }
+    .table-wrap { overflow-x: auto; }
+
+    /* product UI landing on scroll */
+    .landing-ui { margin-top: 48px; padding: 18px; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-3); }
+    .landing-ui .win { display: grid; grid-template-columns: 200px 1fr; gap: 16px; min-height: 260px; }
+    .landing-ui .side { display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: 14px; background: var(--soft-50); }
+    .landing-ui .side span { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; color: var(--text-3); }
+    .landing-ui .side span.is-on { background: var(--ln-night); color: #fff; }
+    .landing-ui .main { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); align-content: start; }
+    .landing-ui .kpi { padding: 16px; border-radius: 14px; background: var(--soft-50); box-shadow: inset 0 0 0 1px var(--line); }
+    .landing-ui .kpi b { display: block; font: 600 28px/1 var(--font-display); color: var(--text-1); margin-top: 8px; letter-spacing: -.03em; }
+    .landing-ui .kpi span { font-size: 13px; color: var(--text-3); }
+    .landing-ui .wave { grid-column: 1 / -1; height: 120px; border-radius: 14px; background: var(--soft-50); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+    @media (max-width: 760px) { .landing-ui .win { grid-template-columns: 1fr; } .landing-ui .side { display: none; } .landing-ui .main { grid-template-columns: 1fr 1fr; } .landing-ui .kpi:nth-child(3) { display: none; } }
+
+    /* words */
+    .verbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .voice { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px) { .voice { grid-template-columns: 1fr; } }
+    .voice .ln-card p + p { margin-top: 10px; }
+    .voice .do { color: var(--ok); } .voice .dont { color: var(--bad); text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .4); }
+
+    .scale button span { font-size: 12px; } 
+    .ln-nav .ln-brand { min-height: 44px; }
+    /* palette chips: colour and code only */
+    .pal { display: grid; gap: 14px; }
+    .pal-row { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; }
+    .chip { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 7px; justify-items: stretch; min-width: 0; }
+    .chip i { display: block; height: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(54 31 119 / .08); transition: translate var(--t-ui) var(--ease-ui), box-shadow var(--t-ui); }
+    .chip:hover i { translate: 0 -3px; box-shadow: inset 0 0 0 1px rgb(54 31 119 / .08), 0 10px 20px -10px rgb(var(--shade) / .5); }
+    .chip code { font: 500 12px/1 var(--font-mono); color: var(--text-3); text-align: center; white-space: nowrap; }
+    .chip.is-ours i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--soft-700); }
+    .chip.is-ours code { color: var(--ln-night); font-weight: 600; }
+    .chip.is-ours code::before, .chip-dot { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--soft-700); vertical-align: 1px; }
+    .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 12px; }
+    .pal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .pal-key { font: 500 12px/1 var(--font-mono); color: var(--text-3); }
+    .chips-flat { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+    .card-pal { display: grid; gap: 16px; align-content: start; }
+    .card-pal .chips-flat { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+    .plum-dot { width: 14px; height: 14px; border-radius: 50%; background: #FF7A45; box-shadow: 0 0 18px #FF7A45; }
+    @media (max-width: 860px) { .pal-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .pal-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .chip i { height: 48px; } .chip code { font-size: 12px; letter-spacing: -.02em; } }
+
+    /* colour pop: hovering or focusing a chip lifts a big preview out of it, glides between chips, sinks back on leave */
+    .chip-pop { position: fixed; left: 0; top: 0; z-index: 70; width: 220px; height: 168px; border-radius: 24px; pointer-events: none; opacity: 0;
+      transform-origin: 0 0; transform: translate(var(--px, 0), var(--py, 0)) scale(var(--sx, 1), var(--sy, 1));
+      box-shadow: 0 0 0 1px rgb(54 31 119 / .1), 0 30px 60px -24px rgb(var(--shade) / .55), 0 10px 20px -12px rgb(var(--shade) / .25);
+      transition: transform var(--spring-pop-ms) var(--spring-pop), opacity .26s var(--ease-ui), background-color .32s var(--ease-ui), border-radius .3s var(--ease-ui); will-change: transform; }
+    .chip-pop.is-on { opacity: 1; }
+    .chip-pop.is-snap { transition: none; }
+    .chip-pop code { position: absolute; left: 18px; bottom: 16px; font: 600 18px/1 var(--font-mono); letter-spacing: .01em; transition: color .3s var(--ease-ui), opacity .2s; }
+    .chip-pop .pop-ours { position: absolute; left: 18px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity .25s, color .3s; }
+    .chip-pop.is-ours .pop-ours { opacity: .9; }
+    .chip-pop.is-small code { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .chip-pop { transition: opacity .01ms; } }
+
+    .term-wrap { margin-top: 16px; }
+
+    /* night card + use */
+    .nights { grid-template-columns: 1.2fr 1fr; align-items: stretch; margin-top: 16px; }
+    @media (max-width: 860px) { .nights { grid-template-columns: 1fr; } }
+    .night-card { padding: 32px; border-radius: var(--r-xl); display: grid; gap: 16px; align-content: start; }
+    .night-card pre { margin: 0; padding: 16px; border-radius: var(--r-md); background: var(--well); font: 400 13px/1.7 var(--font-mono); color: var(--ink-body); overflow-x: auto; }
+    .night-card blockquote { margin: 0; font: 600 clamp(26px, 2.8vw, 36px)/1.08 var(--font-display); letter-spacing: -.03em; color: #FBF1EC; text-wrap: balance; }
+    .night-card cite { font: 500 12px/1 var(--font-mono); font-style: normal; color: #D9C3C9; }
+    .use-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+    pre.prompt { margin: 0; white-space: pre-wrap; padding: 20px; border-radius: var(--r-lg); font: 400 13.5px/1.65 var(--font-mono); }
+
+    footer.foot { background: var(--soft-200); padding: 56px 0 64px; color: var(--text-3); font-size: 14px; }
+    footer.foot .row { justify-content: space-between; }
+
+    /* command palette */
+    dialog.palette { width: min(560px, 92vw); padding: 0; border: 0; border-radius: var(--r-xl); background: #fff; color: var(--text-1); box-shadow: var(--lift-3); }
+    dialog.palette::backdrop { background: rgb(54 31 119 / .28); backdrop-filter: blur(6px); }
+    dialog.palette[open] { animation: pal-in var(--spring-pop-ms) var(--spring-pop); }
+    @keyframes pal-in { from { opacity: 0; transform: translateY(-12px) scale(.97); } }
+    .palette .ln-search { margin: 12px; background: var(--soft-50); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .palette .ln-search:focus-within { box-shadow: inset 0 0 0 1.5px var(--soft-700), 0 0 0 4px rgb(var(--glow) / .22); }
+    .palette ul { list-style: none; margin: 0; padding: 0 8px 10px; max-height: 50vh; overflow: auto; }
+    .palette li a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: var(--text-2); text-decoration: none; font-size: 15px; }
+    .palette li a:hover, .palette li a.is-hot { background: var(--brand-soft); color: var(--ln-night); }
+    .palette li a:focus-visible { background: var(--brand-soft); color: var(--ln-night); outline: 2px solid var(--focus); outline-offset: -2px; }
+    .palette li a .ln-i { color: var(--soft-700); }
+  </style>
+</head>
+<body class="ln-grain">
+  <div class="ln-bloom" aria-hidden="true"></div>
+  <a class="ln-skip" href="#main">Skip to content</a>
+
+  <header class="ln-nav">
+    <a class="ln-brand" href="#top"><span class="ln-mark ln-orb-css" aria-hidden="true"></span>Rishi</a>
+    <nav class="ln-pills" aria-label="Sections">
+      <a href="#colour">Colour</a><a href="#type">Type</a><a href="#icons">Icons</a><a href="#pieces">Pieces</a><a href="#motion">Motion</a><a href="#motion-plus">More motion</a><a href="#words">Words</a>
+    </nav>
+    <div class="ln-nav-end">
+      <button class="ln-btn is-ghost is-icon is-sm" id="open-palette" aria-label="Search the identity (Ctrl K)"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
+      <a class="ln-btn is-night is-sm" href="#use">Use it <svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================= HERO -->
+    <section class="hero" id="top" data-depth-scene="30" aria-labelledby="hero-title">
+      <div class="hero-plate ln-exit-plate" data-depth="-0.25" aria-hidden="true">
+        <div class="ln-field-bg"></div>
+        <div class="ln-horizon"></div>
+      </div>
+
+      <div class="hero-stage">
+      <!-- every floating piece is placed against this box (the headline's width), so none can land on the words -->
+      <div class="hero-orb orb-a" data-depth="0.5" aria-hidden="true"><div class="ln-orb3d ln-float" data-orb style="--fdur:9s;--fy:-22px"></div></div>
+      <div class="hero-orb orb-b" data-depth="0.8" aria-hidden="true"><div class="ln-orb3d ln-float" data-orb="night" style="--fdur:7s;--fdelay:-3s"></div></div>
+      <div class="hero-orb orb-c" data-depth="0.5" aria-hidden="true"><div class="ln-orb3d ln-float" data-orb style="--fdur:6s;--fdelay:-1s;--fy:-10px"></div></div>
+
+      <div class="hero-mid ln-exit-mid" data-depth="0.12">
+        <p class="ln-eyebrow" data-ln="fade">Personal brand identity</p>
+        <h1 id="hero-title" class="ln-display" data-ln-split style="--d:250ms">Quiet <span class="ln-key is-grad">light,</span><br>made by hand.</h1>
+        <p class="ln-lede" data-ln style="--d:600ms">Soft colours, his own dark colours as the ink, and every piece a page needs. Open this before anything is designed.</p>
+        <div class="row" data-ln style="--d:720ms;justify-content:center">
+          <a class="ln-btn is-shine" href="#colour" data-magnetic=".18">See the colours <svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a>
+          <a class="ln-btn is-ghost" href="#motion">Watch it move</a>
+        </div>
+      </div>
+
+      <div class="hero-notes" data-depth="0.35">
+        <div class="ln-notes" role="group" aria-label="Sample notifications">
+          <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-rocket"/></svg></span><span><b>Your page is live.</b>Sample notification</span></div>
+          <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-palette"/></svg></span><span><b>Palette checked.</b>Every pair passes</span></div>
+          <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-wand"/></svg></span><span><b>68 icons drawn.</b>One hand, one style</span></div>
+          <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg></span><span><b>Done, and glowing.</b>Sample notification</span></div>
+        </div>
+      </div>
+
+      <div class="ln-card is-glass hero-stat" data-depth="0.35">
+        <span class="ln-eyebrow">His colours kept exact</span>
+        <div class="stat-num ln-num"><span data-count="9">9</span><small>/9</small></div>
+      </div>
+
+      <span class="hero-chip chip-a" data-depth="0.6"><span class="ln-float" style="--fdur:8s;--frot:-2deg"><i style="background:#020921"></i>#020921</span></span>
+      <span class="hero-chip chip-b" data-depth="0.6"><span class="ln-float" style="--fdur:9s;--frot:3deg;--fdelay:-3s"><i style="background:#BAB4FB"></i>#BAB4FB</span></span>
+      </div>
+    </section>
+
+    <!-- ======================================================= COLOUR -->
+    <section class="ln-section" id="colour" aria-labelledby="colour-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">01 · Colour</span>
+          <h2 id="colour-title" class="ln-h2" data-ln-split>Every colour, its <span class="ln-key">whole family</span>.</h2>
+          <p class="ln-lede" data-ln>Each of your nine colours stays exactly as you chose it and leads its own family of lighter steps. The ringed chip with a dot under it is yours. Click any chip to copy its code.</p>
+        </div>
+
+        <div class="pal-head"><p class="label">Dark colours</p><span class="pal-key"><i class="chip-dot"></i>your exact colour</span></div>
+        <div class="pal" id="pal-dark"></div>
+
+        <div class="pal-head"><p class="label">Soft colours</p><span class="pal-key"><i class="chip-dot"></i>#F6F6FF is the page background</span></div>
+        <div class="pal" id="pal-soft"></div>
+
+        <p class="label">Text</p>
+        <div class="chips-flat" id="pal-text"></div>
+
+        <p class="label">Lines and surfaces</p>
+        <div class="chips-flat" id="pal-lines"></div>
+
+        <p class="label">State</p>
+        <div class="chips-flat" id="pal-state"></div>
+
+        <p class="label">Card palettes</p>
+        <div class="grid nights">
+          <div class="card-pal">
+            <article class="ln-card ln-night night-card" data-ln>
+              <span class="ln-badge"><span class="ln-dot is-live"></span>#040515</span>
+              <h3 class="ln-h3">For code, a feature or a moment of contrast.</h3>
+              <pre>&lt;article class="ln-card ln-night"&gt;
+  …soft button, light text, same pieces…
+&lt;/article&gt;</pre>
+              <div class="row"><button class="ln-btn is-sm">Soft on night</button><button class="ln-btn is-ghost is-sm">Ghost</button></div>
+            </article>
+            <div class="chips-flat" id="pal-nightcard"></div>
+          </div>
+          <div class="card-pal">
+            <article class="ln-card ln-night is-plum night-card" data-ln style="--i:1;align-content:space-between">
+              <span class="plum-dot" aria-hidden="true"></span>
+              <blockquote>Quiet intelligence, with one warm glow.</blockquote>
+              <cite>#26141D</cite>
+            </article>
+            <div class="chips-flat" id="pal-plumcard"></div>
+          </div>
+        </div>
+
+        <p class="label">Signature light</p>
+        <div class="grid grads">
+          <div class="grad" style="background:var(--g-field),var(--soft-100)"><span>Hero field</span></div>
+          <div class="grad"><div class="ln-horizon" style="height:100%"></div><span>Horizon glow</span></div>
+          <div class="grad"><span class="ln-display ln-key" style="font-size:64px;position:absolute;top:28px;left:16px">Aa</span><span>#7359DB → #04037A</span></div>
+          <div class="grad"><div class="ln-orb3d" data-orb style="position:absolute;width:104px;top:22px;left:20px"></div><span>The 3D orb</span></div>
+        </div>
+
+        <ul class="rules">
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-sun"/></svg><span>The page background is #F6F6FF. Alternate sections use #EDECFF. Never dark blue.</span></li>
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-lock"/></svg><span>Your nine colours are written as hex, exactly. Never rounded, mixed or "improved". Their lighter steps are new colours in the same family.</span></li>
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-edit"/></svg><span>#020921 is the ink for headings and the dark button. #04037A is for links and the key-word gradient.</span></li>
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-cursor"/></svg><span>The main button is #7359DB with a white label (5.0:1). Coloured text uses #5639B1.</span></li>
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-moon"/></svg><span>Dark colours appear as small cards, never as a page background.</span></li>
+          <li><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-layers"/></svg><span>Shadows are tinted with #361F77 at low alpha, never grey or black.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================= TYPE -->
+    <section class="ln-section is-soft" id="type" aria-labelledby="type-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">02 · Type</span>
+          <h2 id="type-title" class="ln-h2" data-ln-split>Set tight, read <span class="ln-key">easy</span>.</h2>
+          <p class="ln-lede" data-ln>Bricolage Grotesque for display, Plus Jakarta Sans for reading, Geist Mono for labels and numbers. All free (OFL) on Google Fonts.</p>
+        </div>
+        <div class="spec">
+          <div class="spec-row"><code>Hero · 600 · −0.045em · lh .92<br>clamp(48px, 8.4vw, 124px)</code><span class="ln-display" style="font-size:clamp(44px,7vw,104px)">Quiet light</span></div>
+          <div class="spec-row"><code>H2 · 600 · −0.035em<br>clamp(32px, 4vw, 56px)</code><span class="ln-h2">One idea per view.</span></div>
+          <div class="spec-row"><code>H3 · 600 · −0.02em · 22–28px</code><span class="ln-h3">Cards, panels and dialogs</span></div>
+          <div class="spec-row"><code>Lede · 400 · 17–20px · lh 1.55</code><p class="ln-lede">Calm, precise surfaces that make powerful things feel effortless, with one warm point of light.</p></div>
+          <div class="spec-row"><code>Body · 400 · 16px · lh 1.62 · #2A2C42</code><p style="margin:0;max-width:60ch">Body copy is a deep soft grey, not pure black, so it sits gently on the #F6F6FF ground. Lines stay under 70 characters.</p></div>
+          <div class="spec-row"><code>Label · Geist Mono 500 · 12px · caps +0.08em</code><span class="ln-eyebrow">Built by hand</span></div>
+          <div class="spec-row"><code>Numbers · tabular</code><span class="ln-display ln-num" style="font-size:56px">1,240.50</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= ICONS -->
+    <section class="ln-section" id="icons" aria-labelledby="icons-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">03 · Icons</span>
+          <h2 id="icons-title" class="ln-h2" data-ln-split>Every icon, one <span class="ln-key">hand</span>.</h2>
+          <p class="ln-lede" data-ln>Drawn for this identity on a 24px grid: 1.6px round strokes and soft corners. Search below, then click to copy the markup.</p>
+        </div>
+        <label class="ln-search" style="max-width:520px">
+          <svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-search"/></svg>
+          <input type="search" id="icon-q" placeholder="Search icons, try “arrow” or “moon”" aria-label="Search icons" autocomplete="off">
+          <kbd id="icon-count">0</kbd>
+        </label>
+        <div class="icon-grid" id="icon-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= PIECES -->
+    <section class="ln-section is-soft" id="pieces" aria-labelledby="pieces-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">04 · Pieces</span>
+          <h2 id="pieces-title" class="ln-h2" data-ln-split>Buttons that <span class="ln-key">answer</span> back.</h2>
+          <p class="ln-lede" data-ln>Each one responds within 220ms and presses to 97%. A ripple follows the finger and a soft shine crosses on hover.</p>
+        </div>
+        <div class="grid pieces">
+          <div class="panel" data-ln>
+            <h3>Buttons</h3>
+            <div class="row">
+              <button class="ln-btn">Start building <svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></button>
+              <button class="ln-btn is-night">Book a call</button>
+            </div>
+            <div class="row">
+              <button class="ln-btn is-ghost is-sm">See how</button>
+              <button class="ln-btn is-night is-sm"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-rocket"/></svg>Go live</button>
+              <button class="ln-btn is-quiet is-sm">Learn more <svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-up-right"/></svg></button>
+            </div>
+            <div class="row">
+              <button class="ln-btn is-ghost is-icon is-sm" aria-label="Like"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-heart"/></svg></button>
+              <button class="ln-btn is-icon is-sm" aria-label="Add"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-plus"/></svg></button>
+              <button class="ln-btn is-night is-icon is-sm" aria-label="Search"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
+              <button class="ln-btn is-sm" id="busy-demo">Save changes</button>
+            </div>
+            <span class="ln-hint">Click “Save changes”: busy, then done.</span>
+          </div>
+
+          <div class="panel" data-ln style="--i:1">
+            <h3>Search bar</h3>
+            <label class="ln-search">
+              <svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-search"/></svg>
+              <input type="search" placeholder="Search anything" aria-label="Search anything">
+              <kbd>Ctrl K</kbd>
+            </label>
+            <h3>Fields</h3>
+            <div class="ln-field"><label for="f-email">Email</label><input class="ln-input" id="f-email" type="email" placeholder="you@example.com" autocomplete="off"></div>
+            <div class="ln-field"><label for="f-name">Project name</label><input class="ln-input" id="f-name" aria-invalid="true" aria-describedby="f-name-h" value="my project!"><span class="ln-hint is-bad" id="f-name-h">Use letters, numbers and dashes.</span></div>
+          </div>
+
+          <div class="panel" data-ln style="--i:2">
+            <h3>Switch, chips, badges</h3>
+            <label class="ln-switch"><input type="checkbox" checked><i></i>Smooth motion</label>
+            <label class="ln-switch"><input type="checkbox"><i></i>Sound on finish</label>
+            <div class="row"><span class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Landing</span><span class="ln-chip">Dashboard</span><span class="ln-chip">Portfolio</span></div>
+            <div class="row"><span class="ln-badge"><span class="ln-dot is-live"></span>Building</span><span class="ln-badge is-ok"><span class="ln-dot"></span>Live</span><span class="ln-badge is-spark">New</span></div>
+            <h3>Loading, in his words</h3>
+            <div class="well"><span class="ln-verb" data-verbs><span class="ln-spin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ln-verb-word">Gathering the light…</span></span></div>
+            <button class="ln-btn is-ghost is-sm" id="toast-demo">Show a toast</button>
+          </div>
+        </div>
+        <div class="term-wrap" data-ln>
+          <figure class="ln-term" data-term>
+            <figcaption class="ln-term-bar"><span class="ln-term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ln-term-title">~/portfolio · zsh</span><button class="ln-term-replay" type="button" data-term-replay><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>Replay</button></figcaption>
+            <pre class="ln-term-body" tabindex="0" aria-label="Terminal transcript (sample)"><code><span class="ln-term-line" data-cmd><span class="ln-term-ps">~/portfolio</span> <span class="ln-term-p">$</span> <span class="ln-term-cmd">npm run build</span></span>
+<span class="ln-term-line"><span class="ln-term-dim">›</span> Building portfolio <span class="ln-term-dim">(main)</span></span>
+<span class="ln-term-line" data-delay="380">  <span class="ln-term-ok">✓</span> Installed 214 packages in 2.4s <span class="ln-term-dim">(cache hit)</span></span>
+<span class="ln-term-line" data-delay="600">  <span class="ln-term-ok">✓</span> Compiled 12 pages in 3.8s</span>
+<span class="ln-term-line" data-delay="520">  <span class="ln-term-ok">✓</span> Checks passed <span class="ln-term-dim">contrast · phones · motion</span></span>
+<span class="ln-term-line" data-cmd><span class="ln-term-ps">~/portfolio</span> <span class="ln-term-p">$</span> <span class="ln-term-cmd">npm run deploy</span></span>
+<span class="ln-term-line" data-delay="700">  <span class="ln-term-ok">✓</span> Live in 9s</span>
+<span class="ln-term-line"> </span>
+<span class="ln-term-line">  Preview  <span class="ln-term-link">https://portfolio.example.dev</span> <span class="ln-term-dim">(sample)</span></span>
+<span class="ln-term-line" data-cmd><span class="ln-term-ps">~/portfolio</span> <span class="ln-term-p">$</span> <span class="ln-term-cmd"></span></span></code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= CARDS -->
+    <section class="ln-section" id="cards" aria-labelledby="cards-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">05 · Cards and depth</span>
+          <h2 id="cards-title" class="ln-h2" data-ln-split>Depth you can <span class="ln-key">feel</span>.</h2>
+          <p class="ln-lede" data-ln>Move your cursor over the big card. Its layers sit at different heights (2.5D), so they shift apart as it tilts, and a glare follows the light. The small cards light their edge where the cursor is.</p>
+        </div>
+        <div class="grid cards">
+          <div class="ln-tilt-host" data-ln>
+            <article class="ln-card ln-tilt tilt-card" data-tilt="7">
+              <div class="ln-glare" aria-hidden="true"></div>
+              <div style="--z:30px;position:relative">
+                <span class="ln-badge" style="background:rgb(255 255 255 / .7)"><span class="ln-dot is-live"></span>2.5D tilt</span>
+                <h3 class="ln-h3" style="margin-top:18px;max-width:14ch">Layers at 0, 30, 60 and 90px.</h3>
+              </div>
+              <div class="tilt-orb ln-orb3d" data-orb style="--z:90px" aria-hidden="true"></div>
+              <div class="tilt-ui" style="--z:60px">
+                <span class="ln-eyebrow">Deploy</span>
+                <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--ink-body)"><span>Publishing</span><span class="ln-num">72%</span></div>
+                <div class="bar"><i></i></div>
+              </div>
+            </article>
+          </div>
+          <div class="grid spots" data-ln-stagger>
+            <article class="ln-card ln-spot" data-ln><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg><h3>Spotlight card</h3><p>Soft light follows the cursor inside and along the edge.</p></article>
+            <article class="ln-card is-glass" data-ln><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-cube"/></svg><h3>Glass card</h3><p>White glass at 66%, a bright top edge and a soft-tinted shadow.</p></article>
+            <article class="ln-card ln-beam" data-ln><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-wand"/></svg><h3>Beam border</h3><p>A soft comet circles the edge. One per view, at most.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= MOTION -->
+    <section class="ln-section is-soft" id="motion" aria-labelledby="motion-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">06 · Motion</span>
+          <h2 id="motion-title" class="ln-h2" data-ln-split>Fast out, <span class="ln-key">long settle</span>.</h2>
+          <p class="ln-lede" data-ln>Transitions learned from his friend's work and refined: springs sampled into CSS, scroll-driven scenes with no JavaScript per frame, and nothing that moves off screen. With reduced motion, every scene simply shows its finished state.</p>
+        </div>
+
+        <div class="grid moves">
+          <div class="move" data-ln>
+            <div class="stage"><h3 class="ln-h2" data-ln-split id="replay-split">Words rise <span class="ln-key">softly</span>.</h3></div>
+            <h3>Split headline</h3><p>Each word rises from behind a mask on the calm spring, 70ms apart.</p>
+            <code>data-ln-split · spring(180, 26) · 622ms</code>
+            <button class="ln-btn is-ghost is-sm" data-replay="replay-split"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>Replay</button>
+          </div>
+          <div class="move" data-ln style="--i:1">
+            <div class="stage" style="background:linear-gradient(in oklab, var(--soft-400), var(--soft-700))"></div>
+            <h3>Curtain page change</h3><p>A soft sheet with a bright edge wipes up, the orb holds a beat, and it lifts away.</p>
+            <code>.ln-curtain · cover .62s · lift .7s</code>
+            <a class="ln-btn is-ghost is-sm" href="#" data-curtain><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-play"/></svg>Play</a>
+          </div>
+          <div class="move" data-ln style="--i:2">
+            <div class="stage" style="background:radial-gradient(ellipse 120% 90% at 50% 110% in oklab, #fff, var(--soft-400) 40%, var(--soft-200) 80%)"></div>
+            <h3>Soft bloom (page load)</h3><p>Soft light opens from the floor of the page, then the type rises.</p>
+            <code>.ln-bloom · 1.15s · then words at 250ms</code>
+            <button class="ln-btn is-ghost is-sm" id="replay-bloom"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>Replay</button>
+          </div>
+          <div class="move" data-ln>
+            <div class="stage"><div class="ln-notes" style="transform:scale(.86)">
+              <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-mail"/></svg></span><span><b>New message</b>Sample</span></div>
+              <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-calendar"/></svg></span><span><b>Call at 4pm</b>Sample</span></div>
+              <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-heart"/></svg></span><span><b>New review</b>Sample</span></div>
+              <div class="ln-note"><span class="ln-note-ic"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-heart"/></svg></span><span><b>Saved to favourites</b>Sample</span></div>
+            </div></div>
+            <h3>Floating notification stack</h3><p>Cards drop in on the lively spring every 4.2 seconds and step back into depth.</p>
+            <code>.ln-notes · spring(300, 30) · 503ms</code>
+          </div>
+          <div class="move" data-ln style="--i:1">
+            <div class="stage"><span class="ln-display ln-num" style="font-size:72px"><span data-count="1240">1,240</span><small style="font-size:28px;color:var(--brand-text)">+</small></span></div>
+            <h3>Count up</h3><p>Numbers roll to their value once, when they are 60% in view, with tabular figures so nothing jitters.</p>
+            <code>data-count · 1.3s · ease-out quart</code>
+          </div>
+          <div class="move" data-ln style="--i:2">
+            <div class="stage"><button class="ln-btn is-lg" data-magnetic=".3">Hover near me</button></div>
+            <h3>Magnetic and shine</h3><p>The button leans toward the cursor, a band of light crosses it, and a ripple spreads on press.</p>
+            <code>data-magnetic · shine 1.1s · ripple .62s</code>
+          </div>
+        </div>
+
+        <div class="landing-ui ln-land" role="group" aria-label="Sample product window">
+          <div class="win">
+            <div class="side">
+              <span class="is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-home"/></svg>Overview</span>
+              <span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chart"/></svg>Insights</span>
+              <span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-folder"/></svg>Projects</span>
+              <span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-settings"/></svg>Settings</span>
+            </div>
+            <div class="main">
+              <div class="kpi"><span>Visitors · sample</span><b class="ln-num" data-count="18420">18,420</b></div>
+              <div class="kpi"><span>Sign-ups · sample</span><b class="ln-num" data-count="1204">1,204</b></div>
+              <div class="kpi"><span>Rating · sample</span><b class="ln-num" data-count="4.9">4.9</b></div>
+              <div class="wave"><svg viewBox="0 0 600 120" preserveAspectRatio="none" width="100%" height="120" aria-hidden="true"><defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F7FED" stop-opacity=".45"/><stop offset="1" stop-color="#8F7FED" stop-opacity="0"/></linearGradient></defs><path d="M0 90 C 80 70 120 96 200 72 S 330 30 400 50 S 520 20 600 28 V120 H0Z" fill="url(#wv)"/><path d="M0 90 C 80 70 120 96 200 72 S 330 30 400 50 S 520 20 600 28" fill="none" stroke="#7359DB" stroke-width="2"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <p class="ln-hint" style="margin-top:12px">Scroll: the product window lands flat as it enters (2.5D on scroll, works on touch too).</p>
+
+        <div class="table-wrap">
+          <table class="timing">
+            <thead><tr><th>Moment</th><th>Duration</th><th>Easing</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>Press</td><td>120ms</td><td><code>--ease-quick</code></td><td>scale .97 on every button</td></tr>
+              <tr><td>Hover, focus</td><td>220ms</td><td><code>--ease-ui</code></td><td>colour, glow, icon nudge 3px</td></tr>
+              <tr><td>Pill, toast, notification</td><td>503ms</td><td><code>--spring-pop</code></td><td>things that pop in with a tiny overshoot</td></tr>
+              <tr><td>Headline words, cards landing</td><td>622ms</td><td><code>--spring-calm</code></td><td>no overshoot, long settle</td></tr>
+              <tr><td>Panels, dialogs</td><td>360ms</td><td><code>--ease-out</code></td><td>open from where they were called</td></tr>
+              <tr><td>Reveals</td><td>860ms</td><td><code>--ease-out</code></td><td>rise 28px, 80ms stagger</td></tr>
+              <tr><td>Scroll scenes</td><td>scroll</td><td><code>linear</code></td><td>hero exit at three speeds, product landing</td></tr>
+              <tr><td>Floating things</td><td>6–9s</td><td><code>--ease-inout</code></td><td>−16px and a small turn, paused off screen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= MOTION PLUS -->
+    <section class="ln-section" id="motion-plus" aria-labelledby="motion-plus-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">07 · Motion plus</span>
+          <h2 id="motion-plus-title" class="ln-h2" data-ln-split>Thirteen moves that make people <span class="ln-key">stop scrolling</span></h2>
+          <p class="ln-lede" data-ln>Picked from forty two studied sites for being striking and still smooth. Each is one attribute from motion-plus.js, scroll driven where the browser allows, paused off screen, and at rest for reduced motion.</p>
+        </div>
+
+        <!-- small effects: one card each -->
+        <div class="grid moves">
+          <div class="move" data-ln>
+            <div class="stage"><span data-fx="scramble" data-fx-hover style="font:600 22px/1.25 var(--font-mono);letter-spacing:.04em;color:var(--ink)">OPEN FOR NEW WORK</span></div>
+            <h3>Scramble</h3><p>Glyphs decode into the text as it arrives. Labels, eyebrows, status lines.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="scramble"'><code>data-fx="scramble"</code></button>
+          </div>
+          <div class="move" data-ln style="--i:1">
+            <div class="stage"><p style="margin:0;font:600 clamp(28px,3vw,38px)/1.05 var(--font-display);letter-spacing:-.035em;color:var(--ink)">Built for <span class="ln-key" data-fx="roll" data-words="founders|studios|small teams">founders</span></p></div>
+            <h3>Slot roll</h3><p>One word swaps letter by letter. The changing word in a hero line; rests after three rounds.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="roll"'><code>data-fx="roll"</code></button>
+          </div>
+          <div class="move" data-ln style="--i:2">
+            <div class="stage"><p style="margin:0;font:600 clamp(36px,4vw,52px)/1 var(--font-display);letter-spacing:-.045em;color:var(--ink)"><span data-fx="shine" data-fx-loop>Made to glow.</span></p></div>
+            <h3>Shine</h3><p>A band of light crosses the words. The one key heading on a page.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="shine"'><code>data-fx="shine"</code></button>
+          </div>
+          <div class="move" data-ln>
+            <div class="stage" style="gap:14px">
+              <span style="display:flex;align-items:flex-start;gap:4px;font:600 64px/1 var(--font-display);letter-spacing:-.04em;color:var(--ink)"><span style="font-size:.45em;margin-top:.14em;color:var(--brand-text)">$</span><span id="mp-odo-a" data-fx="odometer">24</span></span>
+              <span class="row" data-fx-group role="group" aria-label="Billing"><button class="ln-btn is-ghost is-sm" type="button" data-fx-set="#mp-odo-a=24" aria-pressed="true">Monthly</button><button class="ln-btn is-ghost is-sm" type="button" data-fx-set="#mp-odo-a=19" aria-pressed="false">Yearly</button></span>
+            </div>
+            <h3>Odometer</h3><p>Digits roll into place. Prices that change with a toggle, stats, live counters.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="odometer"'><code>data-fx="odometer"</code></button>
+          </div>
+          <div class="move" data-ln style="--i:1">
+            <div class="stage" style="padding:20px"><p data-fx="ink" style="margin:0;font:600 22px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink)">Nothing moves without a reason, so people <span class="ln-key">trust</span> the page before they read it.</p></div>
+            <h3>Ink</h3><p>A paragraph inks in word by word as you scroll. A manifesto or one big promise.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="ink"'><code>data-fx="ink"</code></button>
+          </div>
+          <div class="move" data-ln style="--i:2">
+            <div class="stage" style="place-items:stretch;padding:20px 12px"><div data-fx="marquee" role="group" aria-label="Services" style="--marquee-s:30s;--marquee-gap:10px"><ul><li><span class="ln-chip">Brand systems</span></li><li><span class="ln-chip">Landing pages</span></li><li><span class="ln-chip">Product UI</span></li><li><span class="ln-chip">Motion</span></li><li><span class="ln-chip">Design tokens</span></li></ul></div></div>
+            <h3>Marquee</h3><p>Endless row with soft edges that speeds up with your scroll. Has a pause button.</p>
+            <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="marquee"'><code>data-fx="marquee"</code></button>
+          </div>
+        </div>
+
+        <!-- iris -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Iris window · a product shot opens as it scrolls in</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="iris"'><code>data-fx="iris"</code></button></div>
+        <figure data-fx="iris" aria-label="Sample product window" style="height:clamp(300px,52svh,520px)">
+          <div class="ln-plate is-dusk" data-fx-media style="display:grid;place-items:center">
+            <span class="ln-orb" style="width:clamp(60px,9vw,130px);left:6%;top:8%" aria-hidden="true"></span>
+            <div class="ln-mock" style="width:min(640px,84%)" aria-hidden="true"><div class="ln-mock-bar"><i></i><i></i><i></i></div><div class="ln-mock-body"><span class="ln-mock-line is-ink" style="--w:40%"></span><span class="ln-mock-line" style="--w:86%"></span><span class="ln-mock-line" style="--w:70%"></span><div class="ln-mock-row"><span class="ln-mock-tile"></span><span class="ln-mock-tile"></span><span class="ln-mock-tile"></span></div></div></div>
+          </div>
+        </figure>
+
+        <!-- stack -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Stacking cards · steps pin and pile up</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="stack"'><code>data-fx="stack"</code></button></div>
+        <div data-fx="stack" style="max-width:860px;margin-inline:auto">
+          <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3)"><span class="ln-badge">Step 01</span><h3 class="ln-h2">Listen</h3><p>A short call and a written brief: what the page must do and who it is for.</p></article>
+          <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3);background:var(--soft-200)"><span class="ln-badge">Step 02</span><h3 class="ln-h2">Shape</h3><p>Colour, type and motion tokens first, so every screen comes from the same few choices.</p></article>
+          <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3)"><span class="ln-badge is-ok">Step 03</span><h3 class="ln-h2">Launch</h3><p>Shipped, measured and handed over with a short guide.</p></article>
+        </div>
+      </div>
+
+      <!-- pinned gallery (full width) -->
+      <div class="ln-wrap"><div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Pinned gallery · scroll down, the row moves sideways (swipe on phones)</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="hscroll"'><code>data-fx="hscroll"</code></button></div></div>
+      <div data-fx="hscroll">
+        <div class="ln-hs-stage" role="region" aria-label="Sample work, scrolls sideways" tabindex="0">
+          <div class="ln-hs-track">
+            <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-dawn" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Orbit</h3></div>
+            <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-night" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:20%"></span></div><h3 style="margin:0 8px">Northlight</h3></div>
+            <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-ember" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Field Notes</h3></div>
+            <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-ice" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Tidewater</h3></div>
+            <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-rose" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Quiet Hours</h3></div>
+          </div>
+          <div class="ln-hs-bar" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+
+      <div class="ln-wrap">
+        <!-- story -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Sticky story · the picture holds while steps scroll and a rail fills</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="story"'><code>data-fx="story"</code></button></div>
+        <div class="ln-story" data-fx="story">
+          <ol class="ln-story-steps">
+            <li class="ln-story-rail" aria-hidden="true"><i class="ln-story-fill"></i></li>
+            <li class="ln-story-step"><span class="ln-eyebrow">Brief</span><h3 class="ln-h3">Tell me what it is for</h3><p style="margin:0;color:var(--ink-soft)">Ten minutes of plain questions become the brief.</p></li>
+            <li class="ln-story-step"><span class="ln-eyebrow">Shape</span><h3 class="ln-h3">Pick the few decisions</h3><p style="margin:0;color:var(--ink-soft)">Nine colours, two typefaces and two springs.</p></li>
+            <li class="ln-story-step"><span class="ln-eyebrow">Ship</span><h3 class="ln-h3">Go live and watch it work</h3><p style="margin:0;color:var(--ink-soft)">The page goes live and the numbers start.</p></li>
+          </ol>
+          <div class="ln-story-visual" data-scene aria-hidden="true">
+            <div class="ln-story-scene"><div class="ln-plate is-mist" style="position:absolute;inset:0;display:grid;place-items:center"><div class="ln-mock" style="width:72%"><div class="ln-mock-bar"><i></i><i></i><i></i></div><div class="ln-mock-body"><span class="ln-mock-line" style="--w:80%"></span><span class="ln-mock-line is-ink" style="--w:56%;justify-self:end"></span><span class="ln-mock-line" style="--w:44%"></span></div></div></div></div>
+            <div class="ln-story-scene"><div class="ln-plate is-dawn" style="position:absolute;inset:0;display:grid;place-items:center"><span style="font:600 96px/1 var(--font-display);letter-spacing:-.06em;color:var(--ln-night)">Aa</span></div></div>
+            <div class="ln-story-scene"><div class="ln-plate is-dusk" style="position:absolute;inset:0;display:grid;place-items:center"><span class="ln-badge is-ok" style="font-size:14px;padding:10px 16px"><span class="ln-dot"></span>Live</span></div></div>
+          </div>
+        </div>
+
+        <!-- morph -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Shared element morph · a card grows into its detail view</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="morph"'><code>data-fx="morph"</code></button></div>
+        <div data-fx="morph" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px">
+          <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A brand system for a calm scheduling tool: one orb mark, a soft colour ramp and two shared springs."><span class="ln-morph-art ln-plate is-dawn"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Brand system</span><span class="ln-morph-title">Orbit</span></button>
+          <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A launch site for a night time reading app, with a soft horizon behind the hero."><span class="ln-morph-art ln-plate is-dusk"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Launch site</span><span class="ln-morph-title">Northlight</span></button>
+          <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A dashboard redesign: fewer colours, tabular numbers and charts that land flat as you scroll."><span class="ln-morph-art ln-plate is-ice"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Product UI</span><span class="ln-morph-title">Tidewater</span></button>
+        </div>
+
+        <!-- peek -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Hover reveal list · a picture floats at the cursor (thumbnails on touch)</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="peek"'><code>data-fx="peek"</code></button></div>
+        <ul data-fx="peek">
+          <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-dawn"><span class="ln-peek-n">01</span><span class="ln-peek-t">Orbit</span><span class="ln-peek-m">Brand system</span></a></li>
+          <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-night"><span class="ln-peek-n">02</span><span class="ln-peek-t">Northlight</span><span class="ln-peek-m">Launch site</span></a></li>
+          <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-ember"><span class="ln-peek-n">03</span><span class="ln-peek-t">Field Notes</span><span class="ln-peek-m">Colour engine</span></a></li>
+          <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-ice"><span class="ln-peek-n">04</span><span class="ln-peek-t">Tidewater</span><span class="ln-peek-m">Product UI</span></a></li>
+        </ul>
+
+        <!-- split -->
+        <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Split panes · point to widen, click to open</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="split"'><code>data-fx="split"</code></button></div>
+        <div class="ln-split" data-fx="split">
+          <div class="ln-split-pane" data-pane="a">
+            <div class="ln-split-main"><span class="ln-eyebrow">Sprint</span><h3 class="ln-h2" style="font-size:clamp(28px,3vw,42px)">One page, two weeks</h3><p style="margin:0;color:var(--ink-soft)">Designed, built and live in two weeks.</p><button class="ln-btn is-night" type="button" data-split="a" data-label-open="See what is inside" data-label-close="Close" aria-controls="mp-split-a"><span data-label>See what is inside</span></button></div>
+            <div class="ln-split-more" id="mp-split-a"><span class="ln-chip">Brief call and plan</span><span class="ln-chip">Colour, type, motion tokens</span><span class="ln-chip">Five sections, phone first</span><span class="ln-chip">Launch and a short guide</span></div>
+            <button class="ln-split-tab" type="button" aria-label="Open Sprint"><span>Sprint</span></button>
+          </div>
+          <div class="ln-split-pane" data-pane="b">
+            <div class="ln-split-main"><span class="ln-eyebrow">Partner</span><h3 class="ln-h2" style="font-size:clamp(28px,3vw,42px)">A designer on call, monthly</h3><p style="margin:0;color:var(--ink-soft)">New pages and screens, one request at a time.</p><button class="ln-btn is-night" type="button" data-split="b" data-label-open="See what is inside" data-label-close="Close" aria-controls="mp-split-b"><span data-label>See what is inside</span></button></div>
+            <div class="ln-split-more" id="mp-split-b"><span class="ln-chip">Unlimited requests</span><span class="ln-chip">Most back in two days</span><span class="ln-chip">Design system kept tidy</span><span class="ln-chip">A weekly note</span></div>
+            <button class="ln-split-tab" type="button" aria-label="Open Partner"><span>Partner</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= WORDS -->
+    <section class="ln-section" id="words" aria-labelledby="words-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">08 · Words</span>
+          <h2 id="words-title" class="ln-h2" data-ln-split>Even waiting <span class="ln-key">sounds</span> like him.</h2>
+          <p class="ln-lede" data-ln>Loaders, spinners and progress use the identity's own words: light, calm, the seven sages of his name. Never “Loading…”.</p>
+        </div>
+        <div class="ln-card" style="display:flex;justify-content:center;padding:36px" data-ln>
+          <span class="ln-verb" data-verbs style="font-size:20px"><span class="ln-spin" aria-hidden="true" style="width:24px;height:24px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ln-verb-word">Tuning the dusk…</span></span>
+        </div>
+        <div class="verbs" id="verbs"></div>
+        <p class="label">Finishing lines</p>
+        <div class="verbs" id="done"></div>
+        <p class="label">Voice</p>
+        <div class="grid voice">
+          <div class="ln-card"><p class="do">Your project is live.</p><p class="do">It plans, builds and ships. You review.</p><p class="do">We're setting up your workspace.</p></div>
+          <div class="ln-card"><p class="dont">Execution successful.</p><p class="dont">All-in-one powerful AI ecosystem.</p><p class="dont">Initializing system resources.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= USE -->
+    <section class="ln-section is-soft" id="use" aria-labelledby="use-title">
+      <div class="ln-wrap">
+        <div class="sec-head">
+          <span class="ln-eyebrow">09 · Use it</span>
+          <h2 id="use-title" class="ln-h2" data-ln-split>Start every page <span class="ln-key">here</span>.</h2>
+          <p class="ln-lede" data-ln>Three files carry the whole identity. Link them, and every new landing page, frontend or design begins in Rishi's colours, type, icons and motion.</p>
+        </div>
+        <div class="grid use-grid">
+          <article class="ln-card ln-night" data-ln>
+            <h3>The files</h3>
+            <pre class="prompt" style="padding:0;color:var(--ink-body)">&lt;meta name="color-scheme" content="light"&gt;
+&lt;meta name="theme-color" content="#F6F6FF"&gt;
+&lt;style&gt;html{background:#F6F6FF}&lt;/style&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="brand.css"&gt;
+&lt;script src="brand.js" defer&gt;&lt;/script&gt;</pre>
+          </article>
+          <article class="ln-card" data-ln style="--i:1">
+            <h3>Images, when a page needs them</h3>
+            <p>Made in ChatGPT in the browser pane with his own login. Ask for soft window light, a plain light background, and #BAB4FB somewhere in the frame, so the picture belongs on the page.</p>
+            <p style="margin-top:14px"><button class="ln-btn is-ghost is-sm" data-copy="Editorial photograph, soft window light from the left, full-frame 85mm, f/2, natural texture, fine film grain, plain soft (#F6F6FF) background for an easy cut-out, #BAB4FB as the one accent colour in the frame, generous empty space around the subject. No text, no logos."><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-copy"/></svg>Copy the image prompt</button></p>
+          </article>
+          <article class="ln-card" data-ln style="--i:2">
+            <h3>The rules</h3>
+            <p>The full guide is in <code class="ln-mono">references/identity-rishi.md</code> in the site-craft skill: every colour and its job, type, spacing, pieces, motion and words.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="ln-wrap row">
+      <span class="ln-brand"><span class="ln-mark ln-orb-css" aria-hidden="true"></span>Rishi</span>
+      <span>Created 2026-11-27 · #F6F6FF ground · his nine colours exact</span>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Search the identity">
+    <label class="ln-search"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-search"/></svg><input type="search" id="pal-q" placeholder="Jump to a colour, piece or section" aria-label="Search the identity" autocomplete="off"><kbd>Esc</kbd></label>
+    <ul id="pal-list"></ul>
+  </dialog>
+
+  <script src="palette.js"></script>
+  <script>
+    /* ---------- page data: what the showcase renders (the values come from tokens.css) */
+    const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+    const P = window.RK_PALETTE;
+    const chip = (hex, ours) => `<button class="chip${ours ? ' is-ours' : ''}" data-copy="${hex.toUpperCase()}" aria-label="${hex.toUpperCase()}${ours ? ', your exact colour' : ''}, copy"><i style="background:${hex}"></i><code>${hex.toUpperCase()}</code></button>`;
+    const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+    const rows = (list, host) => list.forEach((r) => host.append(el(`<div class="pal-row" role="group" aria-label="${r.hex} family">${STEPS.map((k) => chip(r.ramp[k], k === r.pin)).join('')}</div>`)));
+    rows(P.dark, document.getElementById('pal-dark'));
+    rows([...P.soft, ...P.accent], document.getElementById('pal-soft'));
+    const flat = (id, list, ours = []) => { document.getElementById(id).innerHTML = list.map((h) => chip(h, ours.includes(h))).join(''); };
+    flat('pal-text', ['#020921', '#2A2C42', '#434560', '#585B7A', '#5639B1', '#04037A'], ['#020921', '#04037A']);
+    flat('pal-lines', ['#FFFFFF', '#F6F6FF', '#EDECFF', '#D5D3F7', '#B4AFEE', '#8F7FED']);
+    flat('pal-state', ['#006D54', '#D8F7EB', '#8B4800', '#FFEAD9', '#A91240', '#FFE8EA']);
+    flat('pal-nightcard', ['#040515', '#01011A', '#0E0F1E', '#1A1A31', '#3B3C48', '#F2F3FC', '#D7D9EC', '#B9BCD1', '#BAB4FB', '#020921'], ['#040515', '#01011A', '#020921']);
+    flat('pal-plumcard', ['#26141D', '#442223', '#FBF1EC', '#D9C3C9', '#FF7A45'], ['#26141D']);
+
+    /* colour pop */
+    (() => {
+      const pop = el('<div class="chip-pop" aria-hidden="true"><span class="pop-ours"></span><code></code></div>'); document.body.append(pop);
+      const code = pop.querySelector('code'), W = 220, H = 168, GAP = 14;
+      let current = null, hideTimer = 0;
+      const lumOf = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+      const sw = (c) => c.querySelector('i');
+      const set = (x, y, sx, sy, small) => { pop.style.setProperty('--px', `${x}px`); pop.style.setProperty('--py', `${y}px`); pop.style.setProperty('--sx', sx); pop.style.setProperty('--sy', sy); pop.classList.toggle('is-small', small); };
+      const toChip = (c) => { const r = sw(c).getBoundingClientRect(); set(r.left, r.top, r.width / W, r.height / H, true); pop.style.borderRadius = '60px'; };
+      const target = (c) => {
+        const r = sw(c).getBoundingClientRect();
+        let x = r.left + r.width / 2 - W / 2, y = r.top - H - GAP;
+        if (y < 72) y = r.bottom + GAP;
+        x = Math.min(Math.max(12, x), innerWidth - W - 12);
+        set(x, y, 1, 1, false); pop.style.borderRadius = '24px';
+      };
+      const show = (c) => {
+        clearTimeout(hideTimer);
+        const hex = c.dataset.copy;
+        pop.style.backgroundColor = hex; code.textContent = hex;
+        pop.style.color = lumOf(hex) > .3 ? '#020921' : '#F6F6FF';
+        pop.classList.toggle('is-ours', c.classList.contains('is-ours'));
+        if (!current) { pop.classList.add('is-snap'); toChip(c); void pop.offsetWidth; pop.classList.remove('is-snap'); }
+        current = c; pop.classList.add('is-on'); requestAnimationFrame(() => target(c));
+      };
+      const hide = () => { hideTimer = setTimeout(() => { if (!current) return; toChip(current); pop.classList.remove('is-on'); current = null; }, 90); };
+      const chipOf = (e) => e.target.closest?.('.chip');
+      document.addEventListener('pointerover', (e) => { const c = chipOf(e); if (c && e.pointerType !== 'touch') show(c); });
+      document.addEventListener('pointerout', (e) => { const c = chipOf(e); if (c && !c.contains(e.relatedTarget)) hide(); });
+      document.addEventListener('focusin', (e) => { const c = chipOf(e); if (c) show(c); });
+      document.addEventListener('focusout', (e) => { if (chipOf(e)) hide(); });
+      addEventListener('scroll', () => { if (current) { clearTimeout(hideTimer); toChip(current); pop.classList.remove('is-on'); current = null; } }, { passive: true });
+    })();
+
+    /* verbs */
+    addEventListener('DOMContentLoaded', () => {
+      const v = document.getElementById('verbs'), d = document.getElementById('done');
+      LN.VERBS.forEach((w) => v.append(el(`<span class="ln-chip">${w}…</span>`)));
+      LN.DONE.forEach((w) => d.append(el(`<span class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>${w}</span>`)));
+    });
+
+    /* icons: read the sprite, list every symbol, search filters */
+    fetch('icons.svg').then((r) => { if (!r.ok) throw new Error(`icons.svg ${r.status}`); return r.text(); }).then((txt) => {
+      const ids = [...txt.matchAll(/<symbol id="(i-[a-z0-9-]+)"/g)].map((m) => m[1]);
+      const grid = document.getElementById('icon-grid'), q = document.getElementById('icon-q'), count = document.getElementById('icon-count');
+      ids.forEach((id) => grid.append(el(`<button class="icon-cell" data-name="${id.slice(2)}" data-copy='<svg class="ln-i" aria-hidden="true"><use href="icons.svg#${id}"/></svg>' aria-label="${id.slice(2)} icon, copy markup"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#${id}"/></svg>${id.slice(2)}</button>`)));
+      const filter = () => { const s = q.value.trim().toLowerCase(); let n = 0; grid.querySelectorAll('.icon-cell').forEach((c) => { const hit = !s || c.dataset.name.includes(s); c.hidden = !hit; n += hit; }); count.textContent = n; };
+      q.addEventListener('input', filter); filter();
+    }).catch((err) => { console.error('[icons]', err); document.getElementById('icon-grid').textContent = 'Open this page over http to see the icons (python -m http.server).'; });
+
+    /* demos */
+    document.getElementById('busy-demo').addEventListener('click', (e) => {
+      const b = e.currentTarget; if (b.getAttribute('aria-busy') === 'true') return;
+      clearTimeout(b._reset); const label = b.dataset.label || (b.dataset.label = b.textContent);
+      b.setAttribute('aria-busy', 'true'); b.insertAdjacentHTML('beforeend', '<span class="ln-spin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>');
+      setTimeout(() => { b.removeAttribute('aria-busy'); b.querySelector('.ln-spin')?.remove(); b.textContent = 'Saved'; LN.say('Done, and glowing.'); b._reset = setTimeout(() => { b.textContent = label; }, 1800); }, 1600);
+    });
+    document.getElementById('toast-demo').addEventListener('click', () => LN.say(LN.DONE[Math.floor(Math.random() * LN.DONE.length)]));
+    document.querySelectorAll('[data-replay]').forEach((b) => b.addEventListener('click', () => {
+      const t = document.getElementById(b.dataset.replay), words = t.querySelectorAll('.ln-wi');
+      words.forEach((w) => { w.style.transition = 'none'; }); t.classList.remove('is-in'); void t.offsetWidth; /* jump back to hidden, no animation */
+      words.forEach((w) => { w.style.transition = ''; }); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
+    }));
+    document.getElementById('replay-bloom').addEventListener('click', () => {
+      const old = document.querySelector('.ln-bloom'), fresh = old.cloneNode(); old.replaceWith(fresh);
+      const h = document.querySelector('#hero-title'); h.classList.remove('is-in'); scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => h.classList.add('is-in'), 250);
+    });
+
+    /* command palette: Ctrl/Cmd K or the search button */
+    const pal = document.getElementById('palette'), palQ = document.getElementById('pal-q'), palList = document.getElementById('pal-list');
+    const ITEMS = [['Colour', '#colour', 'i-palette'], ['Dark colours', '#pal-dark', 'i-lock'], ['Soft colours', '#pal-soft', 'i-sun'], ['Type', '#type', 'i-edit'], ['Icons', '#icons', 'i-grid'], ['Search bar', '#pieces', 'i-search'], ['Buttons', '#pieces', 'i-cursor'], ['Terminal', '#pieces', 'i-terminal'], ['Cards and 2.5D tilt', '#cards', 'i-layers'], ['Motion and transitions', '#motion', 'i-play'], ['Motion plus: 13 cool effects', '#motion-plus', 'i-wand'], ['Spinner words', '#words', 'i-chat'], ['The night card', '#colour', 'i-moon'], ['Use it: files and image prompt', '#use', 'i-image'], ...P.dark.map((r) => [r.hex, '#pal-dark', 'i-moon'])];
+    const renderPal = () => {
+      const s = palQ.value.trim().toLowerCase();
+      palList.replaceChildren(...ITEMS.filter(([n]) => !s || n.toLowerCase().includes(s)).map(([n, href, ic]) => el(`<li><a href="${href}"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#${ic}"/></svg>${n}</a></li>`)));
+    };
+    const openPal = () => { if (pal.open) return; palQ.value = ''; renderPal(); pal.showModal(); palQ.focus(); };
+    document.getElementById('open-palette').addEventListener('click', openPal);
+    addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key?.toLowerCase() === 'k') { e.preventDefault(); openPal(); } });
+    palQ.addEventListener('input', renderPal);
+    palQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = palList.querySelector('a'); if (a) { a.click(); } } });
+    palList.addEventListener('click', (e) => { if (e.target.closest('a')) pal.close(); });
+    pal.addEventListener('click', (e) => { if (e.target === pal) pal.close(); });
+  </script>
+  <script src="brand.js" defer></script>
+  <script src="orb.js" defer></script>
+  <script src="motion-plus.js" defer></script>
+</body>
+</html>

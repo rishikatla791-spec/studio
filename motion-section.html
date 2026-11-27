@@ -1,0 +1,132 @@
+<!-- Motion plus: paste this <section> into index.html (after #motion).
+     It also needs, in <head>:  <link rel="stylesheet" href="palette.css"> <link rel="stylesheet" href="motion-plus.css">
+     and before </body> (after brand.js):  <script defer src="motion-plus.js"></script>
+     Uses index.html's own layout classes: ln-section, ln-wrap, sec-head, grid, moves, move, stage, row, label. -->
+<section class="ln-section" id="motion-plus" aria-labelledby="motion-plus-title">
+  <div class="ln-wrap">
+    <div class="sec-head">
+      <span class="ln-eyebrow">07 · Motion plus</span>
+      <h2 id="motion-plus-title" class="ln-h2" data-ln-split>Thirteen moves that make people <span class="ln-key">stop scrolling</span></h2>
+      <p class="ln-lede" data-ln>Picked from forty two studied sites for being striking and still smooth. Each is one attribute from motion-plus.js, scroll driven where the browser allows, paused off screen, and at rest for reduced motion.</p>
+    </div>
+
+    <!-- small effects: one card each -->
+    <div class="grid moves">
+      <div class="move" data-ln>
+        <div class="stage"><span data-fx="scramble" data-fx-hover style="font:600 22px/1.25 var(--font-mono);letter-spacing:.04em;color:var(--ink)">OPEN FOR NEW WORK</span></div>
+        <h3>Scramble</h3><p>Glyphs decode into the text as it arrives. Labels, eyebrows, status lines.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="scramble"'><code>data-fx="scramble"</code></button>
+      </div>
+      <div class="move" data-ln style="--i:1">
+        <div class="stage"><p style="margin:0;font:600 clamp(28px,3vw,38px)/1.05 var(--font-display);letter-spacing:-.035em;color:var(--ink)">Built for <span class="ln-key" data-fx="roll" data-words="founders|studios|small teams">founders</span></p></div>
+        <h3>Slot roll</h3><p>One word swaps letter by letter. The changing word in a hero line; rests after three rounds.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="roll"'><code>data-fx="roll"</code></button>
+      </div>
+      <div class="move" data-ln style="--i:2">
+        <div class="stage"><p style="margin:0;font:600 clamp(36px,4vw,52px)/1 var(--font-display);letter-spacing:-.045em;color:var(--ink)"><span data-fx="shine" data-fx-loop>Made to glow.</span></p></div>
+        <h3>Shine</h3><p>A band of light crosses the words. The one key heading on a page.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="shine"'><code>data-fx="shine"</code></button>
+      </div>
+      <div class="move" data-ln>
+        <div class="stage" style="gap:14px">
+          <span style="display:flex;align-items:flex-start;gap:4px;font:600 64px/1 var(--font-display);letter-spacing:-.04em;color:var(--ink)"><span style="font-size:.45em;margin-top:.14em;color:var(--brand-text)">$</span><span id="mp-odo-a" data-fx="odometer">24</span></span>
+          <span class="row" data-fx-group role="group" aria-label="Billing"><button class="ln-btn is-ghost is-sm" type="button" data-fx-set="#mp-odo-a=24" aria-pressed="true">Monthly</button><button class="ln-btn is-ghost is-sm" type="button" data-fx-set="#mp-odo-a=19" aria-pressed="false">Yearly</button></span>
+        </div>
+        <h3>Odometer</h3><p>Digits roll into place. Prices that change with a toggle, stats, live counters.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="odometer"'><code>data-fx="odometer"</code></button>
+      </div>
+      <div class="move" data-ln style="--i:1">
+        <div class="stage" style="padding:20px"><p data-fx="ink" style="margin:0;font:600 22px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink)">Nothing moves without a reason, so people <span class="ln-key">trust</span> the page before they read it.</p></div>
+        <h3>Ink</h3><p>A paragraph inks in word by word as you scroll. A manifesto or one big promise.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="ink"'><code>data-fx="ink"</code></button>
+      </div>
+      <div class="move" data-ln style="--i:2">
+        <div class="stage" style="place-items:stretch;padding:20px 12px"><div data-fx="marquee" role="group" aria-label="Services" style="--marquee-s:30s;--marquee-gap:10px"><ul><li><span class="ln-chip">Brand systems</span></li><li><span class="ln-chip">Landing pages</span></li><li><span class="ln-chip">Product UI</span></li><li><span class="ln-chip">Motion</span></li><li><span class="ln-chip">Design tokens</span></li></ul></div></div>
+        <h3>Marquee</h3><p>Endless row with soft edges that speeds up with your scroll. Has a pause button.</p>
+        <button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="marquee"'><code>data-fx="marquee"</code></button>
+      </div>
+    </div>
+
+    <!-- iris -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Iris window · a product shot opens as it scrolls in</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="iris"'><code>data-fx="iris"</code></button></div>
+    <figure data-fx="iris" aria-label="Sample product window" style="height:clamp(300px,52svh,520px)">
+      <div class="ln-plate is-dusk" data-fx-media style="display:grid;place-items:center">
+        <span class="ln-orb" style="width:clamp(60px,9vw,130px);left:6%;top:8%" aria-hidden="true"></span>
+        <div class="ln-mock" style="width:min(640px,84%)" aria-hidden="true"><div class="ln-mock-bar"><i></i><i></i><i></i></div><div class="ln-mock-body"><span class="ln-mock-line is-ink" style="--w:40%"></span><span class="ln-mock-line" style="--w:86%"></span><span class="ln-mock-line" style="--w:70%"></span><div class="ln-mock-row"><span class="ln-mock-tile"></span><span class="ln-mock-tile"></span><span class="ln-mock-tile"></span></div></div></div>
+      </div>
+    </figure>
+
+    <!-- stack -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Stacking cards · steps pin and pile up</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="stack"'><code>data-fx="stack"</code></button></div>
+    <div data-fx="stack" style="max-width:860px;margin-inline:auto">
+      <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3)"><span class="ln-badge">Step 01</span><h3 class="ln-h2">Listen</h3><p>A short call and a written brief: what the page must do and who it is for.</p></article>
+      <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3);background:var(--soft-200)"><span class="ln-badge">Step 02</span><h3 class="ln-h2">Shape</h3><p>Colour, type and motion tokens first, so every screen comes from the same few choices.</p></article>
+      <article class="ln-card" style="display:grid;gap:10px;min-height:min(300px,50svh);align-content:center;padding:32px;box-shadow:var(--lift-3)"><span class="ln-badge is-ok">Step 03</span><h3 class="ln-h2">Launch</h3><p>Shipped, measured and handed over with a short guide.</p></article>
+    </div>
+  </div>
+
+  <!-- pinned gallery (full width) -->
+  <div class="ln-wrap"><div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Pinned gallery · scroll down, the row moves sideways (swipe on phones)</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="hscroll"'><code>data-fx="hscroll"</code></button></div></div>
+  <div data-fx="hscroll">
+    <div class="ln-hs-stage" role="region" aria-label="Sample work, scrolls sideways" tabindex="0">
+      <div class="ln-hs-track">
+        <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-dawn" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Orbit</h3></div>
+        <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-night" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:20%"></span></div><h3 style="margin:0 8px">Northlight</h3></div>
+        <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-ember" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Field Notes</h3></div>
+        <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-ice" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Tidewater</h3></div>
+        <div class="ln-card" style="padding:10px 10px 16px;display:grid;gap:12px"><div class="ln-plate is-rose" style="aspect-ratio:4/3;border-radius:var(--r-md)" aria-hidden="true"><span class="ln-orb" style="width:34%;left:33%;top:22%"></span></div><h3 style="margin:0 8px">Quiet Hours</h3></div>
+      </div>
+      <div class="ln-hs-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <div class="ln-wrap">
+    <!-- story -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Sticky story · the picture holds while steps scroll and a rail fills</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="story"'><code>data-fx="story"</code></button></div>
+    <div class="ln-story" data-fx="story">
+      <ol class="ln-story-steps">
+        <li class="ln-story-rail" aria-hidden="true"><i class="ln-story-fill"></i></li>
+        <li class="ln-story-step"><span class="ln-eyebrow">Brief</span><h3 class="ln-h3">Tell me what it is for</h3><p style="margin:0;color:var(--ink-soft)">Ten minutes of plain questions become the brief.</p></li>
+        <li class="ln-story-step"><span class="ln-eyebrow">Shape</span><h3 class="ln-h3">Pick the few decisions</h3><p style="margin:0;color:var(--ink-soft)">Nine colours, two typefaces and two springs.</p></li>
+        <li class="ln-story-step"><span class="ln-eyebrow">Ship</span><h3 class="ln-h3">Go live and watch it work</h3><p style="margin:0;color:var(--ink-soft)">The page goes live and the numbers start.</p></li>
+      </ol>
+      <div class="ln-story-visual" data-scene aria-hidden="true">
+        <div class="ln-story-scene"><div class="ln-plate is-mist" style="position:absolute;inset:0;display:grid;place-items:center"><div class="ln-mock" style="width:72%"><div class="ln-mock-bar"><i></i><i></i><i></i></div><div class="ln-mock-body"><span class="ln-mock-line" style="--w:80%"></span><span class="ln-mock-line is-ink" style="--w:56%;justify-self:end"></span><span class="ln-mock-line" style="--w:44%"></span></div></div></div></div>
+        <div class="ln-story-scene"><div class="ln-plate is-dawn" style="position:absolute;inset:0;display:grid;place-items:center"><span style="font:600 96px/1 var(--font-display);letter-spacing:-.06em;color:var(--ln-night)">Aa</span></div></div>
+        <div class="ln-story-scene"><div class="ln-plate is-dusk" style="position:absolute;inset:0;display:grid;place-items:center"><span class="ln-badge is-ok" style="font-size:14px;padding:10px 16px"><span class="ln-dot"></span>Live</span></div></div>
+      </div>
+    </div>
+
+    <!-- morph -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Shared element morph · a card grows into its detail view</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="morph"'><code>data-fx="morph"</code></button></div>
+    <div data-fx="morph" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px">
+      <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A brand system for a calm scheduling tool: one orb mark, a soft colour ramp and two shared springs."><span class="ln-morph-art ln-plate is-dawn"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Brand system</span><span class="ln-morph-title">Orbit</span></button>
+      <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A launch site for a night time reading app, with a soft horizon behind the hero."><span class="ln-morph-art ln-plate is-dusk"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Launch site</span><span class="ln-morph-title">Northlight</span></button>
+      <button class="ln-morph-card" type="button" aria-haspopup="dialog" data-fx-detail="A dashboard redesign: fewer colours, tabular numbers and charts that land flat as you scroll."><span class="ln-morph-art ln-plate is-ice"><span class="ln-orb" style="width:34%;left:33%;top:24%"></span></span><span class="ln-morph-meta">Product UI</span><span class="ln-morph-title">Tidewater</span></button>
+    </div>
+
+    <!-- peek -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Hover reveal list · a picture floats at the cursor (thumbnails on touch)</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="peek"'><code>data-fx="peek"</code></button></div>
+    <ul data-fx="peek">
+      <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-dawn"><span class="ln-peek-n">01</span><span class="ln-peek-t">Orbit</span><span class="ln-peek-m">Brand system</span></a></li>
+      <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-night"><span class="ln-peek-n">02</span><span class="ln-peek-t">Northlight</span><span class="ln-peek-m">Launch site</span></a></li>
+      <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-ember"><span class="ln-peek-n">03</span><span class="ln-peek-t">Field Notes</span><span class="ln-peek-m">Colour engine</span></a></li>
+      <li><a class="ln-peek-row" href="#motion-plus" data-fx-peek="is-ice"><span class="ln-peek-n">04</span><span class="ln-peek-t">Tidewater</span><span class="ln-peek-m">Product UI</span></a></li>
+    </ul>
+
+    <!-- split -->
+    <div class="row" style="justify-content:space-between;margin:56px 0 16px"><p class="label" style="margin:0">Split panes · point to widen, click to open</p><button class="ln-btn is-ghost is-sm" style="justify-self:start" type="button" data-copy='data-fx="split"'><code>data-fx="split"</code></button></div>
+    <div class="ln-split" data-fx="split">
+      <div class="ln-split-pane" data-pane="a">
+        <div class="ln-split-main"><span class="ln-eyebrow">Sprint</span><h3 class="ln-h2" style="font-size:clamp(28px,3vw,42px)">One page, two weeks</h3><p style="margin:0;color:var(--ink-soft)">Designed, built and live in two weeks.</p><button class="ln-btn is-night" type="button" data-split="a" data-label-open="See what is inside" data-label-close="Close" aria-controls="mp-split-a"><span data-label>See what is inside</span></button></div>
+        <div class="ln-split-more" id="mp-split-a"><span class="ln-chip">Brief call and plan</span><span class="ln-chip">Colour, type, motion tokens</span><span class="ln-chip">Five sections, phone first</span><span class="ln-chip">Launch and a short guide</span></div>
+        <button class="ln-split-tab" type="button" aria-label="Open Sprint"><span>Sprint</span></button>
+      </div>
+      <div class="ln-split-pane" data-pane="b">
+        <div class="ln-split-main"><span class="ln-eyebrow">Partner</span><h3 class="ln-h2" style="font-size:clamp(28px,3vw,42px)">A designer on call, monthly</h3><p style="margin:0;color:var(--ink-soft)">New pages and screens, one request at a time.</p><button class="ln-btn is-night" type="button" data-split="b" data-label-open="See what is inside" data-label-close="Close" aria-controls="mp-split-b"><span data-label>See what is inside</span></button></div>
+        <div class="ln-split-more" id="mp-split-b"><span class="ln-chip">Unlimited requests</span><span class="ln-chip">Most back in two days</span><span class="ln-chip">Design system kept tidy</span><span class="ln-chip">A weekly note</span></div>
+        <button class="ln-split-tab" type="button" aria-label="Open Partner"><span>Partner</span></button>
+      </div>
+    </div>
+  </div>
+</section>
