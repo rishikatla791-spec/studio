@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi studio: the motion library. Thirty effects from two reels Rishi shared on 9 December 2026, each a live demo
+       that runs on any colours. Effects live in fx/effects/<id>.js; the engine is fx/core.js; the list is fx/registry.js. -->
+  <title>Rishi · Motion library</title>
+  <meta name="description" content="Thirty motion effects, each a live demo you can slow down, recolour, switch off and copy.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="mark/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="fx/library.css">
+  <script src="palette.js"></script>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script type="module" src="fx/library.js"></script>
+</head>
+<body>
+<a class="ln-skip" href="#fxl-grid">Skip to the effects</a>
+
+<header class="bk-bar" style="view-transition-name:sv-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <div class="bk-bar-end">
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="bk-wrap">
+    <header class="fxl-head">
+      <p class="bk-cap">Motion library · 30 effects</p>
+      <h1 class="fxl-title">Every move, ready to use.</h1>
+      <p class="fxl-lede">Thirty effects from two reels: twenty motion design basics and ten sites that move in ways people remember. Open one to play with it, slow it down, switch motion off, try it on any colours and copy the code.</p>
+    </header>
+
+    <ul class="fxl-filters" id="fxl-filters" aria-label="Filter by kind"></ul>
+    <ul class="fxl-grid" id="fxl-grid" aria-label="Effects"></ul>
+  </div>
+</main>
+
+<dialog class="fxl-dialog" id="fxl-dialog" aria-labelledby="fxl-d-title">
+  <div class="fxl-d-head">
+    <div><h2 id="fxl-d-title">Effect</h2><p id="fxl-d-sub"></p></div>
+    <button class="ln-btn is-quiet is-icon fxl-close" id="fxl-close" type="button" aria-label="Close the demo"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg></button>
+  </div>
+  <div class="fxl-stage-wrap"><div class="fxl-stage" id="fxl-stage"></div></div>
+  <p class="fxl-status" id="fxl-status" role="status" aria-live="polite"></p>
+  <div class="fxl-controls">
+    <button class="ln-btn is-ghost is-sm" id="fxl-replay" type="button"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg>Replay</button>
+    <div class="fxl-seg" id="fxl-speed" role="group" aria-label="Speed"></div>
+    <button class="ln-btn is-ghost is-sm" id="fxl-motion" type="button" aria-pressed="false"><span>Motion off</span></button>
+    <div class="fxl-colors" role="group" aria-label="Colours">
+      <div class="fxl-colors-head">
+        <span>Colours</span>
+        <div class="fxl-seg fxl-target" id="fxl-target" role="group" aria-label="Colour to change">
+          <button type="button" data-t="bg" aria-pressed="true"><b class="fxl-chip" id="fxl-chip-bg"></b>Background</button>
+          <button type="button" data-t="accent" aria-pressed="false"><b class="fxl-chip" id="fxl-chip-accent"></b>Accent</button>
+        </div>
+        <label class="fxl-pick">Any colour <input id="fxl-any" type="color" value="#020921"></label>      </div>
+      <div class="fxl-rail" id="fxl-swatches"></div>
+    </div>
+  </div>
+  <div class="fxl-info">
+    <dl>
+      <div><dt>Use it for</dt><dd id="fxl-use"></dd></div>
+      <div><dt>Try it</dt><dd id="fxl-try"></dd></div>
+      <div><dt>Seen in</dt><dd id="fxl-src"></dd></div>
+      <div><dt>Source file</dt><dd><code class="bk-mono" id="fxl-file"></code></dd></div>
+    </dl>
+    <figure class="fxl-code">
+      <pre id="fxl-snippet"></pre>
+      <button class="ln-btn is-night is-sm" id="fxl-copy" type="button">Copy</button>
+    </figure>
+  </div>
+</dialog>
+
+<footer class="bk-foot">
+  <div class="bk-wrap bk-foot-in">
+    <div style="display:grid;gap:14px"><span class="bk-foot-mask"><img src="mark/lockup.svg" alt="Rishi" width="129" height="30" data-reveal="climb"></span><p class="bk-cap">Find the way.</p></div>
+    <p class="bk-cap">Motion library · GSAP 3.15 and three.js r187 in vendor/ · 9 December 2026</p>
+  </div>
+</footer>
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

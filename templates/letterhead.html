@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: stationery template (Seven Lights, 2026-12-09). Three A4 sheets: a letterhead with a
+       sample letter, an invoice, and a compliment slip (DL, 99 x 210 mm; one shows on screen, three print to an A4 sheet with cut marks).
+       Print from Chrome: Print, paper A4, margins Default, scale 100%. Each sheet prints on exactly one page with no
+       browser headers or footers (the @page margin is zero; the sheets carry their own margins).
+       Replace every line marked "sample". Never put real bank details in a template file.
+       The sheets and the page take their look from the studio theme chosen per project: data-palette="<name>" on
+       <html> or ?palette=<name> in the address. The paper is the theme's surface and prints in its colours. -->
+  <title>Rishi · Letterhead and invoice template</title>
+  <meta name="description" content="Print stationery in the Seven Lights identity: an A4 letterhead, an invoice and a compliment slip, ready to print from Chrome.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+    [hidden] { display: none !important; }
+
+    /* bar (copied from landing.html) */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 28px; }
+    .nav nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    @media (max-width: 760px) { .nav nav { display: none; } }
+
+    /* opener */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 8; display: grid; gap: 20px; justify-items: start; }
+    .opener h1 { margin: 0; font: 600 clamp(44px, 6.6vw, 92px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); text-align: right; }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* workspace */
+    .work { padding-bottom: clamp(80px, 11vh, 140px); }
+    .work .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+    .notes { grid-column: 1 / span 3; position: sticky; top: 92px; display: grid; gap: 32px; }
+    .notes h2 { margin: 0 0 12px; font: 600 22px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .notes ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 14px; }
+    .notes ol li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 4px; font-size: 15px; line-height: 1.55; }
+    .notes ol li::before { content: counter(n, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--ink-faint); }
+    .notes .sv-list { font-size: 15px; gap: 8px; }
+    .sheets { grid-column: 4 / -1; display: grid; gap: 64px; justify-items: center; min-width: 0; --fit: 1; }
+    @media (max-width: 1120px) { .notes, .sheets { grid-column: 1 / -1; } .notes { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .notes { grid-template-columns: 1fr; } }
+    /* until the script measures the column, step the preview down so a sheet always fits */
+    @media (max-width: 920px) { .sheets { --fit: .76; } }
+    @media (max-width: 720px) { .sheets { --fit: .58; } }
+    @media (max-width: 540px) { .sheets { --fit: .44; } }
+    @media (max-width: 389px) { .sheets { --fit: .35; } }
+
+    .paper { display: grid; gap: 14px; justify-items: start; }
+    .scale-note { display: none; margin: 0; font-size: 15px; color: var(--ink-soft); justify-self: center; text-align: center; }
+    @media (max-width: 700px) { .scale-note { display: block; } }
+    .paper-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; width: 100%; }
+    .paper-label h2 { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+
+    /* ================================================================ the paper (sizes in mm and pt, true to print) */
+    .sheet { zoom: var(--fit); position: relative; width: 210mm; height: 297mm; overflow: hidden; background: var(--surface); color: var(--ink-body);
+      font: 400 10pt/1.6 var(--font-text); box-shadow: 0 0 0 1px rgb(var(--shade) / .06), 0 2px 4px rgb(var(--shade) / .05), 0 40px 80px -36px rgb(var(--shade) / .45);
+      padding: 18mm 20mm 14mm; display: grid; grid-template-rows: auto 1fr auto; }
+    .sheet.is-slip { height: 99mm; padding: 0; display: block; }
+    .sheet p { margin: 0; }
+    .sheet .mono { font: 500 9pt/1.5 var(--font-mono); letter-spacing: .01em; color: var(--ink-soft); }
+    .sheet .lbl { font: 500 9pt/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .sheet h3 { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+    .sheet img { display: block; width: auto; }
+
+    .sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; }
+    .sh-head img { height: 8mm; }
+    .sh-head address { font-style: normal; text-align: right; }
+    .sh-foot .sv-rule { margin: 0 0 4mm; }
+    .sh-foot div { display: flex; justify-content: space-between; gap: 8mm; }
+
+    /* letterhead: a narrow meta column, then the letter on a 70 character line */
+    .lh-body { display: grid; grid-template-columns: 38mm 1fr; column-gap: 12mm; align-content: start; padding-top: 24mm; }
+    .lh-meta { display: grid; gap: 5mm; align-content: start; margin: 0; }
+    .lh-meta dt { margin: 0 0 .6mm; }
+    .lh-meta dd { margin: 0; font-size: 9.5pt; color: var(--ink); }
+    .lh-letter { display: grid; gap: 3.6mm; align-content: start; max-width: 120mm; }
+    .lh-to { margin-bottom: 7mm !important; line-height: 1.5; color: var(--ink); }
+    .lh-letter h3 { font-size: 15pt; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 2.4mm; }
+    .lh-sign { margin-top: 3mm !important; }
+    .lh-name { font: 600 14pt/1.1 var(--font-display) !important; color: var(--ink); letter-spacing: -.01em; margin-top: 9mm !important; }
+
+    /* invoice */
+    .inv-body { display: grid; gap: 7.5mm; align-content: start; padding: 11mm 0 8mm; }
+    .inv-title { text-align: right; display: grid; gap: 1.5mm; }
+    .inv-title h3 { font-size: 26pt; line-height: 1; letter-spacing: -.04em; }
+    .inv-meta { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.2pt solid var(--ink); }
+    .inv-meta div { padding: 3mm 4mm 0 0; display: grid; gap: 1mm; }
+    .inv-meta dd { margin: 0; font-size: 10pt; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .inv-meta .due dd { font-weight: 600; }
+    .inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+    .inv-parties div { display: grid; gap: 1.5mm; align-content: start; }
+    .inv-parties p:not(.lbl) { line-height: 1.5; }
+    .inv-parties strong { color: var(--ink); font-weight: 600; }
+    .lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+    .lines th { text-align: left; padding: 0 0 2.4mm; border-bottom: .75pt solid var(--line-strong); font: 500 9pt/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .lines td { padding: 2.6mm 0; border-bottom: .5pt solid var(--line); vertical-align: top; color: var(--ink); }
+    .lines .n { width: 9mm; color: var(--ink-faint); font: 500 9pt/1.75 var(--font-mono); }
+    .lines .q { width: 14mm; }
+    .lines .r { width: 26mm; }
+    .lines .a { width: 28mm; }
+    .lines .q, .lines .r, .lines .a { text-align: right; white-space: nowrap; }
+    .lines td small { display: block; font-size: 9pt; color: var(--ink-soft); }
+    .lines tfoot td { border-bottom: 0; padding: 1.6mm 0; }
+    .lines tfoot tr:first-child td { padding-top: 3.4mm; }
+    .lines tfoot .k { text-align: right; padding-right: 6mm; color: var(--ink-soft); }
+    .lines tfoot .total td { padding-top: 3mm; border-top: 1.2pt solid var(--ink); font: 600 13pt/1.2 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+    .lines tfoot .total td.k { font: 500 9pt/2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+    .lines tfoot .gap td { border: 0; padding: 0; }
+    .inv-pay { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10mm; align-items: start; }
+    .pay { border-radius: 3mm; background: var(--bg); padding: 5mm 6mm; display: grid; gap: 2.6mm; }
+    .pay dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.2mm 5mm; }
+    .pay dt { font: 500 9pt/1.6 var(--font-mono); color: var(--ink-faint); }
+    .pay dd { margin: 0; font: 500 9pt/1.6 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .terms { display: grid; gap: 2.4mm; padding-top: 5mm; }
+
+    /* compliment slip: DL, 99 x 210 mm */
+    .slip-in { height: 99mm; padding: 14mm 20mm 12mm; display: grid; grid-template-columns: 1fr 86mm; column-gap: 14mm; }
+    .slip-left { display: grid; align-content: space-between; }
+    .slip-left img { height: 7mm; }
+    .slip-left h3 { font-size: 21pt; line-height: 1.02; letter-spacing: -.035em; }
+    .slip-right { display: grid; grid-template-rows: 1fr auto; gap: 6mm; }
+    .slip-lines { display: grid; align-content: end; gap: 9mm; padding-top: 6mm; }
+    .slip-lines span { display: block; height: 0; border-bottom: .5pt solid var(--line); }
+    .cut, .slip-in.is-copy { display: none; }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+
+    /* ================================================================ print: only the sheets, one per page */
+    @media print {
+      @page { size: A4; margin: 0; }
+      html, body { background: var(--surface) !important; }
+      .ln-skip, .nav, .opener, .notes, .paper-label, .scale-note, footer.site { display: none !important; }
+      main, .work, .work .wrap, .sheets, .paper { display: block !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+      .paper { break-after: page; break-inside: avoid; }
+      .paper:last-child { break-after: auto; }
+      .sheet { zoom: 1 !important; box-shadow: none !important; }
+      .sheet.is-slip { height: 297mm; }
+      .slip-in.is-copy { display: grid; }
+      .cut { display: block; position: absolute; width: 6mm; height: 0; border-top: .4pt solid var(--line-loud); }
+      .cut.is-l { left: 0; } .cut.is-r { right: 0; } .cut.is-a { top: 99mm; } .cut.is-b { top: 198mm; }
+      [data-reveal], [data-reveal] * { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#main">Skip to content</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a href="landing.html">Landing</a><a href="deck.html">Deck</a><a href="newsletter.html">Newsletter</a><a href="letterhead.html" aria-current="page">Stationery</a></nav>
+    <button class="ln-btn is-night is-sm" type="button" data-print-sheets hidden>Print the sheets</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="5" aria-hidden="true"></span>
+        <p class="cap">Template · print</p>
+        <h1 id="page-title" data-reveal="words">Letterhead and invoice</h1>
+        <p data-reveal="rise">Three sheets of A4 stationery that print from Chrome exactly as you see them: a letter, an invoice and a compliment slip. Every name, number and detail on them is sample.</p>
+        <button class="ln-btn" type="button" data-print-sheets hidden data-reveal="rise" style="--r:4"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-file"/></svg>Print or save as PDF</button>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="Print specification">
+        <li><b>Paper</b>A4, 210 × 297 mm</li>
+        <li><b>Margins</b>20 mm sides, 18 mm top</li>
+        <li><b>Ink</b>The theme's ink and paper, one lit pearl</li>
+        <li><b>Slip</b>DL, three to a sheet</li>
+        <li><b>Pages</b>One sheet each</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" aria-label="The sheets and how to print them">
+    <div class="wrap">
+      <aside class="notes" aria-labelledby="howto-title" data-reveal="fade">
+        <div>
+          <h2 id="howto-title">How to print</h2>
+          <ol>
+            <li><span>Edit the words in the file. Every line marked sample is a placeholder.</span></li>
+            <li><span>Press Print (or Ctrl P, Cmd P on a Mac) in Chrome. Paper A4, margins Default, scale 100%.</span></li>
+            <li><span>Choose Save as PDF to send it, or Pages 1, 2 or 3 to print one sheet.</span></li>
+            <li><span>The slip prints three to an A4 sheet. Trim at the marks into 99 × 210 mm slips.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h2>Rules on paper</h2>
+          <ul class="sv-list">
+            <li>One lit pearl per sheet: the one in the logo</li>
+            <li>For office printers, pick a light theme so most of the sheet stays paper</li>
+            <li>Text stays 14 mm from every edge</li>
+            <li>Figures in tabular numbers, right aligned</li>
+            <li>Bank details stay placeholders in the template</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="sheets" data-sheets>
+        <p class="scale-note">On a phone the sheets show at a reduced scale. Pinch to read them, or save the PDF.</p>
+
+        <!-- SHEET 1: letterhead with a sample letter -->
+        <article class="paper" aria-labelledby="s1-title">
+          <header class="paper-label"><h2 id="s1-title">01 · Letterhead</h2><p class="cap">A4 · sample letter</p></header>
+          <div class="sheet" data-reveal="sheet">
+            <header class="sh-head">
+              <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="129" height="30">
+              <address class="mono">Rishi Studio<br>hello@rishi.studio (sample)<br>+91 00000 00000 (sample)<br>rishi.studio</address>
+            </header>
+            <div class="lh-body">
+              <dl class="lh-meta">
+                <div><dt class="lbl">Date</dt><dd>9 December 2026</dd></div>
+                <div><dt class="lbl">Our ref</dt><dd>RS-0412 (sample)</dd></div>
+                <div><dt class="lbl">Page</dt><dd>1 of 1</dd></div>
+              </dl>
+              <div class="lh-letter">
+                <p class="lbl">Sample letter</p>
+                <p class="lh-to">Anaya Kulkarni<br>Kadam Labs<br>00 Sample Street<br>Bengaluru 560000 (sample)</p>
+                <h3>Your landing page: the direction we agreed</h3>
+                <p>Dear Anaya,</p>
+                <p>Thank you for Tuesday’s call. This letter sets down what we agreed, so we both have it in one place.</p>
+                <p>The page has one job: a visitor should understand what Kadam does within five seconds of arriving. Every section after the opening line supports that sentence, and anything that does not will wait for a later page.</p>
+                <p>I will share the outline on Friday, a first design the week after, and the built page by 23 December. You will review twice, and each review takes about twenty minutes.</p>
+                <p>If anything here reads differently from how you remember it, reply and I will correct it before we start.</p>
+                <p class="lh-sign">Warmly,</p>
+                <p class="lh-name">Rishi</p>
+                <p class="mono">Designer and builder</p>
+              </div>
+            </div>
+            <footer class="sh-foot">
+              <hr class="sv-rule">
+              <div><p class="mono">Rishi Studio · 00 Sample Road, Hyderabad 500000, India (sample)</p><p class="mono">Find the way.</p></div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- SHEET 2: invoice -->
+        <article class="paper" aria-labelledby="s2-title">
+          <header class="paper-label"><h2 id="s2-title">02 · Invoice</h2><p class="cap">A4 · sample figures</p></header>
+          <div class="sheet" data-reveal="sheet">
+            <header class="sh-head">
+              <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="129" height="30">
+              <div class="inv-title"><h3>Invoice</h3><p class="mono">RS-2026-014 · sample</p></div>
+            </header>
+            <div class="inv-body">
+              <dl class="inv-meta">
+                <div><dt class="lbl">Issued</dt><dd>9 Dec 2026</dd></div>
+                <div><dt class="lbl">Due</dt><dd>23 Dec 2026</dd></div>
+                <div><dt class="lbl">Project</dt><dd>Landing page</dd></div>
+                <div class="due"><dt class="lbl">Amount due</dt><dd>₹1,65,200.00</dd></div>
+              </dl>
+              <div class="inv-parties">
+                <div><p class="lbl">Billed to</p><p><strong>Kadam Labs Pvt Ltd</strong><br>Attn: Anaya Kulkarni<br>00 Sample Street, Bengaluru 560000<br>GSTIN 29AAAAA0000A1Z0 (sample)</p></div>
+                <div><p class="lbl">From</p><p><strong>Rishi Studio</strong><br>00 Sample Road, Hyderabad 500000<br>hello@rishi.studio (sample)<br>GSTIN 36AAAAA0000A1Z0 (sample)</p></div>
+              </div>
+              <table class="lines">
+                <caption class="ln-sr">Line items, sample figures in Indian rupees</caption>
+                <thead><tr><th class="n" scope="col">No.</th><th scope="col">Description</th><th class="q" scope="col">Qty</th><th class="r" scope="col">Rate</th><th class="a" scope="col">Amount</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">01</td><td>Direction and brief<small>One call, ten questions, one agreed sentence</small></td><td class="q">1</td><td class="r">24,000.00</td><td class="a">24,000.00</td></tr>
+                  <tr><td class="n">02</td><td>Landing page design<small>Five screens, light and dark</small></td><td class="q">5</td><td class="r">12,000.00</td><td class="a">60,000.00</td></tr>
+                  <tr><td class="n">03</td><td>Build and launch<small>Hand built, tested at four widths</small></td><td class="q">1</td><td class="r">36,000.00</td><td class="a">36,000.00</td></tr>
+                  <tr><td class="n">04</td><td>Motion pass<small>Reveals and page transitions, in hours</small></td><td class="q">8</td><td class="r">2,500.00</td><td class="a">20,000.00</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td colspan="3"></td><td class="k">Subtotal</td><td class="a">1,40,000.00</td></tr>
+                  <tr><td colspan="3"></td><td class="k">GST 18%</td><td class="a">25,200.00</td></tr>
+                  <tr class="gap"><td colspan="5" style="height:2mm"></td></tr>
+                  <tr class="total"><td colspan="3" style="border:0"></td><td class="k">Total due</td><td class="a">₹1,65,200.00</td></tr>
+                </tfoot>
+              </table>
+              <div class="inv-pay">
+                <div class="pay">
+                  <p class="lbl">Payment details · sample only</p>
+                  <dl>
+                    <dt>Account name</dt><dd>Rishi Studio</dd>
+                    <dt>Bank</dt><dd>Sample Bank, Hyderabad</dd>
+                    <dt>Account</dt><dd>0000 0000 0000</dd>
+                    <dt>IFSC</dt><dd>SAMP0000000</dd>
+                    <dt>UPI</dt><dd>rishi@sample</dd>
+                    <dt>Reference</dt><dd>RS-2026-014</dd>
+                  </dl>
+                </div>
+                <div class="terms">
+                  <p class="lbl">Terms</p>
+                  <p>Payment within 14 days of the issue date. Please quote the reference with your transfer.</p>
+                  <p>Thank you for the work together.</p>
+                </div>
+              </div>
+            </div>
+            <footer class="sh-foot">
+              <hr class="sv-rule">
+              <div><p class="mono">Rishi Studio · 00 Sample Road, Hyderabad 500000, India (sample)</p><p class="mono">Find the way.</p></div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- SHEET 3: compliment slip -->
+        <article class="paper" aria-labelledby="s3-title">
+          <header class="paper-label"><h2 id="s3-title">03 · Compliment slip</h2><p class="cap">DL · prints three to an A4</p></header>
+          <div class="sheet is-slip" data-reveal="sheet">
+            <div class="slip-in">
+              <div class="slip-left">
+                <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26">
+                <h3>With<br>compliments</h3>
+              </div>
+              <div class="slip-right">
+                <div class="slip-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="mono">hello@rishi.studio (sample)<br>+91 00000 00000 (sample) · rishi.studio</p>
+              </div>
+            </div>
+            <!-- two more copies, printed only: three slips to an A4 sheet, trimmed at the marks -->
+            <div class="slip-in is-copy" aria-hidden="true">
+              <div class="slip-left">
+                <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26">
+                <h3>With<br>compliments</h3>
+              </div>
+              <div class="slip-right">
+                <div class="slip-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="mono">hello@rishi.studio (sample)<br>+91 00000 00000 (sample) · rishi.studio</p>
+              </div>
+            </div>
+            <div class="slip-in is-copy" aria-hidden="true">
+              <div class="slip-left">
+                <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26">
+                <h3>With<br>compliments</h3>
+              </div>
+              <div class="slip-right">
+                <div class="slip-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="mono">hello@rishi.studio (sample)<br>+91 00000 00000 (sample) · rishi.studio</p>
+              </div>
+            </div>
+            <span class="cut is-l is-a" aria-hidden="true"></span><span class="cut is-r is-a" aria-hidden="true"></span><span class="cut is-l is-b" aria-hidden="true"></span><span class="cut is-r is-b" aria-hidden="true"></span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="landing.html">Landing</a><a href="newsletter.html">Newsletter</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* Print buttons (hidden without JS: use the browser's Print), and an exact fit of the sheets to the column. */
+  (() => {
+    document.querySelectorAll('[data-print-sheets]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => window.print()); });
+    const col = document.querySelector('[data-sheets]');
+    const A4 = 210 * 96 / 25.4; /* 210 mm in CSS pixels */
+    const fit = () => { col.style.setProperty('--fit', Math.min(1, col.clientWidth / A4).toFixed(4)); };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(col); else fit();
+  })();
+</script>
+</body>
+</html>

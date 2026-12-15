@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: email newsletter template (Seven Lights, 2026-12-09).
+       The email is everything between EMAIL START and EMAIL END: a 600px table layout, every style inline, no grid,
+       no flex, no script. The two blocks marked EMAIL HEAD (the <template id="nl-head"> and <style id="nl-email-css">)
+       belong in the email's own <head>. "Copy email HTML" on the page assembles the whole document for you.
+       The page around it (bar, notes, frame) is only the template page and uses the shared studio files.
+       The look comes from the studio theme chosen per project (data-palette="<name>" on <html> or ?palette=<name>).
+       In this file the email's inline styles name theme roles (var(--ink), var(--surface) and so on) so the preview
+       wears the theme; "Copy email HTML" swaps every role for the theme's plain hex, because mail apps ignore CSS
+       variables, and adds dark-mode rules for the reader's mail app taken from the theme's contrasting panel
+       (.ln-invert) when the theme is light. Copy with the button, not by hand. -->
+  <title>Rishi · Newsletter template</title>
+  <meta name="description" content="An email-safe newsletter template in the Seven Lights identity: 600px tables, inline styles, bulletproof buttons, dark mode.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+
+  <!-- EMAIL HEAD: these rules travel with the email. Inline styles carry the design; this block only adds the phone
+       sizes (and, once copied, dark mode), so a client that strips it still shows a complete, readable email. -->
+  <style id="nl-email-css">
+    @media only screen and (max-width: 620px) {
+      .nl-outer { padding: 12px 0 !important; }
+      .nl-pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .nl-h { font-size: 30px !important; line-height: 34px !important; }
+      .nl-q { font-size: 21px !important; line-height: 29px !important; }
+      .nl-col { max-width: 100% !important; }
+      .nl-col-in { padding: 0 0 32px 0 !important; }
+      .nl-fluid { max-width: 100% !important; width: 100% !important; }
+      .nl-after-cols { padding-top: 8px !important; }
+    }
+    /* Dark mode for the reader's mail app is added by "Copy email HTML" from the theme's contrasting panel. */
+  </style>
+  <template id="nl-head">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <title>Note 04 (sample)</title>
+    <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><style>table,td,div,h1,h2,h3,p,a,span{font-family:Arial,Helvetica,sans-serif !important;}</style><![endif]-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Plus+Jakarta+Sans:wght@400;600&family=Geist+Mono:wght@500&display=swap">
+  </template>
+
+  <!-- The template page only (never part of the email) -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+
+    /* bar (copied from landing.html) */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 28px; }
+    .nav nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    @media (max-width: 760px) { .nav nav { display: none; } }
+
+    /* opener */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 8; display: grid; gap: 20px; }
+    .opener h1 { margin: 0; font: 600 clamp(48px, 7vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* workspace: notes beside the email */
+    .work { padding-bottom: clamp(80px, 11vh, 140px); }
+    .work .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+    .notes { grid-column: 1 / span 4; position: sticky; top: 92px; display: grid; gap: 32px; }
+    .notes h2 { margin: 0 0 12px; font: 600 24px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .notes ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 16px; }
+    .notes ol li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 4px; font-size: 15px; line-height: 1.55; color: var(--ink-body); }
+    .notes ol li::before { content: counter(n, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--ink-faint); }
+    .notes .sv-list { font-size: 15px; gap: 8px; }
+    .notes code { font: 500 13px/1 var(--font-mono); color: var(--ink); background: var(--bg-2); padding: 2px 6px; border-radius: 6px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tools[hidden] { display: none; }
+    .tools [hidden] { display: none; }
+    .tools .ln-btn { --bh: 44px; padding: 0 18px; font-size: 14px; }
+    .tools .ln-btn[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); box-shadow: none; }
+    .status { min-height: 1.4em; margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+
+    .frame { grid-column: 5 / -1; border-radius: var(--r-xl); background: var(--bg-2); padding: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+    .frame-label { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px 14px; }
+    .inbox { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; margin: 0 0 12px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-1); }
+    .inbox img { width: 40px; height: 40px; border-radius: 10px; }
+    .inbox p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox .who { display: flex; justify-content: space-between; gap: 12px; color: var(--ink); font-weight: 600; }
+    .inbox .who span { font: 500 12px/1.6 var(--font-mono); color: var(--ink-faint); font-weight: 500; }
+    .inbox .subj { color: var(--ink); }
+    .mail { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--lift-2); }
+    .mail [role="article"] a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    @media (max-width: 1000px) { .notes, .frame { grid-column: 1 / -1; } .notes { position: static; } }
+    @media (max-width: 620px) { .frame { padding: 6px; border-radius: var(--r-lg); } .frame-label { padding: 8px 10px 12px; } .inbox { padding: 14px; grid-template-columns: 36px 1fr; gap: 12px; } .inbox img { width: 36px; height: 36px; } .mail { border-radius: 14px; } }
+
+    /* dark preview: the whole email takes the theme's contrasting roles (.ln-invert), the same values the copied
+       email's dark-mode rules use; the panel sits on the well there, as in the copied rules */
+    .mail.ln-invert .nl-panel { background-color: var(--well) !important; }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#main">Skip to content</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a href="landing.html">Landing</a><a href="deck.html">Deck</a><a href="newsletter.html" aria-current="page">Newsletter</a><a href="letterhead.html">Stationery</a></nav>
+    <a class="ln-btn is-night is-sm" href="#email">See the email</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="4" aria-hidden="true"></span>
+        <p class="cap">Template · email</p>
+        <h1 id="page-title" data-reveal="words">Newsletter</h1>
+        <p data-reveal="rise">A 600 px email built from tables and inline styles, so it reads the same in Gmail, Apple Mail and Outlook. Every name, number and link in it is sample.</p>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="What the email is built from">
+        <li><b>Width</b>600 px, fluid on phones</li>
+        <li><b>Layout</b>Tables, inline styles</li>
+        <li><b>Type</b>Brand fonts, system fallbacks</li>
+        <li><b>Images</b>Sized, with alt text</li>
+        <li><b>Modes</b>Light and dark</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" aria-label="The email and how to use it">
+    <div class="wrap">
+      <aside class="notes" aria-labelledby="howto-title" data-reveal="fade">
+        <div>
+          <h2 id="howto-title">How to use it</h2>
+          <ol>
+            <li><span>Write the issue in the marked blocks. Keep the subject under 50 characters and let the preheader finish its thought.</span></li>
+            <li><span>Upload the images and swap the relative paths for full https addresses. Export the previews as JPG or PNG first: Outlook for Windows does not show WebP.</span></li>
+            <li><span>Press “Copy email HTML” (or copy from <code>EMAIL START</code> to <code>EMAIL END</code> plus the two head blocks) and paste it into your sender’s custom HTML editor.</span></li>
+            <li><span>Point the unsubscribe link at your sender’s merge tag, then send a test to Gmail, Apple Mail and Outlook before the list.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h2>What keeps it safe</h2>
+          <ul class="sv-list">
+            <li>One 600 px table, every style inline, no grid or flex</li>
+            <li>Brand fonts first, Segoe UI, Helvetica and Arial after</li>
+            <li>Buttons are real links, drawn in VML for Outlook</li>
+            <li>Every image has a width, a height and alt text</li>
+            <li>A hidden preheader that never leaks body text</li>
+            <li>Colours that hold when the reader’s mail app is dark</li>
+          </ul>
+        </div>
+        <div class="tools" data-tools hidden>
+          <button class="ln-btn is-night" type="button" data-copy-email><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-copy"/></svg>Copy email HTML</button>
+          <button class="ln-btn is-ghost" type="button" data-dark aria-pressed="false"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>Dark preview</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+
+      <div class="frame" id="email" data-reveal="sheet">
+        <div class="frame-label"><p class="cap">Inbox preview · sample</p><p class="cap" aria-hidden="true">600 px</p></div>
+        <div class="inbox" aria-label="How the email shows in an inbox (sample)">
+          <img src="../mark/app-icon-192.png" alt="" width="40" height="40">
+          <div style="min-width:0">
+            <p class="who">Rishi <span>9 Dec</span></p>
+            <p class="subj">Note 04: a page is a direction (sample)</p>
+            <p>Sample: one brief, one idea, one page. What changed this month.</p>
+          </div>
+        </div>
+        <div class="ln-invert" data-nl-probe hidden></div>
+        <div class="mail" data-mail>
+<!-- EMAIL START ===================================================================================== -->
+<div role="article" aria-roledescription="email" aria-label="Note 04 (sample)" lang="en" dir="ltr" class="nl-bg" style="margin:0;padding:0;background-color:var(--bg);-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <!-- preheader: shown in the inbox list, hidden in the email; the filler keeps body text out of the preview -->
+  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;color:var(--bg);">Sample: one brief, one idea, one page. What changed this month and what comes next.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-bg" style="width:100%;border-collapse:collapse;background-color:var(--bg);">
+    <tr>
+      <td align="center" class="nl-outer" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-card" style="width:100%;max-width:600px;border-collapse:separate;background-color:var(--surface);border-radius:28px;">
+
+          <!-- masthead -->
+          <tr>
+            <td class="nl-pad" style="padding:28px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                <tr>
+                  <td valign="middle" style="width:44px;padding:0 12px 0 0;"><img src="../mark/app-icon-192.png" width="32" height="32" alt="Rishi" style="display:block;width:32px;height:32px;border:0;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--ink);"></td>
+                  <td valign="middle" class="nl-t1" style="font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.4px;color:var(--ink);">rishi</td>
+                  <td valign="middle" align="right" class="nl-t3" style="font-family:'Geist Mono',Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);">Note 04 · Dec 2026</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="nl-pad" style="padding:20px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td class="nl-rule" style="border-top:1px solid var(--line);font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+            </td>
+          </tr>
+
+          <!-- lead story -->
+          <tr>
+            <td class="nl-pad" style="padding:36px 32px 0 32px;">
+              <p class="nl-t3" style="margin:0 0 14px 0;font-family:'Geist Mono',Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);">Lead story · sample</p>
+              <h2 class="nl-h nl-t1" style="margin:0 0 18px 0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:40px;line-height:42px;font-weight:600;letter-spacing:-1.6px;color:var(--ink);">A page is a direction, not a decoration</h2>
+              <p class="nl-t2" style="margin:0 0 24px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:27px;color:var(--ink-body);">Sample: this month I rebuilt a landing page from a single sentence. Before any pixel, we agreed on what one visitor should understand in five seconds. Everything else followed from that line.</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="nl-pad" style="padding:0 32px;">
+              <img src="previews/landing.webp" width="536" height="335" alt="The landing page template: a large headline, two buttons and the seven-pearl mark on a soft page" class="nl-fluid" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:var(--ink-soft);background-color:var(--bg-2);">
+            </td>
+          </tr>
+          <tr>
+            <td class="nl-pad" style="padding:24px 32px 0 32px;">
+              <p class="nl-t2" style="margin:0 0 24px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;color:var(--ink-body);">Here is what changed, what I would do again, and the one question I now ask every client first: what should a stranger know after one glance?</p>
+              <!-- bulletproof button: VML for Outlook, a padded link everywhere else -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                <tr>
+                  <td align="center" bgcolor="var(--brand)" class="nl-btn" style="border-radius:999px;background-color:var(--brand);">
+                    <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://example.com/notes/04" style="height:48px;v-text-anchor:middle;width:210px;" arcsize="50%" stroke="f" fillcolor="var(--brand)"><w:anchorlock/><center style="color:var(--on-brand);font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Read the full note</center></v:roundrect><![endif]-->
+                    <!--[if !mso]><!--><a href="https://example.com/notes/04" style="display:inline-block;padding:14px 28px;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:600;color:var(--on-brand);text-decoration:none;border-radius:999px;background-color:var(--brand);mso-hide:all;">Read the full note</a><!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- two short items: columns that stack on phones without a media query -->
+          <tr>
+            <td class="nl-pad" style="padding:48px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td class="nl-rule" style="border-top:1px solid var(--line);font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>
+              <p class="nl-t3" style="margin:24px 0 20px 0;font-family:'Geist Mono',Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);">Also this month · sample</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="nl-pad" style="padding:0 32px;font-size:0;line-height:0;" align="left">
+              <!--[if mso]><table role="presentation" width="536" cellpadding="0" cellspacing="0" border="0"><tr><td width="268" valign="top"><![endif]-->
+              <div class="nl-col" style="display:inline-block;width:100%;max-width:268px;vertical-align:top;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                  <tr>
+                    <td class="nl-col-in" style="padding:0 12px 0 0;">
+                      <img src="previews/slides.webp" width="256" height="160" alt="A title slide: “A clear direction for your launch.” beside the seven-pearl mark" class="nl-fluid" style="display:block;width:100%;max-width:256px;height:auto;border:0;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:var(--ink-soft);background-color:var(--bg-2);">
+                      <h3 class="nl-t1" style="margin:18px 0 8px 0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:25px;font-weight:600;letter-spacing:-0.4px;color:var(--ink);">A slide set that explains itself</h3>
+                      <p class="nl-t2" style="margin:0 0 10px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;color:var(--ink-body);">Sample: five layouts, one idea each. Title, section, content, quote and end.</p>
+                      <p style="margin:0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;"><a href="https://example.com/slides" class="nl-link" style="color:var(--brand-text);font-weight:600;text-decoration:underline;">See the slides</a></p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <!--[if mso]></td><td width="268" valign="top"><![endif]-->
+              <div class="nl-col" style="display:inline-block;width:100%;max-width:268px;vertical-align:top;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+                  <tr>
+                    <td class="nl-col-in" style="padding:0 0 0 12px;">
+                      <img src="previews/posts.webp" width="256" height="160" alt="Square and portrait social posts set on the same grid as the site" class="nl-fluid" style="display:block;width:100%;max-width:256px;height:auto;border:0;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:var(--ink-soft);background-color:var(--bg-2);">
+                      <h3 class="nl-t1" style="margin:18px 0 8px 0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:25px;font-weight:600;letter-spacing:-0.4px;color:var(--ink);">Posts that read at a glance</h3>
+                      <p class="nl-t2" style="margin:0 0 10px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;color:var(--ink-body);">Sample: square and portrait frames, built from the same grid as the site.</p>
+                      <p style="margin:0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;"><a href="https://example.com/posts" class="nl-link" style="color:var(--brand-text);font-weight:600;text-decoration:underline;">See the posts</a></p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <!--[if mso]></td></tr></table><![endif]-->
+            </td>
+          </tr>
+
+          <!-- quote -->
+          <tr>
+            <td class="nl-pad nl-after-cols" style="padding:48px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-well" style="width:100%;border-collapse:separate;background-color:var(--bg-2);border-radius:20px;">
+                <tr>
+                  <td style="padding:32px 28px;">
+                    <p class="nl-q nl-t1" style="margin:0 0 18px 0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:25px;line-height:32px;font-weight:600;letter-spacing:-0.6px;color:var(--ink);">“We stopped debating colours and started agreeing on the sentence. The page was easy after that.”</p>
+                    <p class="nl-t3" style="margin:0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:21px;color:var(--ink-soft);"><strong class="nl-t1" style="color:var(--ink);">Anaya Kulkarni</strong>, Founder, Kadam · sample</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- call to action: the contrasting panel inside the email -->
+          <tr>
+            <td class="nl-pad" style="padding:24px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-panel ln-invert" bgcolor="var(--bg)" style="width:100%;border-collapse:separate;background-color:var(--bg);border-radius:20px;">
+                <tr>
+                  <td style="padding:36px 28px;">
+                    <p style="margin:0 0 12px 0;font-family:'Geist Mono',Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);">Open for January · sample</p>
+                    <h3 style="margin:0 0 12px 0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:28px;line-height:31px;font-weight:600;letter-spacing:-0.9px;color:var(--ink);">Have an idea that needs a direction?</h3>
+                    <p style="margin:0 0 24px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:var(--ink-body);">Sample: two project spots are open in January. Reply to this email or book a short call.</p>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                      <tr>
+                        <td align="center" bgcolor="var(--brand)" style="border-radius:999px;background-color:var(--brand);">
+                          <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://example.com/call" style="height:48px;v-text-anchor:middle;width:170px;" arcsize="50%" stroke="f" fillcolor="var(--brand)"><w:anchorlock/><center style="color:var(--on-brand);font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Book a call</center></v:roundrect><![endif]-->
+                          <!--[if !mso]><!--><a href="https://example.com/call" style="display:inline-block;padding:14px 28px;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:600;color:var(--on-brand);text-decoration:none;border-radius:999px;background-color:var(--brand);mso-hide:all;">Book a call</a><!--<![endif]-->
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- signature -->
+          <tr>
+            <td class="nl-pad" style="padding:40px 32px 36px 32px;">
+              <p class="nl-t2" style="margin:0 0 20px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:var(--ink-body);">Until the next note,</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td valign="middle" style="padding:0 14px 0 0;"><img src="../mark/app-icon-192.png" width="48" height="48" alt="Rishi mark: seven pearls on night" style="display:block;width:48px;height:48px;border:0;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--ink);"></td>
+                  <td valign="middle" style="padding:0;">
+                    <p class="nl-t1" style="margin:0;font-family:'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.3px;color:var(--ink);">Rishi</p>
+                    <p class="nl-t3" style="margin:2px 0 0 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;color:var(--ink-soft);">Designer and builder · Find the way.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- footer, outside the card -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse;">
+          <tr>
+            <td class="nl-pad" style="padding:24px 32px 12px 32px;">
+              <p class="nl-t3" style="margin:0 0 10px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:var(--ink-soft);">You are getting Notes because you signed up at rishi.studio (sample). One email a month, never more.</p>
+              <p class="nl-t3" style="margin:0 0 10px 0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:var(--ink-soft);"><a href="https://example.com/unsubscribe" class="nl-link" style="color:var(--brand-text);text-decoration:underline;">Unsubscribe (sample link)</a> &nbsp;·&nbsp; <a href="https://example.com/preferences" class="nl-link" style="color:var(--brand-text);text-decoration:underline;">Update preferences</a> &nbsp;·&nbsp; <a href="https://example.com/notes/04" class="nl-link" style="color:var(--brand-text);text-decoration:underline;">View in a browser</a></p>
+              <p class="nl-t3" style="margin:0;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:var(--ink-soft);">Rishi Studio, 00 Sample Road, Hyderabad 500000, India (sample address)</p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</div>
+<!-- EMAIL END ======================================================================================= -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="landing.html">Landing</a><a href="letterhead.html">Stationery</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* Template page tools: copy the finished email document (theme roles baked to hex), and preview dark mode. Without JS both stay hidden. */
+  (() => {
+    const tools = document.querySelector('[data-tools]');
+    const mail = document.querySelector('[data-mail]');
+    const status = tools.querySelector('.status');
+    tools.hidden = false;
+    const say = (text) => { status.textContent = text; clearTimeout(say.t); say.t = setTimeout(() => { status.textContent = ''; }, 3200); };
+
+    const dark = tools.querySelector('[data-dark]');
+    const probe = document.querySelector('[data-nl-probe]');
+    const isDarkGround = () => {
+      const on = mail.classList.contains('ln-invert');
+      mail.classList.remove('ln-invert');
+      const d = getComputedStyle(mail).colorScheme.includes('dark');
+      mail.classList.toggle('ln-invert', on);
+      return d;
+    };
+    // A dark theme is already dark, so the reader's dark mode changes nothing and the preview button hides.
+    const syncDark = () => {
+      const hide = isDarkGround();
+      dark.hidden = hide;
+      if (hide) { mail.classList.remove('ln-invert'); dark.setAttribute('aria-pressed', 'false'); }
+    };
+    syncDark();
+    new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
+    dark.addEventListener('click', (e) => {
+      const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', String(on));
+      mail.classList.toggle('ln-invert', on);
+    });
+
+    // Mail apps ignore CSS variables: turn every var(--role) into the theme's value, read where it is used.
+    const cv = document.createElement('canvas').getContext('2d');
+    const hex = (v) => { cv.fillStyle = '#000000'; cv.fillStyle = v; return cv.fillStyle.toUpperCase().replace('RGBA', 'rgba'); };
+    const resolve = (text, el) => text.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/g, (m, name, fb) => {
+      const v = getComputedStyle(el).getPropertyValue(name).trim() || (fb || '').trim();
+      return v ? hex(v) : m;
+    });
+    const bake = (live, copy) => {
+      if (live.nodeType === 1) {
+        for (const attr of ['style', 'bgcolor']) {
+          const v = live.getAttribute(attr);
+          if (v && v.includes('var(')) copy.setAttribute(attr, resolve(v, live));
+        }
+        copy.classList.remove('ln-invert');
+        if (copy.getAttribute('class') === '') copy.removeAttribute('class');
+      } else if (live.nodeType === 8 && live.nodeValue.includes('var(')) {
+        copy.nodeValue = resolve(live.nodeValue, live.parentElement);
+      }
+      for (let i = 0; i < live.childNodes.length; i++) bake(live.childNodes[i], copy.childNodes[i]);
+    };
+    // Dark mode for the reader's mail app: the theme's contrasting panel, only when the theme itself is light.
+    const darkCss = () => {
+      if (isDarkGround()) return '';
+      const p = (name) => hex(getComputedStyle(probe).getPropertyValue(name).trim());
+      const t = { t1: p('--ink'), t2: p('--ink-body'), t3: p('--ink-soft'), link: p('--brand-text') };
+      return '\n@media (prefers-color-scheme: dark) {\n' +
+        '  .nl-bg { background-color: ' + p('--bg') + ' !important; }\n' +
+        '  .nl-card { background-color: ' + p('--surface') + ' !important; }\n' +
+        '  .nl-well { background-color: ' + p('--bg-2') + ' !important; }\n' +
+        '  .nl-panel { background-color: ' + p('--well') + ' !important; }\n' +
+        '  .nl-t1 { color: ' + t.t1 + ' !important; }\n  .nl-t2 { color: ' + t.t2 + ' !important; }\n' +
+        '  .nl-t3 { color: ' + t.t3 + ' !important; }\n  .nl-link { color: ' + t.link + ' !important; }\n' +
+        '  .nl-rule { border-color: ' + p('--line') + ' !important; }\n' +
+        '  .nl-btn, .nl-btn a { background-color: ' + p('--brand') + ' !important; }\n' +
+        '  .nl-btn a { color: ' + p('--on-brand') + ' !important; }\n}\n' +
+        '[data-ogsc] .nl-t1 { color: ' + t.t1 + ' !important; }\n[data-ogsc] .nl-t2 { color: ' + t.t2 + ' !important; }\n' +
+        '[data-ogsc] .nl-t3 { color: ' + t.t3 + ' !important; }\n[data-ogsc] .nl-link { color: ' + t.link + ' !important; }';
+    };
+    const emailDoc = () => {
+      const on = mail.classList.contains('ln-invert');
+      mail.classList.remove('ln-invert');
+      const copy = mail.cloneNode(true);
+      bake(mail, copy);
+      const ground = hex(getComputedStyle(mail).getPropertyValue('--bg').trim());
+      const css = document.getElementById('nl-email-css').textContent.trim() + darkCss();
+      mail.classList.toggle('ln-invert', on);
+      const head = document.getElementById('nl-head').innerHTML.trim();
+      return '<!doctype html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">\n<head>\n' +
+        head + '\n<style>\n' + css + '\n</style>\n</head>\n<body class="nl-bg" style="margin:0;padding:0;word-spacing:normal;background-color:' + ground + ';">\n' + copy.innerHTML.trim() + '\n</body>\n</html>\n';
+    };
+    window.rkEmailDoc = emailDoc;
+
+    tools.querySelector('[data-copy-email]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailDoc());
+        say('Copied. Paste it into your sender.');
+      } catch (err) {
+        say('Copy was blocked. Use view source instead.');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

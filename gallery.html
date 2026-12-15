@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi studio: the images room. The photo collection (photos/, cut-outs with clear backgrounds) shown on any
+       ground from the colour collection, with a viewer and downloads. Data: gallery-data.js (RK_PHOTOS),
+       palette.js (RK_PALETTE). Logic: gallery-page.js. These photos are for frontend designs, not the identity showcase. -->
+  <title>Rishi · Images</title>
+  <meta name="description" content="The studio's photo collection: 26 cut-out portraits, shown on any colour from the collection, ready to download.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="palette.js"></script>
+  <script src="gallery-data.js"></script>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="gallery-page.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#gl-grid">Skip to the photos</a>
+
+<header class="bk-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <div class="bk-bar-end">
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="bk-wrap">
+    <header class="gl-head">
+      <p class="bk-cap">Images · the photo collection</p>
+      <h1 class="gl-title">Real light, on any ground.</h1>
+      <p class="gl-lede">Twenty-six cut-out portraits with clear backgrounds, so each one sits on any colour from the collection. Pick a ground, open a photo to see it large, and download the PNG or WebP. For frontend designs; the photo recipe is in the <a href="imagery.html">imagery guide</a>.</p>
+    </header>
+
+    <div class="gl-tools">
+      <div class="gl-filter" role="group" aria-label="Show">
+        <button type="button" data-g="all" aria-pressed="true">All <span id="gl-n-all"></span></button>
+        <button type="button" data-g="women" aria-pressed="false">Women <span id="gl-n-women"></span></button>
+        <button type="button" data-g="men" aria-pressed="false">Men <span id="gl-n-men"></span></button>
+        <button type="button" data-g="outfit" aria-pressed="false">Outfit <span id="gl-n-outfit"></span></button>
+      </div>
+      <div class="gl-grounds" role="group" aria-label="Ground behind the photos">
+        <span class="gl-grounds-cap">Ground</span>
+        <div class="gl-rail" id="gl-rail"></div>
+      </div>
+    </div>
+
+    <ul class="gl-grid" id="gl-grid" aria-label="Photos"></ul>
+  </div>
+</main>
+
+<dialog class="gl-view" id="gl-view" aria-labelledby="gl-v-name">
+  <div class="gl-v-stage" id="gl-v-stage"><img id="gl-v-img" alt=""></div>
+  <div class="gl-v-bar">
+    <div class="gl-v-text"><h2 id="gl-v-name">Photo</h2><p id="gl-v-alt"></p></div>
+    <div class="gl-v-actions">
+      <a class="ln-btn is-ghost is-sm" id="gl-v-png" download>PNG</a>
+      <a class="ln-btn is-ghost is-sm" id="gl-v-webp" download>WebP</a>
+      <button class="ln-btn is-ghost is-sm is-icon" id="gl-v-prev" type="button" aria-label="Previous photo"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-arrow-left"/></svg></button>
+      <button class="ln-btn is-ghost is-sm is-icon" id="gl-v-next" type="button" aria-label="Next photo"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></button>
+      <button class="ln-btn is-sm is-icon" id="gl-v-close" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

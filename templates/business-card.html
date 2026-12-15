@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: business card (Seven Lights, 2026-12-09). 85 x 55 mm, front (night) and back (first light).
+       Print: open in Chrome, Print, "More settings": margins None, background graphics on. Each side prints on its own
+       91 x 61 mm page: the card at true size plus 3 mm bleed on every side. The details on the back are placeholders
+       (example.com, 00000): replace them. The page says they are sample; the card itself does not. -->
+  <title>Rishi · Business card</title>
+  <meta name="description" content="A print-ready 85 by 55 mm business card in the Seven Lights identity, front and back, with 3 mm bleed.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+
+    /* ---------------------------------------------------------------- bar (the template pages' shell) */
+    .nav { position: sticky; top: 0; z-index: 40; background: rgb(246 246 255 / .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 24px; }
+    .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    .act[hidden], [data-print][hidden] { display: none; }
+    @media (max-width: 760px) { .nav nav a:not(.all), .nav .act { display: none; } }
+
+    /* ---------------------------------------------------------------- opener: title and spec rows */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 7; display: grid; gap: 20px; justify-items: start; }
+    .opener h1 { margin: 0; font: 600 clamp(48px, 7vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); text-align: right; }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; }
+    .specs .is-sample { color: var(--brand-text); }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- the two sides, large on screen */
+    .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px var(--gutter); padding-bottom: clamp(80px, 11vh, 140px); }
+    @media (max-width: 900px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+    .side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+    .side-label { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .side-label b { font: 600 17px/1.2 var(--font-display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+    .side-label span:last-child { margin-left: auto; text-align: right; }
+    /* the card is drawn at true size in mm and zoomed to fill its column on screen (script sets --z; these are the fallbacks) */
+    .card { --z: 1.8; zoom: var(--z); width: 85mm; height: 55mm; position: relative; overflow: hidden; border-radius: 3mm;
+      box-shadow: 0 0 0 .3px rgb(var(--shade) / .12), 0 1px 1px rgb(var(--shade) / .1), 0 18px 34px -16px rgb(var(--shade) / .45); }
+    @media (max-width: 1199px) { .card { --z: 1.2; } }
+    @media (max-width: 900px) { .card { --z: 1.5; } }
+    @media (max-width: 599px) { .card { --z: 1.05; } }
+    @media (max-width: 419px) { .card { --z: .85; } }
+    .front { background: var(--night); display: grid; place-items: center; --sv-ink: #F2F3FC; --sv-line: #3A3F82; }
+    .front .sv-mark { width: 50mm; }
+    .back { background: var(--first-light); padding: 6mm 6.5mm; display: grid; align-content: space-between; }
+    .back img { height: 5.2mm; width: auto; display: block; }
+    .name { margin: 0; font: 600 13pt/1.1 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+    .role { margin: 1mm 0 0; font-size: 8pt; color: var(--ink-soft); }
+    .lines { margin: 0; font: 500 7pt/1.6 var(--font-mono); color: var(--ink-soft); letter-spacing: .01em; }
+
+    /* ---------------------------------------------------------------- how to use it */
+    .howto { padding-block: clamp(64px, 9vh, 112px); background: var(--bg-2); }
+    .howto .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px var(--gutter); align-items: start; }
+    .howto-head { grid-column: 1 / span 4; display: grid; gap: 14px; justify-items: start; }
+    .howto h2 { margin: 0; font: 600 clamp(30px, 3.4vw, 44px)/1.02 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .howto h3 { margin: 0 0 14px; font: 600 20px/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .howto-head p { margin: 0; color: var(--ink-soft); }
+    .howto ol { grid-column: 5 / span 4; margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 16px; }
+    .howto ol li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; gap: 4px; font-size: 15px; line-height: 1.55; }
+    .howto ol li::before { content: counter(n, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--ink-faint); }
+    .howto .keep { grid-column: 9 / -1; }
+    .howto .keep .sv-list { font-size: 15px; gap: 8px; }
+    @media (max-width: 1000px) { .howto-head { grid-column: 1 / -1; } .howto ol { grid-column: 1 / span 6; } .howto .keep { grid-column: 7 / -1; } }
+    @media (max-width: 680px) { .howto ol, .howto .keep { grid-column: 1 / -1; } }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+    footer.site a:hover { color: var(--ink); }
+
+    /* ---------------------------------------------------------------- print: each side on its own 91 x 61 mm page (85 x 55 + 3 mm bleed) */
+    @media print {
+      @page { size: 91mm 61mm; margin: 0; }
+      html, body { background: none; }
+      .ln-skip, .nav, .opener, .howto, footer.site, .side-label { display: none !important; }
+      main .wrap { width: auto; margin: 0; }
+      .sides { display: block; padding: 0; }
+      .side { display: block; width: 91mm; height: 61mm; padding: 3mm; break-after: page; animation: none !important; transform: none !important; opacity: 1 !important; }
+      .side:last-child { break-after: auto; }
+      .card { zoom: 1; border-radius: 0; box-shadow: none; outline: 3mm solid; }
+      .front { outline-color: var(--night); }
+      .back { outline-color: var(--first-light); }
+    }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#card">Skip to the card</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a class="all" href="index.html">All templates</a><a href="letterhead.html">Stationery</a><a href="slide.html">Slides</a><a href="social-post.html">Posts</a><a href="business-card.html" aria-current="page">Card</a></nav>
+    <button class="ln-btn is-night is-sm act" type="button" data-print hidden>Print the card</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="6" aria-hidden="true"></span>
+        <p class="cap">Template · print</p>
+        <h1 id="page-title" data-reveal="words">Business card</h1>
+        <p data-reveal="rise">The front carries the symbol alone on night; the back carries the wordmark, the name and the details on first light. The email, phone and web address on the back are sample placeholders.</p>
+        <button class="ln-btn" type="button" data-print hidden data-reveal="rise" style="--r:4"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-file"/></svg>Print or save as PDF</button>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="What the card is built from">
+        <li><b>Size</b>85 × 55 mm</li>
+        <li><b>Bleed</b>3 mm, pages of 91 × 61 mm</li>
+        <li><b>Front</b>Symbol on night</li>
+        <li><b>Back</b>Wordmark and details on first light</li>
+        <li><b>Details</b><span class="is-sample">Sample placeholders</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="sides" id="card">
+      <section class="side" data-reveal="rise" aria-labelledby="front-label"><p class="side-label" id="front-label"><span>01</span><b>Front</b><span>Night</span></p>
+        <div class="card front"><span class="sv-mark" data-seven-mark aria-label="Rishi symbol"></span></div>
+      </section>
+      <section class="side" data-reveal="rise" style="--r:4" aria-labelledby="back-label"><p class="side-label" id="back-label"><span>02</span><b>Back</b><span>First light · sample details</span></p>
+        <div class="card back">
+          <img src="../mark/wordmark.svg" alt="rishi">
+          <div><p class="name">Rishi</p><p class="role">Designer and builder</p></div>
+          <p class="lines">hello@example.com<br>+91 00000 00000<br>example.com</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <div class="wrap">
+      <div class="howto-head">
+        <h2 id="howto-title">How to use it</h2>
+        <p>The card is drawn in millimetres, so the print is exactly the size of a real card.</p>
+      </div>
+      <ol>
+        <li><span>Replace the email, phone and web address on the back with your own. Keep three lines at most.</span></li>
+        <li><span>Print from Chrome. Under More settings, set margins to None and turn on background graphics.</span></li>
+        <li><span>Each side prints on its own 91 × 61 mm page: the card plus 3 mm of bleed, ready for a print shop.</span></li>
+        <li><span>Choose Save as PDF to send the file, and ask the printer for uncoated stock, 350 gsm or heavier.</span></li>
+      </ol>
+      <div class="keep">
+        <h3>What keeps it on brand</h3>
+        <ul class="sv-list">
+          <li>The symbol alone on the front, centred</li>
+          <li>One lit pearl a side, and only in the mark</li>
+          <li>6 mm quiet margin on the back</li>
+          <li>Night and first light, nothing else</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="index.html">All templates</a><a href="letterhead.html">Stationery</a><a href="slide.html">Slides</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* zoom each card to fill its column on screen (print always uses true size), and wire the print buttons */
+  (() => {
+    const CARD_PX = 85 * 96 / 25.4; /* 85 mm at 96 px per inch */
+    const MAX_ZOOM = 1.85;
+    const fit = (side) => {
+      const card = side.querySelector('.card');
+      card.style.setProperty('--z', Math.min(MAX_ZOOM, side.clientWidth / CARD_PX).toFixed(3));
+    };
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.side').forEach((s) => { fit(s); ro.observe(s); });
+    document.querySelectorAll('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => window.print()); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* Seven Lights: the signature of Rishi's identity (2026-11-29).
+ * Seven pearls at the real sky positions of the Saptarishi; Dubhe, the pointer star, is the one lit pearl.
+ * Load after tokens.css and brand.css; seven.js draws the SVGs.
+ *
+ *   <span class="sv-mark" data-seven-mark></span>                     the symbol, inline (set its width)
+ *   <span class="sv-loader" data-verbs data-seven-loader>              pearls light one by one, brand words beside
+ *     <span class="sv-sky" aria-hidden="true"></span><span class="ln-verb-word">Reading the sky…</span></span>
+ *   <span class="sv-count" data-n="3" aria-label="3 of 7"></span>      chapter marker: the Dipper drawn up to n
+ *   <hr class="sv-rule">                                               hairline that starts with one pearl
+ *   <ul class="sv-list">                                               pearls as bullets
+ *   <ol class="sv-steps" data-step="2">                                steps as pearls on a line: done ink, current pearl violet
+ *
+ * Rules: outside the logo, at most one lit (ember) pearl per view; never a glow; never a star shape. Reduced motion shows the finished state.
+ */
+
+:is(.ln-night, [data-theme="dark"]) {
+  --sv-ink: #F2F3FC;
+  --sv-dim: rgb(246 246 255 / .2);
+  --sv-line: #3A3F82;
+}
+
+/* ------------------------------------------------------------------ the mark, inline */
+.sv-mark { display: inline-block; width: 96px; color: var(--sv-ink, var(--ink)); line-height: 0; vertical-align: middle; }
+.sv-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sv-mark .sv-line { stroke: var(--sv-line); }
+.sv-mark .sv-pearl { fill: currentColor; }
+.sv-mark .sv-pearl.is-lit { fill: var(--sv-lit); }
+
+/* ------------------------------------------------------------------ the loader */
+.sv-loader { display: inline-flex; align-items: center; gap: 14px; font: 500 15px/1.3 var(--font-text); color: var(--brand-text); }
+.sv-sky { display: inline-block; width: 46px; flex: none; line-height: 0; }
+.sv-sky svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sv-sky circle { fill: var(--sv-ink, var(--ink)); opacity: .16; animation: sv-light var(--sv-beat) var(--ease-inout) infinite; animation-delay: calc(var(--i) * var(--sv-beat) / 11); }
+.sv-sky circle.is-lit { fill: var(--sv-lit); }
+.sv-loader.is-paused circle, .sv-sky.is-paused circle { animation-play-state: paused; }
+@keyframes sv-light {
+  0% { opacity: .16; }
+  8% { opacity: 1; }
+  62% { opacity: 1; }
+  78%, 100% { opacity: .16; }
+}
+.sv-loader.is-large { font-size: 20px; gap: 18px; }
+.sv-loader.is-large .sv-sky { width: 72px; }
+
+/* ------------------------------------------------------------------ the chapter marker */
+.sv-count { display: inline-block; width: 52px; line-height: 0; color: var(--sv-ink, var(--ink)); vertical-align: middle; }
+.sv-count svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sv-count circle { fill: currentColor; opacity: .2; }
+.sv-count circle.is-on { opacity: 1; }
+.sv-count circle.is-lit { fill: var(--sv-lit); opacity: 1; }
+.sv-count path { stroke: var(--sv-line); stroke-width: 3.2; fill: none; stroke-linecap: round; }
+
+/* ------------------------------------------------------------------ the rule: a hairline that starts with a pearl */
+.sv-rule {
+  border: 0; height: 10px; margin: var(--s-7) 0; color: var(--sv-ink, var(--ink));
+  background:
+    radial-gradient(circle at 5px 50%, currentColor 3.6px, transparent 4.2px) no-repeat,
+    linear-gradient(var(--line), var(--line)) 18px 50% / calc(100% - 18px) 1px no-repeat;
+}
+
+/* ------------------------------------------------------------------ pearl bullets */
+.sv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sv-list > li {
+  padding-left: 22px; color: var(--ink-body);
+  background: radial-gradient(circle at 5px .78em, var(--sv-ink, var(--ink)) 3.2px, transparent 3.8px) no-repeat;
+}
+
+/* ------------------------------------------------------------------ steps */
+.sv-steps { --pearl-size: 14px; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; counter-reset: sv; }
+.sv-steps > li { position: relative; padding-top: calc(var(--pearl-size) + 14px); font: 500 13px/1.35 var(--font-text); color: var(--ink-faint); counter-increment: sv; }
+.sv-steps > li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: var(--pearl-size); height: var(--pearl-size); border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  transition: background var(--t-ui) var(--ease-ui), box-shadow var(--t-ui) var(--ease-ui);
+}
+.sv-steps > li::after {
+  content: ""; position: absolute; top: calc(var(--pearl-size) / 2); left: calc(var(--pearl-size) + 8px); right: 8px; height: 1px;
+  background: var(--line);
+}
+.sv-steps > li:last-child::after { display: none; }
+.sv-steps > li.is-done { color: var(--ink-soft); }
+.sv-steps > li.is-done::before { background: var(--sv-ink, var(--ink)); box-shadow: none; }
+.sv-steps > li.is-done::after { background: var(--sv-ink, var(--ink)); opacity: .5; }
+.sv-steps > li.is-current { color: var(--ink); }
+.sv-steps > li.is-current::before { background: var(--pearl); box-shadow: 0 0 0 5px rgb(115 89 219 / .18); }
+
+@media (max-width: 560px) {
+  .sv-steps { grid-auto-flow: row; gap: 14px; }
+  .sv-steps > li { padding: 0 0 0 calc(var(--pearl-size) + 14px); }
+  .sv-steps > li::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-sky circle { animation: none; opacity: 1; }
+}

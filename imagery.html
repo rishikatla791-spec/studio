@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: the imagery guide (Seven Lights, companion to the brand book, 2026-12-09).
+       People photos belong on this page: it is the guide for them. Links the shared files, never edits them. -->
+  <title>Rishi · Imagery guide</title>
+  <meta name="description" content="How Rishi’s pictures look: real light, real people, quiet grounds. The photo recipe for his own photos, the cut-out kit for mock-ups, do and don’t, illustration and the specs.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="mark/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="book.css">
+  <style>
+    /* ---------------------------------------------------------------- guide shell (shared look with voice.html) */
+    .gd-cover .bk-cover-text { gap: 26px; }
+    .gd-title { margin: 0; font: 600 clamp(50px, 6.4vw, 96px)/.93 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .gd-cover .bk-contents .sv-count { width: 46px; }
+    .bk-sub h3 { text-wrap: balance; }
+    .gd-next { margin-top: clamp(40px, 6vh, 64px); }
+
+    /* ---------------------------------------------------------------- stages: one cut-out on one flat ground */
+    .gd-stage { --ground: var(--first-light); position: relative; aspect-ratio: 4 / 5; margin: 0; border-radius: var(--r-xl); overflow: hidden;
+      background: var(--ground); box-shadow: inset 0 0 0 1px rgb(54 31 119 / .07); transition: background-color var(--t-panel) var(--ease-ui); }
+    .gd-stage > img { position: absolute; left: 0; top: 8%; width: 100%; height: 92%; object-fit: contain; object-position: 50% 100%; }
+    .gd-stage.is-full > img { height: 89%; } /* full figures stand 3% above the edge; three-quarter crops sit on it */
+    .gd-tag { position: absolute; left: 16px; top: 14px; right: 16px; z-index: 2; display: flex; justify-content: space-between; gap: 8px;
+      font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cap, var(--ink-soft)); }
+    .is-first { --ground: var(--first-light); }
+    .is-soft { --ground: var(--soft-200); }
+    .is-night { --ground: var(--night); --cap: #9A9DB4; }
+    .is-plum { --ground: var(--ln-plum); --cap: #D9C3C9; }
+
+    /* ---------------------------------------------------------------- cover */
+    .gd-trio { position: relative; display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: end; gap: 14px; }
+    .gd-trio .gd-stage:nth-child(1) { translate: 0 -12%; }
+    .gd-trio .gd-stage:nth-child(3) { translate: 0 8%; }
+    .gd-trio figcaption { grid-column: 1 / -1; margin-top: 32px; max-width: 46ch; }
+    @media (max-width: 960px) { .gd-trio { max-width: 560px; margin-top: 8px; } }
+
+    /* ---------------------------------------------------------------- 01 idea */
+    .gd-three { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-three li { display: grid; gap: 18px; align-content: start; }
+    .gd-three b { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-faint); }
+    .gd-three strong { display: block; margin-top: 8px; font: 600 clamp(28px, 2.6vw, 38px)/1 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .gd-three p { margin: 10px 0 0; max-width: 36ch; color: var(--ink-soft); }
+    .gd-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; aspect-ratio: 4 / 5; }
+    .gd-quad .gd-stage { aspect-ratio: auto; border-radius: var(--r-lg); }
+    .gd-quad .gd-stage > img { top: 10%; height: 90%; }
+    .gd-close-crop > img { top: 4%; height: 150%; object-position: 50% 0; }
+    @media (max-width: 860px) { .gd-three { grid-template-columns: 1fr; gap: 48px; } .gd-three li > :first-child { max-width: 420px; } }
+
+    /* ---------------------------------------------------------------- 02 recipe */
+    .gd-recipe { display: grid; gap: 0; margin: 0; }
+    .gd-recipe > div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgb(246 246 255 / .12); }
+    .gd-recipe > div:first-child { padding-top: 4px; }
+    .gd-recipe > div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .gd-recipe dt { font: 500 12px/1.7 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #9A9DB4; }
+    .gd-recipe dd { margin: 0; color: #D7D9EC; }
+    .gd-recipe dd strong { color: #F6F6FF; font-weight: 600; }
+    .gd-recipe .is-never dd { color: #F6F6FF; }
+    @media (max-width: 560px) { .gd-recipe > div { grid-template-columns: 1fr; gap: 6px; } }
+    .gd-prompt { display: grid; gap: 20px; align-content: start; }
+    .gd-prompt blockquote { margin: 0; padding: 22px 24px; border-radius: var(--r-lg); background: var(--soft-100); box-shadow: inset 0 0 0 1px var(--line);
+      font: 400 15px/1.7 var(--font-text); color: var(--ink-body); }
+    .gd-prompt .ln-btn { justify-self: start; }
+
+    .gd-frames { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-frames > figure { margin: 0; display: grid; gap: 14px; align-content: start; grid-column: span 3; }
+    .gd-frames > figure.is-wide { grid-column: span 6; }
+    .gd-frames figcaption { display: grid; gap: 4px; }
+    .gd-frames figcaption strong { font: 600 17px/1.2 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+    .gd-frames figcaption span { font-size: 14px; color: var(--ink-soft); }
+    .gd-guide { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .gd-guide i { position: absolute; display: block; }
+    .gd-guide .g-head { left: 0; right: 0; top: 8%; border-top: 1px dashed var(--soft-800); }
+    .gd-guide .g-band { left: 0; right: 0; top: 0; height: 8%; background: rgb(115 89 219 / .14); }
+    .gd-guide .g-mid { top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgb(86 57 177 / .55); }
+    .gd-guide .g-foot { left: 0; right: 0; bottom: 3%; border-top: 1px dashed var(--soft-800); }
+    .gd-guide .g-edge { left: 0; right: 0; bottom: 0; height: 3px; background: var(--soft-800); }
+    .gd-guide b { position: absolute; padding: 4px 8px; border-radius: 6px; background: rgb(255 255 255 / .92); font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft-800); white-space: nowrap; }
+    .gd-guide .l-head { right: 12px; top: calc(8% + 8px); }
+    .gd-guide .l-foot { left: 12px; bottom: calc(3% + 8px); }
+    .gd-stage.is-three > img { top: 8%; height: 118%; object-position: 50% 0; } /* the crop falls just below the knees */
+    .gd-set { position: relative; aspect-ratio: 5 / 3; border-radius: var(--r-xl); overflow: hidden; background: var(--soft-200); display: flex; justify-content: center; align-items: flex-start; }
+    .gd-set > img { position: relative; display: block; flex: none; width: auto; height: 89%; margin: 8% -3.5% 0; } /* same height, same head line; the clear sides overlap */
+    @media (max-width: 960px) { .gd-frames > figure { grid-column: span 6; } .gd-frames > figure.is-wide { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .gd-frames > figure { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- 03 grounds */
+    .gd-grounds4 { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-grounds4 li { display: grid; gap: 14px; align-content: start; }
+    .gd-grounds4 strong { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font: 600 18px/1.2 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+    .gd-grounds4 strong code { font: 500 12px/1 var(--font-mono); color: var(--ink-soft); }
+    .gd-grounds4 p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+    @media (max-width: 960px) { .gd-grounds4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; } .gd-grounds4 .gd-tag { display: none; } }
+
+    .gd-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .gd-switch .bk-cap { margin-right: 8px; }
+    .gd-switch button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill);
+      font: 500 14px/1 var(--font-text); color: var(--ink-body); background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line-strong);
+      transition: background-color var(--t-ui) var(--ease-ui), color var(--t-ui); }
+    .gd-switch button:hover { background: #fff; color: var(--ink); }
+    .gd-switch button i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(54 31 119 / .25); }
+    .gd-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+    .gd-switch button[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px rgb(255 255 255 / .7); }
+    .gd-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .gd-switch-note { margin: 0 0 28px; min-height: 1.6em; font-size: 15px; color: var(--ink-soft); }
+    .gd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-grid figure { margin: 0; display: grid; gap: 10px; }
+    .gd-grid figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+    .gd-grid figcaption strong { font: 600 16px/1.3 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+    .gd-grid[data-ground="first"] .gd-stage { --ground: var(--first-light); --cap: var(--ink-soft); }
+    .gd-grid[data-ground="soft"] .gd-stage { --ground: var(--soft-200); --cap: var(--ink-soft); }
+    .gd-grid[data-ground="night"] .gd-stage { --ground: var(--night); --cap: #9A9DB4; }
+    .gd-grid[data-ground="plum"] .gd-stage { --ground: var(--ln-plum); --cap: #D9C3C9; }
+    @media (max-width: 960px) { .gd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+    @media (max-width: 420px) { .gd-grid figcaption { flex-direction: column; gap: 2px; } }
+
+    /* ---------------------------------------------------------------- 04 do and don't */
+    .gd-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vh, 56px) var(--gutter); }
+    .gd-pair { margin: 0; display: grid; gap: 18px; align-content: start; }
+    .gd-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .gd-pair-row .gd-stage { border-radius: var(--r-lg); }
+    .gd-pair figcaption { display: grid; gap: 6px; }
+    .gd-pair figcaption strong { font: 600 19px/1.25 var(--font-display); color: var(--ink); letter-spacing: -.015em; }
+    .gd-pair figcaption span { color: var(--ink-soft); font-size: 15px; max-width: 52ch; }
+    .gd-cell { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+    .gd-cell .gd-stage { width: 100%; }
+    .gd-verdict { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 9px; border-radius: var(--r-pill);
+      font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .gd-verdict .ln-i { width: 14px; height: 14px; }
+    .gd-verdict.is-do { color: var(--ok); background: var(--ok-soft); }
+    .gd-verdict.is-dont { color: var(--bad); background: var(--bad-soft); }
+    /* the don'ts, drawn on the same pictures */
+    .dt-filter > img { filter: saturate(2.1) contrast(1.45) hue-rotate(-16deg) brightness(1.05); }
+    .dt-busy { background: radial-gradient(circle at 22% 30%, var(--soft-300) 0 14%, transparent 15%), radial-gradient(circle at 78% 72%, #F5C77A 0 18%, transparent 19%),
+      repeating-linear-gradient(118deg, var(--ln-ultra) 0 16px, var(--soft-400) 16px 32px, #A8CFF7 32px 48px, var(--ln-plum) 48px 64px); }
+    .dt-shadow > img { filter: drop-shadow(16px 20px 6px rgb(2 9 33 / .55)) drop-shadow(0 0 20px rgb(115 89 219 / .85)); }
+    .dt-crop > img { top: -16%; height: 128%; }
+    .dt-stretch > img { transform: scaleX(1.6); }
+    .dt-wash::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--soft-700); mix-blend-mode: color; opacity: .9; pointer-events: none; }
+    @media (max-width: 860px) { .gd-pairs { grid-template-columns: 1fr; } }
+
+    /* ---------------------------------------------------------------- 05 illustration */
+    .gd-draw { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-art { margin: 0; display: grid; gap: 14px; align-content: start; }
+    .gd-art.is-a { grid-column: span 7; } .gd-art.is-b { grid-column: span 5; }
+    .gd-art.is-c { grid-column: span 4; } .gd-art.is-d { grid-column: span 8; }
+    .gd-art-ground { position: relative; display: grid; place-items: center; height: clamp(300px, 30vw, 400px); padding: clamp(24px, 3vw, 44px); border-radius: var(--r-xl); overflow: hidden;
+      background: var(--first-light); box-shadow: inset 0 0 0 1px var(--line); --open-r: var(--r-xl); }
+    .gd-art-ground.is-night { background: var(--night); box-shadow: none; --sv-ink: #F2F3FC; --sv-line: #3A3F82; color: #F2F3FC; }
+    .gd-art-ground.is-soft { background: var(--soft-200); box-shadow: none; }
+    .gd-art figcaption { display: grid; gap: 4px; }
+    .gd-art figcaption strong { font: 600 17px/1.2 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+    .gd-art figcaption span { font-size: 14px; color: var(--ink-soft); max-width: 56ch; }
+    .gd-comp { width: 100%; color: var(--sv-ink, var(--ink)); line-height: 0; }
+    .gd-comp svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .gd-comp .sv-pearl { fill: currentColor; }
+    .gd-comp .sv-pearl.is-lit { fill: var(--ember); }
+    .gd-comp .sv-line { stroke: var(--sv-line); fill: none; stroke-linecap: round; }
+    .gd-comp[data-comp="sky"] { width: min(100%, 520px); }
+    .gd-comp[data-comp="route"] { width: min(100%, 340px); }
+    .gd-comp[data-comp="route"] circle { opacity: .22; }
+    .gd-comp[data-comp="route"] circle.is-on { opacity: 1; }
+    .gd-comp[data-comp="route"] path { stroke: var(--soft-700); stroke-width: 2.6; }
+    .gd-comp[data-comp="pointer"] { width: min(100%, 250px); }
+    .gd-comp[data-comp="pointer"] .sv-pearl.is-far { opacity: .22; }
+    .gd-comp[data-comp="pointer"] .pair { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+    .gd-comp[data-comp="pointer"] .north { fill: none; stroke: currentColor; stroke-width: 2.2; }
+    .gd-comp[data-comp="pointer"] .ray { stroke: var(--soft-700); stroke-width: 3.6; stroke-dasharray: .1 10; fill: none; stroke-linecap: round; }
+    .gd-comp[data-comp="pointer"] text { font: 500 15px var(--font-mono); letter-spacing: .08em; fill: var(--ink-soft); text-transform: uppercase; }
+    .gd-field { position: absolute; inset: 0; color: #F2F3FC; }
+    .gd-field span { position: absolute; display: block; width: var(--w); left: var(--x); top: var(--y); opacity: var(--o); line-height: 0; }
+    .gd-field svg { display: block; width: 100%; height: auto; }
+    .gd-field .sv-pearl { fill: currentColor; }
+    .gd-field-type { position: relative; z-index: 1; margin: 0; font: 600 clamp(40px, 5vw, 72px)/.95 var(--font-display); letter-spacing: -.03em; color: #F6F6FF; text-align: center; }
+    .gd-route-cap { margin: 24px 0 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+    .gd-route { display: grid; justify-items: center; }
+    .gd-never { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .gd-never li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong);
+      color: var(--ink-soft); font-size: 14px; text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .5); }
+    .gd-drawrules { margin-top: clamp(40px, 6vh, 64px); }
+    @media (max-width: 960px) { .gd-art.is-a, .gd-art.is-b, .gd-art.is-c, .gd-art.is-d { grid-column: 1 / -1; } .gd-art-ground { height: auto; min-height: 260px; } }
+
+    /* ---------------------------------------------------------------- 06 specs */
+    .gd-ratios { display: grid; grid-template-columns: 4fr 8fr 5fr 3.4fr; gap: 16px; align-items: end; }
+    .gd-ratios figure { margin: 0; display: grid; gap: 12px; align-content: end; min-width: 0; }
+    .gd-ratio { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--ground, var(--soft-200)); }
+    .gd-ratio > img { position: absolute; left: 0; width: 100%; top: 8%; height: 92%; object-fit: contain; object-position: 50% 100%; }
+    .gd-ratio.is-shot { box-shadow: var(--lift-2); }
+    .gd-ratio.is-shot > img { inset: 0; top: 0; height: 100%; object-fit: cover; }
+    .gd-ratio.is-sq > img { top: 8%; height: 150%; object-position: 50% 0; }
+    .gd-ratios figcaption { display: grid; gap: 4px; align-content: start; min-height: 76px; }
+    .gd-ratios figcaption strong { font: 600 clamp(22px, 2vw, 28px)/1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .gd-ratios figcaption span { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+    @media (max-width: 860px) { .gd-ratios { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; row-gap: 32px; } }
+    .gd-spec { margin: 0; display: grid; }
+    .gd-spec > div { position: relative; display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 8px 24px; padding: 18px 0; }
+    .gd-hair { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); }
+    .gd-spec dt { font: 500 12px/1.7 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .gd-spec dd { margin: 0; color: var(--ink-body); }
+    .gd-spec code { font: 500 13px/1.4 var(--font-mono); color: var(--soft-800); }
+    @media (max-width: 640px) { .gd-spec > div { grid-template-columns: 1fr; } }
+    .gd-hexes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .gd-hex { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 10px; min-height: 44px; }
+    .gd-hex i { display: block; height: 72px; border-radius: var(--r-md); background: var(--ground); box-shadow: inset 0 0 0 1px rgb(54 31 119 / .1); transition: translate var(--t-ui) var(--ease-ui); }
+    @media (hover: hover) and (pointer: fine) { .gd-hex:hover i { translate: 0 -3px; } }
+    .gd-hex span { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font: 600 15px/1.2 var(--font-display); color: var(--ink); }
+    .gd-hex code { font: 500 12px/1.2 var(--font-mono); color: var(--ink-soft); }
+    .gd-hex:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--r-md); }
+    @media (max-width: 560px) { .gd-hexes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* ---------------------------------------------------------------- 07 collection */
+    .gd-gallery { margin-top: clamp(8px, 2vh, 24px); }
+    .gd-gallery .sv-gal-card img { height: calc(100% - 76px); }
+    .gd-licence { margin-top: 28px; }
+    /* two kinds of picture: the recipe (own photos) and the kit (mock-ups) */
+    .gd-kinds { margin-top: 0; }
+    .gd-kinds h4 { margin: 0; font: 600 clamp(22px, 2vw, 28px)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .gd-kinds p:not(.bk-cap) { margin: 12px 0 0; max-width: 46ch; color: var(--ink-soft); }
+  </style>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#idea">Skip to the guide</a>
+
+<header class="bk-bar" style="view-transition-name:sv-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <ol class="bk-toc" aria-label="Sections">
+      <li><a href="#idea"><b>01</b><span>Idea</span></a></li>
+      <li><a href="#recipe"><b>02</b><span>Recipe</span></a></li>
+      <li><a href="#grounds"><b>03</b><span>Grounds</span></a></li>
+      <li><a href="#dont"><b>04</b><span>Do and don’t</span></a></li>
+      <li><a href="#drawing"><b>05</b><span>Drawing</span></a></li>
+      <li><a href="#specs"><b>06</b><span>Specs</span></a></li>
+      <li><a href="#collection"><b>07</b><span>Collection</span></a></li>
+    </ol>
+    <div class="bk-bar-end">
+      <span class="sv-progress-count bk-bar-count" data-chapter-count role="img" aria-label="Cover"></span>
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================================================================ cover -->
+  <div class="sv-stick bk-stick">
+  <section class="bk-cover gd-cover" data-chapter="0" aria-labelledby="cover-title">
+    <div class="bk-wrap">
+      <div class="bk-cover-grid">
+        <div class="bk-cover-text">
+          <p class="bk-cap">Imagery guide · companion to the brand book · 2026</p>
+          <h1 class="gd-title" id="cover-title" data-ln-split>Real light, real people, quiet grounds.</h1>
+          <p class="bk-cover-lede" data-ln style="--i:3">How every picture in Rishi’s work is made, cut out, placed and drawn. The photo recipe is for his own photos and new shoots; the cut-out kit is for mock-ups and drafts. Seven parts, and the specs to hand a designer.</p>
+          <div class="bk-cover-cta" data-ln style="--i:4">
+            <a class="ln-btn" href="#recipe">Read the recipe</a>
+            <a class="ln-btn is-ghost" href="photos/index.html">See the cut-out kit</a>
+          </div>
+        </div>
+        <div class="bk-cover-sky">
+          <figure class="gd-trio">
+            <div class="gd-stage is-soft is-full"><img src="photos/10-olive-suit.webp" alt="Woman in an olive double-breasted suit on the soft ground" width="1024" height="1535"></div>
+            <div class="gd-stage is-night is-full"><img src="photos/18-men-cream-suit.webp" alt="Man in a cream suit leaning in sunlight, on the night ground" width="1024" height="1536"></div>
+            <div class="gd-stage is-plum is-full"><img src="photos/13-ivory-suit.webp" alt="Woman in an oversized ivory suit on the plum ground" width="1024" height="1536"></div>
+            <figcaption class="bk-note">Three looks from the cut-out kit, a styling set for mock-ups, not portraits of Rishi. Three grounds from the identity, one headroom, nothing else in the frame.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ol class="bk-contents" aria-label="Contents">
+        <li><a href="#idea"><span class="sv-count" data-n="1" aria-hidden="true"></span><b>01</b><span>The idea</span></a></li>
+        <li><a href="#recipe"><span class="sv-count" data-n="2" aria-hidden="true"></span><b>02</b><span>Photo recipe</span></a></li>
+        <li><a href="#grounds"><span class="sv-count" data-n="3" aria-hidden="true"></span><b>03</b><span>Cut-out kit</span></a></li>
+        <li><a href="#dont"><span class="sv-count" data-n="4" aria-hidden="true"></span><b>04</b><span>Do and don’t</span></a></li>
+        <li><a href="#drawing"><span class="sv-count" data-n="5" aria-hidden="true"></span><b>05</b><span>Illustration</span></a></li>
+        <li><a href="#specs"><span class="sv-count" data-n="6" aria-hidden="true"></span><b>06</b><span>Specs</span></a></li>
+        <li><a href="#collection"><span class="sv-count" data-n="7" aria-hidden="true"></span><b>07</b><span>Collection</span></a></li>
+      </ol>
+    </div>
+  </section>
+  </div>
+
+  <div class="sv-over">
+  <!-- ================================================================ 01 the idea -->
+  <section class="bk-ch" id="idea" data-chapter="1" aria-labelledby="idea-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="1" aria-label="Part 1 of 7"></span><p class="bk-cap">01 · The idea</p></div>
+        <h2 class="bk-h" id="idea-title" data-reveal="words">Every picture should feel real, never polished.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Three rules hold the whole imagery system. If a picture breaks one of them, it is the wrong picture, however beautiful it is.</p>
+      </header>
+
+      <ol class="gd-three">
+        <li data-reveal="rise">
+          <div class="gd-stage is-soft is-full"><img src="photos/21-men-beige-suit.webp" alt="Man in a beige jacket and high-waisted trousers in warm window light" width="1027" height="1531" loading="lazy" decoding="async"></div>
+          <div><b>01</b><strong>Real light</strong><p>Daylight from a window or open shade, with soft shadows that fall where the sun put them. Never a ring light, never a studio flash.</p></div>
+        </li>
+        <li data-reveal="rise" style="--r:4">
+          <div class="gd-stage is-first gd-close-crop"><img src="photos/15-cream-suit-seated.webp" alt="Woman in a cream suit, smiling with her chin on her hand" width="1024" height="1536" loading="lazy" decoding="async"></div>
+          <div><b>02</b><strong>Real people</strong><p>Skin with pores, hair that moves, a crease in the linen. In new shoots, people are caught mid-step or mid-thought, never posing for the lens.</p></div>
+        </li>
+        <li data-reveal="rise" style="--r:8">
+          <div class="gd-quad" role="img" aria-label="The same man in a knit polo on the four grounds: first light, soft, night and plum">
+            <div class="gd-stage is-first is-full"><img src="photos/16-men-knit-polo.webp" alt="" width="941" height="1672" loading="lazy" decoding="async"></div>
+            <div class="gd-stage is-soft is-full"><img src="photos/16-men-knit-polo.webp" alt="" width="941" height="1672" loading="lazy" decoding="async"></div>
+            <div class="gd-stage is-night is-full"><img src="photos/16-men-knit-polo.webp" alt="" width="941" height="1672" loading="lazy" decoding="async"></div>
+            <div class="gd-stage is-plum is-full"><img src="photos/16-men-knit-polo.webp" alt="" width="941" height="1672" loading="lazy" decoding="async"></div>
+          </div>
+          <div><b>03</b><strong>Quiet grounds</strong><p>One flat ground from the identity behind every cut-out. No scenery, no gradient, no texture: the person is the only thing to look at.</p></div>
+        </li>
+      </ol>
+
+      <div class="bk-sub"><h3>Two kinds of picture</h3><p>They follow the same three rules, but they do different jobs. Keep them apart.</p></div>
+      <div class="bk-split gd-kinds">
+        <div class="bk-panel is-flat is-6" data-reveal="rise">
+          <p class="bk-cap">02 · The photo recipe</p>
+          <h4>Rishi’s own photos and new shoots</h4>
+          <p>Portraits of Rishi, his work, his clients. Candid, natural light, a film feel, caught rather than posed. This is what goes on a live site.</p>
+        </div>
+        <div class="bk-panel is-flat is-6" data-reveal="rise" style="--r:4">
+          <p class="bk-cap">03 · The cut-out kit</p>
+          <h4>Styled looks for mock-ups and drafts</h4>
+          <p>Twenty-six clothing looks cut out on flat grounds, used across this page. They show how a picture sits in the layout. They are not portraits of Rishi.</p>
+        </div>
+      </div>
+
+      <div class="bk-sub"><p class="bk-cap">The rule, a line at a time</p></div>
+      <div class="sv-read bk-read">
+        <p>Real light.</p>
+        <p>Real people.</p>
+        <p>Quiet grounds.</p>
+        <p>Nothing else in the frame.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 02 the recipe -->
+  <section class="bk-ch is-band" id="recipe" data-chapter="2" aria-labelledby="recipe-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="2" aria-label="Part 2 of 7"></span><p class="bk-cap">02 · The photo recipe</p></div>
+        <h2 class="bk-h" id="recipe-title" data-reveal="words">Shoot it like a friend with a film camera.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">How Rishi’s own photos and every new shoot should look: candid, 35mm, natural light, real skin. If a frame looks like an advert, it is the wrong frame. Glossy campaign portraits read as fake in a second and make the whole brand feel cheap.</p>
+      </header>
+
+      <div class="bk-split">
+        <div class="bk-panel is-night is-7" data-reveal="open">
+          <p class="bk-cap" style="color:#9A9DB4">The recipe</p>
+          <dl class="gd-recipe">
+            <div><dt>Camera</dt><dd><strong>35mm film feel.</strong> A 35 to 50mm lens at eye level, as if a friend lifted the camera mid-conversation.</dd></div>
+            <div><dt>Film</dt><dd><strong>Portra 400 look.</strong> Soft grain, gentle contrast, warm and true skin. Focus need not be perfect everywhere.</dd></div>
+            <div><dt>Light</dt><dd><strong>Natural only.</strong> Window light or open shade, morning or late afternoon. Shadows stay soft and real.</dd></div>
+            <div><dt>Moment</dt><dd><strong>Caught, not posed.</strong> Mid-stride, mid-laugh, looking away. Hands doing something.</dd></div>
+            <div><dt>Skin</dt><dd><strong>Left alone.</strong> Pores, freckles, a mole, flyaways. No smoothing, no retouched glow.</dd></div>
+            <div><dt>Styling</dt><dd><strong>Quiet tailoring.</strong> Neutrals, crisp shirts, wide trousers, one deep colour at most.</dd></div>
+            <div class="is-never"><dt>Never</dt><dd>Glossy campaign portraits, studio flash, plinths, flawless skin, perfect symmetry, a model staring down the lens.</dd></div>
+          </dl>
+        </div>
+        <div class="bk-panel is-5 gd-prompt" data-reveal="rise" style="--r:4">
+          <p class="bk-cap">A prompt that works</p>
+          <blockquote id="prompt-text">A candid photo taken by a friend on a 35mm film camera, Kodak Portra 400, soft grain, focus not perfect everywhere. A woman in an oversized ivory suit walks through a sunlit courtyard in the late afternoon, mid-stride, looking away from the camera. Natural light, real skin with pores and a few flyaways. Full figure, feet in frame, centred, some space above her head. Not a campaign, not a studio, no flash.</blockquote>
+          <button class="ln-btn is-ghost is-sm" type="button" data-copy="A candid photo taken by a friend on a 35mm film camera, Kodak Portra 400, soft grain, focus not perfect everywhere. A woman in an oversized ivory suit walks through a sunlit courtyard in the late afternoon, mid-stride, looking away from the camera. Natural light, real skin with pores and a few flyaways. Full figure, feet in frame, centred, some space above her head. Not a campaign, not a studio, no flash."><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-copy"/></svg>Copy the prompt</button>
+          <p class="bk-note">Make people in an image tool on the web with your own login, and keep one person across a set by staying in the same chat. Paid image APIs need a yes first. Zoom into faces and hands before you accept a frame.</p>
+        </div>
+      </div>
+
+      <div class="bk-sub"><h3>Framing: the same distance, every time</h3><p>Full figure or three-quarter, centred, with the feet or the knees in frame and the same headroom over every head. Then a row of different people still reads as one set. Shown here with looks from the cut-out kit.</p></div>
+      <div class="gd-frames">
+        <figure data-reveal="rise">
+          <div class="gd-stage is-first is-full">
+            <img src="photos/13-ivory-suit.webp" alt="Full-figure framing: woman in an ivory suit, centred, feet in frame" width="1024" height="1536" loading="lazy" decoding="async">
+            <div class="gd-guide" aria-hidden="true"><i class="g-band"></i><i class="g-head"></i><i class="g-mid"></i><i class="g-foot"></i><b class="l-head">Headroom 8%</b><b class="l-foot">Feet in frame</b></div>
+          </div>
+          <figcaption><strong>Full figure</strong><span>Head to feet, centred, 8% above the head, feet 3% above the edge.</span></figcaption>
+        </figure>
+        <figure data-reveal="rise" style="--r:4">
+          <div class="gd-stage is-first is-three">
+            <img src="photos/13-ivory-suit.webp" alt="Three-quarter framing: the same woman cropped just below the knees" width="1024" height="1536" loading="lazy" decoding="async">
+            <div class="gd-guide" aria-hidden="true"><i class="g-band"></i><i class="g-head"></i><i class="g-mid"></i><b class="l-head">Headroom 8%</b><b class="l-foot" style="bottom:12px;left:auto;right:12px">Knees in frame</b></div>
+          </div>
+          <figcaption><strong>Three-quarter</strong><span>The same headroom, cropped just below the knees. Never at a joint.</span></figcaption>
+        </figure>
+        <figure class="is-wide" data-reveal="rise" style="--r:8">
+          <div class="gd-set">
+            <img src="photos/09-camel-suit.webp" alt="Woman in a camel suit" width="939" height="1675" loading="lazy" decoding="async">
+            <img src="photos/17-men-brown-suit.webp" alt="Man in a brown suit" width="1024" height="1536" loading="lazy" decoding="async">
+            <img src="photos/12-charcoal-blazer.webp" alt="Woman in a charcoal blazer" width="1071" height="1469" loading="lazy" decoding="async">
+            <div class="gd-guide" aria-hidden="true"><i class="g-head"></i><i class="g-foot"></i><b class="l-head">One head line</b><b class="l-foot">One floor</b></div>
+          </div>
+          <figcaption><strong>A set</strong><span>Different people, one head line and one floor. The eye moves across, never up and down.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 03 cut-outs on grounds -->
+  <section class="bk-ch" id="grounds" data-chapter="3" aria-labelledby="grounds-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="3" aria-label="Part 3 of 7"></span><p class="bk-cap">03 · The cut-out kit</p></div>
+        <h2 class="bk-h" id="grounds-title" data-reveal="words">One person, four grounds, nothing behind them.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">The kit is 26 styled clothing looks for mock-ups and drafts, not candid photos. Each is cut out on a transparent background, then set on one flat ground from the identity. Choose the ground for the page; the picture never brings its own.</p>
+      </header>
+
+      <ul class="gd-grounds4">
+        <li data-reveal="sheet"><div class="gd-stage is-first is-full"><span class="gd-tag"><span>First light</span></span><img src="photos/22-men-brown-jacket.webp" alt="Man in a brown jacket on the first light ground" width="1024" height="1536" loading="lazy" decoding="async"></div><strong>First light <code>#F6F6FF</code></strong><p>The default. Pages, catalogues and product grids.</p></li>
+        <li data-reveal="sheet" style="--r:3"><div class="gd-stage is-soft is-full"><span class="gd-tag"><span>Soft</span></span><img src="photos/22-men-brown-jacket.webp" alt="The same man on the soft ground" width="1024" height="1536" loading="lazy" decoding="async"></div><strong>Soft <code>#DFDDFE</code></strong><p>Heroes and feature cards, when the page needs a field.</p></li>
+        <li data-reveal="sheet" style="--r:6"><div class="gd-stage is-night is-full"><span class="gd-tag"><span>Night</span></span><img src="photos/22-men-brown-jacket.webp" alt="The same man on the night ground" width="1024" height="1536" loading="lazy" decoding="async"></div><strong>Night <code>#020921</code></strong><p>Night panels inside a light page. Light clothes read best.</p></li>
+        <li data-reveal="sheet" style="--r:9"><div class="gd-stage is-plum is-full"><span class="gd-tag"><span>Plum</span></span><img src="photos/22-men-brown-jacket.webp" alt="The same man on the plum ground" width="1024" height="1536" loading="lazy" decoding="async"></div><strong>Plum <code>#26141D</code></strong><p>The one warm panel: a quote, a story, a person’s words.</p></li>
+      </ul>
+
+      <div class="bk-sub"><h3>Try every look on every ground</h3><p>Pick a ground and the whole set changes with it. Dark clothes lose their edge on night and plum; light clothes glow there. Choose the person for the ground, or the ground for the person.</p></div>
+      <div class="gd-switch" role="group" aria-label="Ground for the set">
+        <p class="bk-cap">Ground</p>
+        <button type="button" data-set="first" aria-pressed="true"><i style="background:#F6F6FF"></i>First light</button>
+        <button type="button" data-set="soft" aria-pressed="false"><i style="background:#DFDDFE"></i>Soft</button>
+        <button type="button" data-set="night" aria-pressed="false"><i style="background:#020921"></i>Night</button>
+        <button type="button" data-set="plum" aria-pressed="false"><i style="background:#26141D"></i>Plum</button>
+      </div>
+      <p class="gd-switch-note" id="ground-note" aria-live="polite">First light: the default ground. Every look reads; use it when unsure.</p>
+      <div class="gd-grid" id="ground-grid" data-ground="first">
+        <figure data-reveal="sheet"><div class="gd-stage is-full"><img src="photos/05-black-blazer.webp" alt="Woman in a black blazer and ivory trousers" width="1024" height="1536" loading="lazy" decoding="async"></div><figcaption><strong>Black blazer</strong><span>05 · full</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:3"><div class="gd-stage"><img src="photos/01-burgundy-shirt.webp" alt="Woman in a burgundy silk shirt and ivory trousers" width="1122" height="1402" loading="lazy" decoding="async"></div><figcaption><strong>Burgundy shirt</strong><span>01 · three-quarter</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:6"><div class="gd-stage is-full"><img src="photos/20-men-brown-double-breasted.webp" alt="Man in a brown double-breasted suit" width="941" height="1671" loading="lazy" decoding="async"></div><figcaption><strong>Double-breasted</strong><span>20 · full</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:9"><div class="gd-stage is-full"><img src="photos/14-silk-blouse.webp" alt="Woman in a silk blouse and brown wide trousers" width="1024" height="1536" loading="lazy" decoding="async"></div><figcaption><strong>Silk blouse</strong><span>14 · full</span></figcaption></figure>
+        <figure data-reveal="sheet"><div class="gd-stage"><img src="photos/23-men-linen-shirt.webp" alt="Man in an open cream linen shirt" width="1024" height="1536" loading="lazy" decoding="async"></div><figcaption><strong>Linen shirt</strong><span>23 · three-quarter</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:3"><div class="gd-stage is-full"><img src="photos/12-charcoal-blazer.webp" alt="Woman in an oversized charcoal blazer and trousers" width="1071" height="1469" loading="lazy" decoding="async"></div><figcaption><strong>Charcoal blazer</strong><span>12 · full</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:6"><div class="gd-stage is-full"><img src="photos/25-men-black-coat.webp" alt="Young man in a long black coat and cream trousers" width="941" height="1672" loading="lazy" decoding="async"></div><figcaption><strong>Black coat</strong><span>25 · full</span></figcaption></figure>
+        <figure data-reveal="sheet" style="--r:9"><div class="gd-stage"><img src="photos/07-white-shirt.webp" alt="Woman in a white shirt and sand trousers" width="1024" height="1536" loading="lazy" decoding="async"></div><figcaption><strong>White shirt</strong><span>07 · three-quarter</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 04 do and don't -->
+  <section class="bk-ch is-band" id="dont" data-chapter="4" aria-labelledby="dont-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="4" aria-label="Part 4 of 7"></span><p class="bk-cap">04 · Do and don’t</p></div>
+        <h2 class="bk-h" id="dont-title" data-reveal="words">Leave the picture alone.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">The photograph already carries the light. These six habits break it, in new shoots and in the kit alike. Each pair is the same picture: on the left as it should be, on the right with the mistake drawn on.</p>
+      </header>
+
+      <div class="gd-pairs">
+        <figure class="gd-pair" data-reveal="fade">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-soft is-full"><img src="photos/09-camel-suit.webp" alt="Do: woman in a camel suit in her true colours" width="939" height="1675" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-soft is-full dt-filter"><img src="photos/09-camel-suit.webp" alt="Don’t: the same picture with a heavy filter, oversaturated and hard" width="939" height="1675" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>Keep the colour the camera saw.</strong><span>No presets, no pushed saturation or contrast, no colour grading. Skin should look like skin.</span></figcaption>
+        </figure>
+        <figure class="gd-pair" data-reveal="fade" style="--r:4">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-first is-full"><img src="photos/17-men-brown-suit.webp" alt="Do: man in a brown suit on a flat first light ground" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-full dt-busy"><img src="photos/17-men-brown-suit.webp" alt="Don’t: the same man on a loud striped and spotted ground" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>One flat ground, never a busy one.</strong><span>Stripes, patterns, gradients and scenery fight the person for attention. The ground stays quiet.</span></figcaption>
+        </figure>
+        <figure class="gd-pair" data-reveal="fade">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-soft is-full"><img src="photos/14-silk-blouse.webp" alt="Do: woman in a silk blouse standing flat on the soft ground" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-soft is-full dt-shadow"><img src="photos/14-silk-blouse.webp" alt="Don’t: the same picture with a hard drop shadow and a violet glow" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>No drop shadows, no glows.</strong><span>A cut-out stands on the ground as it is. Shadows and halos make it look pasted on.</span></figcaption>
+        </figure>
+        <figure class="gd-pair" data-reveal="fade" style="--r:4">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-first is-full"><img src="photos/21-men-beige-suit.webp" alt="Do: man in a beige suit with clear headroom" width="1027" height="1531" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-first dt-crop"><img src="photos/21-men-beige-suit.webp" alt="Don’t: the same man with the top of his head cropped off" width="1027" height="1531" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>Never crop a head.</strong><span>Keep 8% of the frame above every head. A cut-off forehead reads as a mistake, not a style.</span></figcaption>
+        </figure>
+        <figure class="gd-pair" data-reveal="fade">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-soft is-full"><img src="photos/05-black-blazer.webp" alt="Do: woman in a black blazer at her true proportions" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-soft is-full dt-stretch"><img src="photos/05-black-blazer.webp" alt="Don’t: the same picture stretched sideways" width="1024" height="1536" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>Never stretch to fill.</strong><span>Change the frame, never the person. Fit the picture inside the frame and let the ground fill the rest.</span></figcaption>
+        </figure>
+        <figure class="gd-pair" data-reveal="fade" style="--r:4">
+          <div class="gd-pair-row">
+            <div class="gd-cell"><span class="gd-verdict is-do"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Do</span><div class="gd-stage is-first is-full"><img src="photos/20-men-brown-double-breasted.webp" alt="Do: man in a brown double-breasted suit in natural colour" width="941" height="1671" loading="lazy" decoding="async"></div></div>
+            <div class="gd-cell"><span class="gd-verdict is-dont"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Don’t</span><div class="gd-stage is-first is-full dt-wash"><img src="photos/20-men-brown-double-breasted.webp" alt="Don’t: the same picture washed in the brand violet" width="941" height="1671" loading="lazy" decoding="async"></div></div>
+          </div>
+          <figcaption><strong>Never tint a person with the brand.</strong><span>The brand lives in the ground, the type and the pearls. A violet wash turns a person into a sticker.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 05 illustration -->
+  <section class="bk-ch" id="drawing" data-chapter="5" aria-labelledby="drawing-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="5" aria-label="Part 5 of 7"></span><p class="bk-cap">05 · Illustration</p></div>
+        <h2 class="bk-h" id="drawing-title" data-reveal="words">Draw with seven pearls and a hairline.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Constellation drawings and the seven pearls are the only illustration language. Every drawing below is made by the same code that draws the mark, from the real star positions.</p>
+      </header>
+
+      <div class="gd-draw">
+        <figure class="gd-art is-a">
+          <div class="gd-art-ground is-night" data-reveal="open"><div class="gd-comp" data-comp="sky" role="img" aria-label="The Saptarishi drawn large on night, Dubhe lit in ember"><img src="mark/symbol-night.svg" alt="" width="264" height="158"></div></div>
+          <figcaption><strong>The sky</strong><span>The full Saptarishi for heroes and covers. The one drawing where a pearl is lit, and only Dubhe.</span></figcaption>
+        </figure>
+        <figure class="gd-art is-b">
+          <div class="gd-art-ground is-soft gd-route" data-reveal="open" style="--r:4">
+            <div class="gd-comp" data-comp="route" role="img" aria-label="The Dipper drawn up to its fourth star, the rest still dim"></div>
+            <p class="gd-route-cap">Step 4 of 7 · Build · sample</p>
+          </div>
+          <figcaption><strong>The route</strong><span>Progress and onboarding: the Dipper drawn up to where you are, the rest waiting in grey.</span></figcaption>
+        </figure>
+        <figure class="gd-art is-c">
+          <div class="gd-art-ground" data-reveal="open"><div class="gd-comp" data-comp="pointer" role="img" aria-label="The two pointer stars with a dotted line running up to a hollow north star"></div></div>
+          <figcaption><strong>The pointer</strong><span>Direction: the two pointers lead the eye up to the next step. Use it beside one call to action.</span></figcaption>
+        </figure>
+        <figure class="gd-art is-d">
+          <div class="gd-art-ground is-night" data-reveal="open" style="--r:4"><div class="gd-field" aria-hidden="true"></div><p class="gd-field-type">Find the way.</p></div>
+          <figcaption><strong>The field</strong><span>Texture: small dot-only Dippers at low strength, a quiet sky behind type. No line, nothing lit.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bk-split gd-drawrules">
+        <div class="bk-panel is-flat is-7" data-reveal="rise">
+          <p class="bk-cap">How to draw</p>
+          <ul class="sv-list" style="margin-top:4px">
+            <li>Pearls are round and solid, sized by each star’s real brightness. Never resize one alone.</li>
+            <li>One hairline joins them, about 1.5px at 1x, in <code>--sv-line</code>. It stops short of each pearl.</li>
+            <li>Ink pearls on light grounds, <code>#F2F3FC</code> on night. Grey (20%) for what is still ahead.</li>
+            <li>Light a pearl only when it marks something: a step, a state, the way forward.</li>
+            <li>Draw from <code>window.SEVEN.svg()</code> so every drawing keeps the true positions.</li>
+          </ul>
+        </div>
+        <div class="bk-panel is-flat is-5" data-reveal="rise" style="--r:4">
+          <p class="bk-cap">Never draw</p>
+          <ul class="gd-never">
+            <li>Star shapes</li><li>Glows or halos</li><li>3D renders</li><li>Characters and mascots</li><li>Stock illustration</li><li>Gradients inside pearls</li><li>Rotated Dippers</li><li>Icons blown up as art</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 06 specs -->
+  <section class="bk-ch is-band" id="specs" data-chapter="6" aria-labelledby="specs-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="6" aria-label="Part 6 of 7"></span><p class="bk-cap">06 · Image specs</p></div>
+        <h2 class="bk-h" id="specs-title" data-reveal="words">The numbers behind every frame.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Four shapes, four grounds, two file formats. Hand this part to anyone who exports a picture for Rishi.</p>
+      </header>
+
+      <div class="gd-ratios">
+        <figure data-reveal="rise"><div class="gd-ratio" style="aspect-ratio:4/5"><img src="photos/13-ivory-suit.webp" alt="A 4 by 5 frame with a full-figure cut-out" width="1024" height="1536" loading="lazy" decoding="async"></div><figcaption><strong>4:5</strong><span>Cut-outs, cards, portrait posts. 1600 × 2000</span></figcaption></figure>
+        <figure data-reveal="rise" style="--r:3"><div class="gd-ratio is-shot" style="aspect-ratio:16/10"><img src="templates/previews/landing.webp" alt="A 16 by 10 frame with the landing page preview" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption><strong>16:10</strong><span>Screens, previews, hero media. 1440 × 900 and 2880 × 1800</span></figcaption></figure>
+        <figure data-reveal="rise" style="--r:6"><div class="gd-ratio is-sq" style="aspect-ratio:1/1;--ground:var(--night)"><img src="photos/02-sand-suit.webp" alt="A square frame with a three-quarter crop on night" width="1135" height="1386" loading="lazy" decoding="async"></div><figcaption><strong>1:1</strong><span>Square posts, thumbnails. 1080 × 1080</span></figcaption></figure>
+        <figure data-reveal="rise" style="--r:9"><div class="gd-ratio" style="aspect-ratio:9/16;--ground:var(--first-light);box-shadow:inset 0 0 0 1px var(--line)"><img src="photos/04-city-coat.webp" alt="A tall 9 by 16 frame with a full-figure cut-out" width="941" height="1672" loading="lazy" decoding="async"></div><figcaption><strong>9:16</strong><span>Stories, reels, phone screens. 1080 × 1920</span></figcaption></figure>
+      </div>
+
+      <div class="bk-split" style="margin-top:clamp(56px,8vh,88px)">
+        <div class="is-7">
+          <dl class="gd-spec">
+            <div data-reveal="fade"><dt>Corner radius</dt><dd>28px for stages, cards and panels (<code>--r-xl</code>), 20px for a picture inside a panel (<code>--r-lg</code>), 14px for thumbnails (<code>--r-md</code>). The cut-out itself is never rounded or put in a circle.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Headroom</dt><dd>8% of the frame above the head. Full figures stand 3% above the bottom edge; three-quarter crops sit on it.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Formats</dt><dd><strong>WebP</strong> for the web, alpha kept, quality about 80. <strong>PNG</strong> as the lossless master beside it, same name. SVG for drawings. Never JPEG for a cut-out: it loses the transparency.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Max sizes</dt><dd>Cut-out: long edge 1400 to 1800px, WebP under 250 KB, never over 350 KB. 16:10 hero: 2880 × 1800, under 400 KB. Thumbnail: 800px long edge, under 80 KB. The kit’s 26 cut-outs run 70 to 325 KB as WebP and 0.8 to 2.3 MB as PNG.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Names</dt><dd><code>NN-name.webp</code> and <code>NN-name.png</code>: two-digit number, lower case, hyphens.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Alt text</dt><dd>Who, and what they wear, in one plain line: “Woman in an oversized ivory suit”. Never “image of”.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+            <div data-reveal="fade"><dt>Loading</dt><dd>Set width and height so nothing jumps. <code>loading="lazy"</code> on everything below the first screen.<i class="gd-hair" data-reveal="line" aria-hidden="true"></i></dd></div>
+          </dl>
+        </div>
+        <div class="is-5">
+          <div class="bk-panel" data-reveal="rise" style="--r:4">
+            <p class="bk-cap">The four grounds · click to copy</p>
+            <div class="gd-hexes">
+              <button class="gd-hex" type="button" data-copy="#F6F6FF" style="--ground:#F6F6FF"><i></i><span>First light <code>#F6F6FF</code></span></button>
+              <button class="gd-hex" type="button" data-copy="#DFDDFE" style="--ground:#DFDDFE"><i></i><span>Soft <code>#DFDDFE</code></span></button>
+              <button class="gd-hex" type="button" data-copy="#020921" style="--ground:#020921"><i></i><span>Night <code>#020921</code></span></button>
+              <button class="gd-hex" type="button" data-copy="#26141D" style="--ground:#26141D"><i></i><span>Plum <code>#26141D</code></span></button>
+            </div>
+            <p class="bk-note" style="margin-top:20px">Use the tokens in code: <code>--first-light</code>, <code>--soft-200</code>, <code>--night</code>, <code>--ln-plum</code>. Frame a photo in <code>#0C0C0C</code> only when it needs a dark frame.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 07 the collection -->
+  <section class="bk-ch" id="collection" data-chapter="7" aria-labelledby="collection-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="7" aria-label="Part 7 of 7"></span><p class="bk-cap">07 · The cut-out kit, in full</p></div>
+        <h2 class="bk-h" id="collection-title" data-reveal="words">Twenty-six looks, ready for any ground.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">A styling kit for mock-ups and drafts, not a portfolio: oversized tailoring, crisp shirts, neutrals and warm sun. Eight of them below; the full set, in PNG and WebP, has its own page.</p>
+      </header>
+    </div>
+
+    <div class="sv-gallery gd-gallery" style="--n:8" aria-label="Eight looks from the collection">
+      <div class="sv-gal-stage">
+        <div class="sv-gal-track" tabindex="0" role="region" aria-label="Eight looks, scroll sideways">
+          <figure class="sv-gal-card is-soft"><img src="photos/02-sand-suit.webp" alt="Woman in an oversized sand suit with a tan bag, on the soft ground" width="1135" height="1386" loading="lazy" decoding="async"><figcaption><b>Sand suit</b><span>02 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-night"><img src="photos/19-men-bw-blazer.webp" alt="Black and white photo of a man in an oversized blazer, on the night ground" width="948" height="1659" loading="lazy" decoding="async"><figcaption><b>Black and white</b><span>19 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-light"><img src="photos/05-black-blazer.webp" alt="Woman in a black blazer and ivory trousers, on white" width="1024" height="1536" loading="lazy" decoding="async"><figcaption><b>Black blazer</b><span>05 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-plum"><img src="photos/18-men-cream-suit.webp" alt="Man in a cream suit, on the plum ground" width="1024" height="1536" loading="lazy" decoding="async"><figcaption><b>Cream suit</b><span>18 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-soft"><img src="photos/11-ivory-turtleneck.webp" alt="Woman in an ivory turtleneck and coat, hand at her chin, on the soft ground" width="1112" height="1415" loading="lazy" decoding="async"><figcaption><b>Ivory turtleneck</b><span>11 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-night"><img src="photos/22-men-brown-jacket.webp" alt="Man in a brown jacket and wide taupe trousers, on the night ground" width="1024" height="1536" loading="lazy" decoding="async"><figcaption><b>Brown jacket</b><span>22 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-light"><img src="photos/10-olive-suit.webp" alt="Woman in an olive double-breasted suit, on white" width="1024" height="1535" loading="lazy" decoding="async"><figcaption><b>Olive suit</b><span>10 / 26</span></figcaption></figure>
+          <figure class="sv-gal-card is-soft"><img src="photos/25-men-black-coat.webp" alt="Young man in a long black coat, on the soft ground" width="941" height="1672" loading="lazy" decoding="async"><figcaption><b>Black coat</b><span>25 / 26</span></figcaption></figure>
+        </div>
+        <div class="sv-gal-foot"><span class="sv-count" data-seven-progress aria-hidden="true"></span><div class="sv-gal-bar" aria-hidden="true"><i></i></div><a class="ln-btn is-ghost is-sm" href="photos/index.html">All 26 looks</a></div>
+      </div>
+    </div>
+
+    <div class="bk-wrap">
+      <p class="bk-note gd-licence" data-reveal="fade">These looks were made from reference pictures by other people, so they are for mock-ups and drafts. For a live site or a client, shoot or generate your own from the recipe above.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ next -->
+  <section class="bk-ch is-band" id="next" data-chapter="7" aria-labelledby="next-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><p class="bk-cap">Keep going</p></div>
+        <h2 class="bk-h" id="next-title" data-reveal="words">Pictures done. Now the words.</h2>
+      </header>
+      <ul class="bk-links">
+        <li><a href="photos/index.html"><span><strong>The photo collection</strong><br><span>The cut-out kit: all 26 looks on four grounds, PNG and WebP</span></span><code>photos/</code></a></li>
+        <li><a href="voice.html"><span><strong>Voice guide</strong><br><span>How Rishi sounds on every screen and button</span></span><code>voice.html</code></a></li>
+        <li><a href="index.html"><span><strong>The brand book</strong><br><span>Seven chapters: idea, mark, colour, type, system, motion, the world</span></span><code>index.html</code></a></li>
+        <li><a href="templates/landing.html"><span><strong>Landing page template</strong><br><span>Where these pictures go first</span></span><code>templates/</code></a></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="bk-foot">
+  <div class="bk-wrap bk-foot-in">
+    <div style="display:grid;gap:14px"><span class="bk-foot-mask"><img src="mark/lockup.svg" alt="Rishi" width="129" height="30" data-reveal="climb"></span><p class="bk-cap">Find the way.</p></div>
+    <p class="bk-cap">Imagery guide · Seven Lights · version 2.2 · 9 December 2026</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    /* the ground switcher: one ground for the whole set */
+    const grid = document.getElementById('ground-grid');
+    const note = document.getElementById('ground-note');
+    const NOTES = {
+      first: 'First light: the default ground. Every look reads; use it when unsure.',
+      soft: 'Soft: a gentle field for heroes and feature cards. Cream and ivory need a touch more care.',
+      night: 'Night: light clothes glow, dark coats and blazers lose their edge. Pick the person for the ground.',
+      plum: 'Plum: the one warm panel. Keep it for a quote or a story, one per page.',
+    };
+    const btns = $$('.gd-switch button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      grid.dataset.ground = b.dataset.set;
+      note.textContent = NOTES[b.dataset.set];
+    }));
+
+    /* the drawings, from the same geometry as the mark */
+    const S = window.SEVEN;
+    if (S) {
+      const unlight = (svg) => { svg.querySelectorAll('.is-lit').forEach((c) => c.classList.remove('is-lit')); return svg; };
+      const put = (host, svg) => { host.replaceChildren(svg); svg.setAttribute('aria-hidden', 'true'); };
+      const sky = document.querySelector('[data-comp="sky"]');
+      if (sky) put(sky, S.svg({ line: true, boost: 1 })); // the one lit pearl on this screen
+      const route = document.querySelector('[data-comp="route"]');
+      if (route) put(route, S.svg({ line: true, boost: 1.5, upto: 4 }));
+      const pointer = document.querySelector('[data-comp="pointer"]');
+      if (pointer) {
+        // the whole Dipper, quiet; the two pointers (Merak to Dubhe) in ink, and the way they lead up to the north star
+        const NS = 'http://www.w3.org/2000/svg', st = S.STARS;
+        const m = st.merak, d = st.dubhe;
+        const len = Math.hypot(d.x - m.x, d.y - m.y), ux = (d.x - m.x) / len, uy = (d.y - m.y) / len;
+        const reach = len * 3.4, nx = d.x + ux * reach, ny = d.y + uy * reach; // the real north star sits about five lengths on
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', `-14 ${(ny - 26).toFixed(1)} ${(S.VIEW[0] + 28).toFixed(1)} ${(S.VIEW[1] - ny + 40).toFixed(1)}`);
+        const dots = S.ORDER.map((n) => {
+          const s = st[n], far = n !== 'merak' && n !== 'dubhe';
+          return `<circle class="sv-pearl${far ? ' is-far' : ''}" cx="${s.x}" cy="${s.y}" r="${s.r}"/>`;
+        }).join('');
+        const g1 = m.r + 7, g2 = d.r + 7, r0 = d.r + 9, rN = 9 + 8;
+        svg.innerHTML = `<path class="pair" d="M${m.x + ux * g1} ${m.y + uy * g1}L${d.x - ux * g2} ${d.y - uy * g2}"/>`
+          + `<path class="ray" d="M${d.x + ux * r0} ${d.y + uy * r0}L${nx - ux * rN} ${ny - uy * rN}"/>`
+          + dots
+          + `<circle class="north" cx="${nx}" cy="${ny}" r="9"/>`
+          + `<text x="${nx - 18}" y="${ny + 5}" text-anchor="end">North</text>`;
+        put(pointer, svg);
+      }
+      const field = document.querySelector('.gd-field');
+      if (field) {
+        // a quiet sky: fixed places so it never jumps between visits
+        const SPOTS = [[4, 8, 90, .5], [30, 64, 70, .32], [62, 10, 110, .4], [84, 58, 80, .3], [12, 70, 60, .26], [48, 76, 54, .22], [76, 26, 46, .26], [22, 30, 40, .2], [90, 8, 44, .22], [40, 4, 36, .18], [66, 80, 64, .3], [6, 44, 34, .18]];
+        SPOTS.forEach(([x, y, w, o]) => {
+          const s = document.createElement('span');
+          s.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}px;--o:${o}`;
+          s.appendChild(unlight(S.svg({ line: false, boost: 1.6, label: '' })));
+          field.appendChild(s);
+        });
+      }
+    }
+
+    /* the bar: mark the part in view */
+    const links = $$('.bk-toc a');
+    const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && secs.length) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${e.target.id}`)));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      secs.forEach((s) => io.observe(s));
+    }
+  });
+</script>
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

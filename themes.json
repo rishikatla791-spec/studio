@@ -1,0 +1,146 @@
+[
+ {
+  "name": "night-ice",
+  "label": "Night and ice",
+  "mood": "calm, technical, after dark",
+  "ground": "night",
+  "fill": "ice",
+  "accent": "spark"
+ },
+ {
+  "name": "plum-ember",
+  "label": "Plum and ember",
+  "mood": "warm, crafted, personal",
+  "ground": "plum",
+  "fill": "spark",
+  "accent": "rose"
+ },
+ {
+  "name": "ultra-day",
+  "label": "Ultra day",
+  "mood": "clear, confident, bright",
+  "ground": "ultra-50",
+  "fill": "ultra",
+  "accent": "spark"
+ },
+ {
+  "name": "rose-paper",
+  "label": "Rose paper",
+  "mood": "soft, editorial, friendly",
+  "ground": "rose-50",
+  "fill": "plum",
+  "accent": "ultra"
+ },
+ {
+  "name": "carbon-ember",
+  "label": "Carbon and ember",
+  "mood": "bold, cinematic, high contrast",
+  "ground": "carbon",
+  "fill": "carbon-50",
+  "accent": "spark"
+ },
+ {
+  "name": "abyss-soft",
+  "label": "Abyss and soft",
+  "mood": "dreamy, quiet, night sky",
+  "ground": "abyss",
+  "fill": "soft-400",
+  "accent": "ice"
+ },
+ {
+  "name": "dusk-rose",
+  "label": "Dusk and rose",
+  "mood": "playful, evening, creative",
+  "ground": "dusk",
+  "fill": "rose",
+  "accent": "ice"
+ },
+ {
+  "name": "paper-carbon",
+  "label": "Paper and carbon",
+  "mood": "editorial, minimal, print-like",
+  "ground": "carbon-50",
+  "fill": "carbon",
+  "accent": "spark"
+ },
+ {
+  "name": "ice-morning",
+  "label": "Ice morning",
+  "mood": "fresh, clean, product",
+  "ground": "ice-50",
+  "fill": "night",
+  "accent": "spark"
+ },
+ {
+  "name": "indigo-deep",
+  "label": "Deep indigo",
+  "mood": "rich, premium, focused",
+  "ground": "indigo",
+  "fill": "soft-300",
+  "accent": "spark"
+ },
+ {
+  "name": "ultra-electric",
+  "label": "Electric ultra",
+  "mood": "loud, energetic, launch",
+  "ground": "ultra",
+  "fill": "ultra-50",
+  "accent": "spark"
+ },
+ {
+  "name": "void-ice",
+  "label": "Void and ice",
+  "mood": "space, deep, futuristic",
+  "ground": "void",
+  "fill": "ice",
+  "accent": "rose"
+ },
+ {
+  "name": "plum-day",
+  "label": "Plum day",
+  "mood": "gentle, warm, lifestyle",
+  "ground": "plum-50",
+  "fill": "plum",
+  "accent": "rose"
+ },
+ {
+  "name": "ink-slate",
+  "label": "Ink slate",
+  "mood": "developer, serious, mono",
+  "ground": "ink",
+  "fill": "ink-100",
+  "accent": "ice"
+ },
+ {
+  "name": "ember-sand",
+  "label": "Ember sand",
+  "mood": "sunny, human, inviting",
+  "ground": "spark-50",
+  "fill": "night",
+  "accent": "spark"
+ },
+ {
+  "name": "first-light",
+  "label": "First light",
+  "mood": "airy, soft, the studio's own pages",
+  "ground": "soft-50",
+  "fill": "soft-700",
+  "accent": "spark"
+ },
+ {
+  "name": "night-ember",
+  "label": "Night and ember",
+  "mood": "warm light in the dark",
+  "ground": "night",
+  "fill": "spark",
+  "accent": "ice"
+ },
+ {
+  "name": "dusk-day",
+  "label": "Dusk day",
+  "mood": "calm periwinkle, studio",
+  "ground": "dusk-100",
+  "fill": "dusk",
+  "accent": "rose"
+ }
+]

@@ -94,12 +94,6 @@
     });
     ws[0].classList.add('is-on');
     el.append(sr, ...ws);
-    /* gradient key word: every letter paints its own slice of one word-wide gradient */
-    const paint = () => ws.forEach((wEl) => {
-      const wr = wEl.getBoundingClientRect(); wEl.style.setProperty('--gw', `${wr.width}px`);
-      [...wEl.children].forEach((c) => c.firstChild.style.setProperty('--gx', `${wr.left - c.getBoundingClientRect().left}px`));
-    });
-    if (el.closest('.ln-key')) { paint(); document.fonts?.ready.then(paint); addEventListener('resize', paint, { passive: true }); }
     if (reduce || words.length < 2) return;
     const every = parseFloat(el.dataset.fxEvery) || 2600, loops = parseFloat(el.dataset.fxLoops) || 3;
     let cur = 0, rounds = 0, timer = 0;
@@ -350,7 +344,7 @@
     const layers = new Map();
     rows.forEach((r) => {
       const k = r.dataset.fxPeek || 'is-dawn'; if (layers.has(k)) return;
-      const l = make('div', `ln-plate ${k}`); l.innerHTML = '<span class="ln-orb" style="width:36%;left:32%;top:22%"></span>';
+      const l = make('div', `ln-plate ${k}`); /* a flat ground: no orb (retired) */
       layers.set(k, l); card.append(l);
     });
     document.body.append(card);

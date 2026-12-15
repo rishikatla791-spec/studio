@@ -30,8 +30,12 @@
     'Easing the curves', 'Settling the springs', 'Weaving the light', 'Stirring the gradient', 'Buffing the glass',
     'Lighting the lamps', 'Arranging the quiet', 'Inking the outlines', 'Nudging by a pixel', 'Hand-setting the type',
     'Dimming the noise', 'Polishing the night', 'Pressing the pearls', 'Breathing in the calm', 'Drawing the curtain',
+    // Seven Lights (2026-11-29)
+    'Reading the sky', 'Finding north', 'Lining up the pointers', 'Lighting the seventh pearl', 'Charting the way',
+    'Counting the sages', 'Waiting for first light',
   ];
-  const DONE = ['Done, and glowing.', 'Ready when you are.', 'Your page is live.', 'All set. Take a look.'];
+  const DONE = ['Done, and glowing.', 'Ready when you are.', 'Your page is live.', 'All set. Take a look.',
+    'North found.', 'First light. Take a look.'];
   window.LN = { VERBS, DONE };
 
   /* ---------------------------------------------------------- reveals and split headlines */

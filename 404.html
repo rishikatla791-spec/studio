@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Rishi brand identity: not found page (Seven Lights, 2026-12-09). Lives in the studio root, next to index.html.
+       Every link is relative to this folder, so it works when the studio is served from a subfolder. -->
+  <title>Off the map · Rishi</title>
+  <meta name="description" content="This page is not in the sky. Here is the way back to the Rishi brand book, components and templates.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="mark/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="motion.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+
+    .bar { position: sticky; top: 0; z-index: 20; background: rgb(246 246 255 / .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .bar img { height: 26px; width: auto; }
+    .bar-logo { display: inline-flex; align-items: center; min-height: 44px; }
+    .bar nav { display: flex; gap: 8px; }
+    .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink-soft); font-size: 15px; text-decoration: none; transition: background-color var(--t-ui) var(--ease-ui), color var(--t-ui); }
+    .bar nav a:hover { background: var(--bg-2); color: var(--ink); }
+
+    .lost { display: grid; align-items: center; padding-block: clamp(48px, 9vh, 112px); }
+    .lost .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+    .copy { grid-column: 1 / span 5; display: grid; gap: 24px; align-content: center; }
+    .copy h1 { margin: 0; font: 600 clamp(56px, 8.4vw, 124px)/.9 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .copy .lede { margin: 0; max-width: 30ch; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+    .asked { margin: 0; font: 500 13px/1.5 var(--font-mono); color: var(--ink-faint); overflow-wrap: anywhere; }
+    .asked[hidden] { display: none; }
+    .asked code { color: var(--ink-soft); font: inherit; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* the sky: a night panel framed inside the light page */
+    .sky { grid-column: 7 / -1; position: relative; display: grid; gap: 24px; padding: clamp(24px, 3.2vw, 40px); border-radius: var(--r-xl); background: var(--night); color: #D7D9EC; --sv-ink: #F2F3FC; --sv-line: #3A3F82; }
+    .sky-top { display: flex; justify-content: space-between; gap: 16px; }
+    .sky .cap { color: #9A9DB4; }
+    .chart { position: relative; aspect-ratio: 312.33 / 205.83; }
+    .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .chart .line { fill: none; stroke: #3A3F82; stroke-width: 1.6; stroke-linecap: round; }
+    .chart .pearl { fill: #F6F6FF; }
+    .chart .lit { fill: var(--ember); }
+    .chart .gone { fill: none; stroke: #9A9DB4; stroke-width: 1.2; stroke-dasharray: 2.4 3.2; transform-box: fill-box; transform-origin: center; }
+    .ln-motion .chart .gone { animation: gone 3.2s var(--ease-inout) infinite; }
+    @keyframes gone { 50% { opacity: .35; transform: scale(.82); } }
+    .star { position: absolute; left: var(--x); top: var(--y); translate: -50% 18px; font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #9A9DB4; white-space: nowrap; pointer-events: none; }
+    .star.up { translate: -50% calc(-100% - 20px); }
+    .star.left { translate: calc(-100% - 22px) -50%; }
+    .star.is-key { color: #F2F3FC; }
+    .star b { display: block; font-weight: 500; color: #CECAFD; }
+    .star i { font-style: normal; }
+    .sky-note { margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.55; color: #B9BCD1; }
+
+    .ways { grid-column: 1 / -1; margin-top: clamp(40px, 6vh, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); padding-top: 24px; border-top: 1px solid var(--line); }
+    .ways h2 { grid-column: 1 / span 3; margin: 0; font: 600 22px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .ways ol { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px var(--gutter); }
+    .ways a { display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; transition: color var(--t-ui); }
+    .ways a span { font: 500 12px/1 var(--font-mono); color: var(--ink-faint); letter-spacing: .04em; }
+    .ways a svg { margin-left: auto; align-self: center; color: var(--ink-faint); transition: translate var(--t-ui) var(--ease-ui), color var(--t-ui); }
+    .ways a:hover { color: var(--brand-text); }
+    @media (hover: hover) and (pointer: fine) { .ways a:hover svg { translate: 3px 0; color: var(--brand-text); } }
+
+    .foot { padding-block: 32px 40px; }
+    .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+
+    @media (max-width: 960px) {
+      .copy, .sky { grid-column: 1 / -1; }
+      .ways h2, .ways ol { grid-column: 1 / -1; }
+      .ways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .bar nav a:not(.keep) { display: none; }
+      .lost { padding-block: 24px 48px; }
+      .sky { gap: 16px; }
+      .star:not(.is-key), .star i { display: none; }
+      .ways ol { grid-template-columns: minmax(0, 1fr); }
+      .cta .ln-btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .chart .gone { animation: none; } }
+  </style>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#main">Skip to content</a>
+
+<header class="bar" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a class="bar-logo" href="index.html" aria-label="Rishi, the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Main"><a class="keep" href="index.html">Brand book</a><a href="components.html">Components</a><a href="templates/index.html">Templates</a></nav>
+  </div>
+</header>
+
+<main id="main" class="lost">
+  <div class="wrap">
+    <div class="copy">
+      <p class="cap">Error 404 · page not found</p>
+      <h1 data-reveal="words">Off the map.</h1>
+      <p class="lede" data-reveal="rise">This page is not in the sky. Here is the way back.</p>
+      <p class="asked" id="asked" hidden>You asked for <code id="asked-path"></code></p>
+      <div class="cta" data-reveal="rise" style="--r:3">
+        <a class="ln-btn" href="index.html">Back to the brand book<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a>
+        <a class="ln-btn is-ghost" href="components.html">Components</a>
+      </div>
+    </div>
+
+    <figure class="sky" data-reveal="open" style="margin:0">
+      <div class="sky-top"><p class="cap">The Saptarishi · tonight</p><p class="cap">1 of 7 missing</p></div>
+      <div class="chart">
+        <svg viewBox="-24 -24 312.33 205.83" role="img" aria-labelledby="sky-note">
+          <path class="line" d="M25.50 126.18L41.71 98.84M65.26 81.37L74.46 79.11M109.60 71.33L134.14 66.48M157.56 58.83L231.11 24.48M248.22 34.78L249.23 55.27M235.59 75.87L190.91 92.27M166.59 86.32L154.68 73.25"/>
+          <circle class="pearl" cx="16.55" cy="141.28" r="10.55"/>
+          <circle class="pearl" cx="49.82" cy="85.16" r="8.9"/>
+          <circle class="pearl" cx="91.94" cy="74.81" r="11.0"/>
+          <circle class="gone" cx="146.32" cy="64.08" r="7.2"/>
+          <circle class="pearl" cx="176.75" cy="97.46" r="8.08"/>
+          <circle class="pearl" cx="249.99" cy="70.59" r="8.34"/>
+          <circle class="lit" cx="247.33" cy="16.9" r="10.9"/>
+        </svg>
+        <span class="star" style="--x:12.98%;--y:80.30%" aria-hidden="true">Alkaid</span>
+        <span class="star left" style="--x:23.64%;--y:53.03%" aria-hidden="true">Mizar</span>
+        <span class="star" style="--x:37.12%;--y:48.01%" aria-hidden="true">Alioth</span>
+        <span class="star up is-key" style="--x:54.53%;--y:42.79%" aria-hidden="true"><b>404</b><i>Megrez</i></span>
+        <span class="star" style="--x:64.27%;--y:59.01%" aria-hidden="true">Phecda</span>
+        <span class="star" style="--x:87.72%;--y:45.96%" aria-hidden="true">Merak</span>
+        <span class="star left is-key" style="--x:86.87%;--y:19.87%" aria-hidden="true">Dubhe</span>
+      </div>
+      <figcaption class="sky-note" id="sky-note">Megrez, the faintest of the seven, is missing tonight. So is the page you wanted. Dubhe is still lit: follow it home.</figcaption>
+    </figure>
+
+    <nav class="ways" aria-labelledby="ways-title">
+      <h2 id="ways-title">Or steer by these</h2>
+      <ol>
+        <li><a href="index.html"><span>01</span>Brand book<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="components.html"><span>02</span>Components<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="motion-gallery.html"><span>03</span>Motion gallery<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="templates/landing.html"><span>04</span>Landing page template<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="templates/dashboard.html"><span>05</span>Dashboard template<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="templates/slide.html"><span>06</span>Slides<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="templates/social-post.html"><span>07</span>Social posts<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+        <li><a href="templates/business-card.html"><span>08</span>Business card<svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-arrow-right"/></svg></a></li>
+      </ol>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+    <p class="cap">Seven Lights</p>
+  </div>
+</footer>
+
+<script>
+  // Say which address was asked for, as text only. Skipped when this file is opened by its own name.
+  (() => {
+    let path = location.pathname;
+    try { path = decodeURI(path); } catch (e) { /* a malformed address: show it as it came */ }
+    if (/\/404\.html$/.test(path)) return;
+    document.getElementById('asked-path').textContent = path;
+    document.getElementById('asked').hidden = false;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi studio: the fonts room. Every type set in the collection, set large, with a tester. Data: looks.js
+       (RK_TYPE_SETS, RK_LOOKS); styles: type-sets.css (data-type) and fonts.css; logic: fonts-page.js. -->
+  <title>Rishi · Fonts</title>
+  <meta name="description" content="Nine type sets from the studio collection, set large, with a tester, ready to copy into a project.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="type-sets.css">
+  <link rel="stylesheet" href="fonts.css">
+  <script src="looks.js"></script>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="fonts-page.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#ft-list">Skip to the fonts</a>
+
+<header class="bk-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <div class="bk-bar-end">
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="bk-wrap">
+    <header class="ft-head">
+      <p class="bk-cap">Fonts · nine type sets</p>
+      <h1 class="ft-title">Nine voices for the work.</h1>
+      <p class="ft-lede">Every set pairs a face for headings with one for reading and one for labels. All of them are free to use (SIL Open Font License). Type your own words to hear each voice say them.</p>
+    </header>
+
+    <div class="ft-tools" role="group" aria-label="Try the fonts">
+      <label class="ft-field ft-say"><span>Your words</span><input id="ft-text" type="text" value="Make the first page count." maxlength="80" autocomplete="off" spellcheck="false" data-share-edit="ft-text"></label>
+      <label class="ft-field ft-size"><span>Size <output id="ft-size-out" for="ft-size">72</output>px</span><input id="ft-size" type="range" min="32" max="140" step="1" value="72"></label>
+      <div class="ft-field"><span>Ground</span>
+        <div class="ft-seg" role="group" aria-label="Ground">
+          <button type="button" data-ground="light" aria-pressed="true">Light</button>
+          <button type="button" data-ground="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="ft-list" id="ft-list" aria-label="Type sets"></ol>
+    <p class="ft-status" id="ft-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

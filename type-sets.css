@@ -1,0 +1,50 @@
+/* Studio type sets: a project's fonts, picked like its colours. Put data-type="<set>" on <html> (or any section)
+ * next to data-palette="<theme>". Each set swaps the three font roles every studio piece reads
+ * (--font-display, --font-text, --font-mono). Load the set's fonts with the Google Fonts link listed in looks.js
+ * (RK_TYPE_SETS[name].href). All faces are SIL OFL from Google Fonts. Without data-type the signature set applies. */
+
+[data-type="signature"] {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="editorial"] {
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="newsroom"] {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="luxe"] {
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-text: "Jost", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="technical"] {
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+[data-type="dev"] {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+[data-type="warm"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Literata", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="swiss"] {
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+[data-type="poster"] {
+  --font-display: "Big Shoulders Display", "Big Shoulders", Impact, sans-serif;
+  --font-text: "Space Mono", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}

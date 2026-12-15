@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-palette="first-light" data-type="signature">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- One effect from the motion room on its own: the phone preview frame, a shareable link and the test harness.
+       try.html?fx=<id>            the effect with its controls
+       try.html?fx=<id>&phone=1    as it runs on a 390 px phone (the Tune panel's Phone view)
+       try.html?fx=<id>&reduced=1  with motion off -->
+  <title>Rishi · Motion room · one effect</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../../mark/favicon.svg" type="image/svg+xml">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../palette.css">
+  <link rel="stylesheet" href="../../themes.css">
+  <link rel="stylesheet" href="../../type-sets.css">
+  <link rel="stylesheet" href="station.css">
+  <style>
+    body { margin: 0; min-height: 100svh; background: var(--bg); font-family: var(--font-text); }
+    .try { max-width: 1240px; margin: 0 auto; padding: clamp(12px, 3vw, 40px); }
+    .try-back { display: inline-flex; margin-bottom: 14px; color: var(--ink-soft); font: 500 14px/1 var(--font-text); }
+    .is-phone .try { padding: 0; }
+    .is-phone .try-back { display: none; }
+    .is-phone .st { border-radius: 0; box-shadow: none; padding: 16px 14px 20px; }
+    .is-phone .st-stage { border-radius: 18px; }
+    .is-phone .st-title { font-size: 26px; }
+  </style>
+  <script src="../../looks.js"></script>
+  <script type="module" src="try.js"></script>
+</head>
+<body>
+  <main class="try" id="try">
+    <a class="try-back" href="../../motion-library.html">Back to the motion room</a>
+  </main>
+</body>
+</html>

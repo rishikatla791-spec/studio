@@ -1,13 +1,14 @@
 /* Rishi's personal brand identity (created 2026-11-27).
  *
- * THE RULES RISHI SET (2026-11-27): the page background is #F6F6FF (soft-50), never dark blue. The soft colours are
- * the main colour. No star or spark shapes anywhere. His nine dark colours are the ink: text, buttons, links, small panels. They are not page grounds.
+ * THE RULES RISHI SET (2026-11-27): the default page background is #F6F6FF (soft-50) and the soft colours are the
+ * main colour. Dark pages are on-brand too ([data-theme="dark"] below, built from his darks); only the identity
+ * SHOWCASE page must stay light so its palettes stay readable. No star or spark shapes anywhere. On the light page his nine darks are the ink (text, buttons, links, small panels); on a dark page they are the grounds.
  *
  * TWO KINDS OF COLOUR LIVE HERE. Keep them apart.
  *  1. HIS COLOURS (--ln-*): the nine hexes Rishi chose. Written verbatim as sRGB hex. Never re-expressed as oklch(),
  *     never color-mix()ed into a fill, never "improved". If a design needs another shade, derive a NEW token.
- *  2. DERIVED COLOURS: the lavender scale, lines and grey-lavender text steps. Computed once in OKLCH (hue 288 for
- *     lavender, 280 for text), checked with WCAG 2 and APCA on every ground, frozen as hex.
+ *  2. DERIVED COLOURS: the soft scale, lines and grey-violet text steps. Computed once in OKLCH (hue 288 for
+ *     the soft scale, 280 for text), checked with WCAG 2 and APCA on every ground, frozen as hex.
  */
 
 :root {
@@ -15,7 +16,7 @@
   --ln-night:   #020921;  /* main ink: headings, primary text, the dark button */
   --ln-dusk:    #080D23;  /* ink on white cards, dark chips */
   --ln-ink:     #0B1020;  /* code blocks, dark tooltips */
-  --ln-abyss:   #040515;  /* the night card (a small dark panel, never a page ground) */
+  --ln-abyss:   #040515;  /* the night card; a page ground in dark mode */
   --ln-void:    #01011A;  /* deepest shadow tint, wells inside a night card */
   --ln-indigo:  #02024A;  /* deep end of gradients, pressed dark button */
   --ln-ultra:   #04037A;  /* links, key-word gradient, hover of the dark button */
@@ -32,7 +33,7 @@
   --soft-600: #8F7FED;  /* input borders (3.3:1 on white), icons */
   --soft-700: #7359DB;  /* MAIN BUTTON fill with a white label (5.02:1) */
   --soft-800: #5639B1;  /* soft-colour TEXT and links (7.5:1 on the ground), button hover */
-  --soft-900: #361F77;  /* button press, deep lavender ink */
+  --soft-900: #361F77;  /* button press, deep violet ink */
   --soft-950: #1B0E41;  /* deepest soft */
   --soft: var(--soft-400);
 
@@ -48,7 +49,7 @@
   --line-loud:   #8F7FED;  /* input borders (needs 3:1 against white) */
 
   /* ---------------------------------------------- accents */
-  --spark: #FF7A45;   /* the warm accent colour: small dots and glows only, never text, never a star shape */
+  --spark: #FF7A45;   /* the warm accent; 2.4:1 on #F6F6FF, so check contrast before using it for text */
   --spark-text: #B23A00; /* when ember must be read as text */
   --ice:   #A8CFF7;   /* cool glint in illustration */
   --rose:  #F7A8D8;   /* illustration only */
@@ -80,8 +81,8 @@
   --on-pill: #FFFFFF;
 
   /* ---------------------------------------------- light, glass, shade */
-  --glow: 143 127 237;            /* lavender-600 as a triplet, for rgb(var(--glow) / a) */
-  --shade: 54 31 119;             /* lavender-900: every shadow is lavender-tinted, never grey */
+  --glow: 143 127 237;            /* soft-600 as a triplet, for rgb(var(--glow) / a) */
+  --shade: 54 31 119;             /* soft-900: every shadow is violet-tinted, never grey */
   --glass: rgb(255 255 255 / .66);
   --glass-line: rgb(115 89 219 / .16);
   --hairline-top: rgb(255 255 255 / .95);
@@ -113,7 +114,7 @@
   --space-section: clamp(88px, 13svh, 168px);
   --wrap: min(100% - 40px, 1200px);
 
-  /* ---------------------------------------------- depth: soft lavender-tinted shadows */
+  /* ---------------------------------------------- depth: soft violet-tinted shadows */
   --lift-1: 0 0 0 1px rgb(var(--shade) / .06), 0 1px 2px rgb(var(--shade) / .08);
   --lift-2: 0 0 0 1px rgb(var(--shade) / .06), 0 2px 4px rgb(var(--shade) / .05), 0 16px 36px -18px rgb(var(--shade) / .32);
   --lift-3: 0 0 0 1px rgb(var(--shade) / .07), 0 6px 12px -4px rgb(var(--shade) / .08), 0 34px 70px -28px rgb(var(--shade) / .5);
@@ -132,10 +133,57 @@
   --spring-pop: linear(0, .051, .163, .304, .441, .566, .674, .764, .833, .886, .925, .953, .973, .986, .994, .999, 1.002, 1.004, 1.004, 1.004, 1.003, 1.003, 1.002, 1.002, 1.001, 1);
   --spring-pop-ms: 503ms;
   --t-press: 120ms; --t-ui: 220ms; --t-panel: 360ms; --t-reveal: 860ms;
+
+  /* ---------------------------------------------- Seven Lights (added 2026-11-29; nothing above changed) */
+  /* Short names for five colours in the collection. Names only: any project uses any colour anywhere. */
+  --first-light: #F6F6FF;   /* same as --soft-50 */
+  --night: #020921;         /* same as --ln-night */
+  --ultra: #04037A;         /* same as --ln-ultra */
+  --pearl: #7359DB;         /* same as --soft-700 */
+  --ember: #FF7A45;         /* same as --spark */
+  /* the seven-dot signature (seven.css) */
+  --sv-ink: var(--ink);             /* unlit pearls */
+  --sv-dim: rgb(2 9 33 / .16);      /* pearls not reached yet */
+  --sv-lit: var(--ember);           /* the lit pearl */
+  --sv-line: var(--line-strong);    /* the hairline joining pearls */
+  --sv-beat: 2.8s;                  /* one full loader cycle */
+  /* layout */
+  --grid-cols: 12; --gutter: 24px; --margin: clamp(20px, 5vw, 64px);
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
 }
 
-/* The night card: a SMALL dark panel inside a lavender page (a code block, a feature card, a quote).
- * Rishi's rule: never a page or section background. Put .ln-night on the card itself. */
+/* DARK MODE: put data-theme="dark" on <html> for a whole dark page, or on any section.
+ * Rishi (2026-11-27): dark backgrounds are on-brand. His nine darks are real page grounds; the only rule was that the
+ * identity SHOWCASE page stays light, so the palettes stay readable there.
+ * Ratios are WCAG 2 on #020921: ink 17.9, body 14.1, soft 10.5, faint 7.4, brand-text 12.7, label on button 10.4. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ln-night); --bg-2: var(--ln-dusk);
+  /* cards use the nine darks only (2026-12-09): dusk for a card, ink for a raised card */
+  --surface: var(--ln-dusk); --surface-2: var(--ln-ink); --well: var(--ln-void);
+  --ink: #F2F3FC; --ink-body: #D7D9EC; --ink-soft: #B9BCD1; --ink-faint: #9A9DB4;
+  --text-1: #F2F3FC; --text-2: #D7D9EC; --text-3: #B9BCD1; --text-4: #9A9DB4;
+  --line: #252D42; --line-strong: #2F374D; --line-loud: #3E475E;
+  --brand: var(--soft-400); --brand-hover: var(--soft-300); --brand-press: var(--soft-500); --on-brand: var(--ln-night);
+  --brand-text: var(--soft-300); --brand-soft: rgb(186 180 251 / .12); --focus: var(--soft-400);
+  --pill: var(--soft-200); --on-pill: var(--ln-night);
+  --ok: #8EE6C4; --ok-soft: rgb(142 230 196 / .12); --warn: #F5C77A; --warn-soft: rgb(245 199 122 / .12); --bad: #FF9AA8; --bad-soft: rgb(255 154 168 / .12);
+  --spark-text: #FF7A45;
+  --glow: 186 180 251; --shade: 1 1 26;
+  --glass: rgb(11 16 32 / .62); --glass-line: rgb(255 255 255 / .09); --hairline-top: rgb(255 255 255 / .12);
+  --lift-1: inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 2px rgb(1 1 26 / .5);
+  --lift-2: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px rgb(255 255 255 / .06), 0 16px 36px -16px rgb(1 1 26 / .9);
+  --lift-3: inset 0 1px 0 rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .08), 0 34px 70px -24px rgb(1 1 26 / 1);
+  --ring: 0 0 0 2px var(--ln-night), 0 0 0 4px var(--soft-400);
+  --g-key: linear-gradient(100deg in oklab, #F6F6FF 5%, #CECAFD 45%, #A79DF8 95%);
+  --g-field: radial-gradient(ellipse 80% 60% at 50% 0% in oklab, rgb(4 3 122 / .9), rgb(2 2 74 / .5) 45%, transparent 80%);
+  --g-horizon: radial-gradient(ellipse 70% 46% at 50% 100% in oklab, rgb(186 180 251 / .55), rgb(4 3 122 / .55) 38%, transparent 72%);
+  --grain-opacity: .06;
+  background-color: var(--bg); color: var(--ink-body);
+}
+
+/* The night card: a small dark panel inside a light page (a code block, a feature card, a quote).
+ * Put .ln-night on the card itself. For a whole dark page or section use data-theme="dark" (above). */
 .ln-night {
   color-scheme: dark;
   --surface: var(--ln-abyss); --surface-2: var(--ln-ink); --well: var(--ln-void);

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi studio: looks. The studio site keeps its own look (first-light); this page is where a project picks
+       ITS look from the collections: colours (themes.css), fonts (type-sets.css) and a hero motion (fx/effects/).
+       Data: themes.js (RK_THEMES), looks.js (RK_LOOKS, RK_TYPE_SETS). Logic: looks-page.js. -->
+  <title>Rishi · Looks</title>
+  <meta name="description" content="Pick a look for a project: colours, fonts and a hero motion from the studio collections, written out to copy.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="fx/library.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="type-sets.css">
+  <link rel="stylesheet" href="looks.css">
+  <script src="palette.js"></script>
+  <script src="themes.js"></script>
+  <script src="looks.js"></script>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script type="module" src="looks-page.js"></script>
+</head>
+<body>
+<a class="ln-skip" href="#lk-mixer">Skip to the mixer</a>
+
+<header class="bk-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <div class="bk-bar-end">
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="bk-wrap">
+    <header class="lk-head">
+      <p class="bk-cap">Looks · colours, fonts and motion for a project</p>
+      <h1 class="lk-title">Every project gets its own look.</h1>
+      <p class="lk-lede">This studio keeps its own soft look. Your projects don't have to. Mix colours, fonts and a hero from the collections, or start from one of the ready looks below. Each one is written out so you can copy it into the next build.</p>
+    </header>
+
+    <!-- the mixer: pick colours, fonts, hero; see it live; copy the recipe -->
+    <section class="lk-mixer" id="lk-mixer" aria-labelledby="lk-mixer-title">
+      <h2 class="lk-h2" id="lk-mixer-title">Mix a look</h2>
+      <div class="lk-mix-grid">
+        <div class="lk-mix-controls">
+          <label class="lk-field"><span>Colours</span><select id="lk-pick-theme"></select></label>
+          <label class="lk-field"><span>Fonts</span><select id="lk-pick-type"></select></label>
+          <label class="lk-field"><span>Hero motion</span><select id="lk-pick-hero"></select></label>
+          <button class="ln-btn is-ghost is-sm" id="lk-shuffle" type="button">Surprise me</button>
+        </div>
+        <div class="lk-mix-stage" id="lk-mix-stage"></div>
+        <div class="lk-recipe-wrap">
+          <pre class="lk-recipe" id="lk-mix-recipe" tabindex="0" aria-label="The look, written out"></pre>
+          <div class="lk-recipe-actions">
+            <button class="ln-btn is-sm" id="lk-mix-copy" type="button">Copy this look</button>
+            <a class="ln-btn is-ghost is-sm" id="lk-mix-open" href="templates/landing.html">Open the landing template in it</a>
+          </div>
+        </div>
+      </div>
+      <p class="lk-status" id="lk-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lk-ready" aria-labelledby="lk-ready-title">
+      <div class="lk-ready-head">
+        <h2 class="lk-h2" id="lk-ready-title">Ready looks</h2>
+        <div class="lk-filter" role="group" aria-label="Show">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="light" aria-pressed="false">Light</button>
+          <button type="button" data-f="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <ul class="lk-grid" id="lk-grid" aria-label="Ready looks"></ul>
+    </section>
+  </div>
+</main>
+
+<template id="lk-site">
+  <div class="lk-site">
+    <div class="lk-site-bar"><span class="lk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lk-site-name">Project</span><span class="lk-site-nav"><span>Work</span><span>About</span></span></div>
+    <div class="lk-site-body">
+      <p class="lk-site-eyebrow">Sample</p>
+      <p class="lk-site-h">Make the first page count.</p>
+      <p class="lk-site-p">One clear line about what this project does and who it is for.</p>
+      <div class="lk-site-cta"><span class="lk-btn-main">Get started</span><span class="lk-btn-ghost">See the work</span></div>
+    </div>
+    <div class="lk-site-card"><span class="lk-site-chip"></span><span><b>42</b> pages live <em>sample</em></span></div>
+  </div>
+</template>
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

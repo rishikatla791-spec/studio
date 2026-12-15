@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: the voice guide (Seven Lights, companion to the brand book, 2026-12-09).
+       Links the shared files, never edits them. The cheat sheet at the end prints on one page. -->
+  <title>Rishi · Voice guide</title>
+  <meta name="description" content="How Rishi sounds: a friend who knows the way. Principles, tone by moment, real copy patterns, the word list, mechanics and a printable cheat sheet.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="mark/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="seven.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="book.css">
+  <style>
+    /* ---------------------------------------------------------------- guide shell (shared look with imagery.html) */
+    .gd-cover .bk-cover-text { gap: 26px; }
+    .gd-title { margin: 0; font: 600 clamp(52px, 7vw, 108px)/.92 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .gd-cover .bk-contents .sv-count { width: 46px; }
+    .bk-sub h3 { text-wrap: balance; }
+    code { font: 500 .88em/1.4 var(--font-mono); color: var(--soft-800); }
+    .gd-yes, .gd-no { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .gd-yes { color: var(--ok); } .gd-no { color: var(--bad); }
+    .gd-yes .ln-i, .gd-no .ln-i { width: 14px; height: 14px; }
+    .gd-strike { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .5); }
+
+    /* ---------------------------------------------------------------- cover: the voice on real surfaces */
+    .gd-talk { position: relative; display: grid; gap: 16px; padding: clamp(24px, 3.4vw, 44px); border-radius: var(--r-xl); background: var(--soft-200); }
+    .gd-talk > * { box-shadow: var(--lift-2); }
+    .gd-toast { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 20px 0 14px; border-radius: var(--r-pill); background: var(--night); color: #F6F6FF; font-weight: 500; }
+    .gd-toast .ln-i { color: var(--soft-300); }
+    .gd-card { display: grid; gap: 10px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--surface); }
+    .gd-card .lbl { font: 500 14px/1.2 var(--font-text); color: var(--ink); }
+    .gd-fakeinput { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--bad); color: var(--ink); }
+    .gd-hint-bad { margin: 0; font-size: 14px; color: var(--bad); }
+    .gd-talk .is-shift { margin-left: clamp(0px, 6vw, 72px); }
+    .gd-btnrow { display: flex; flex-wrap: wrap; gap: 10px; justify-self: end; padding: 14px; border-radius: var(--r-lg); background: var(--surface); }
+    .gd-talk figcaption { box-shadow: none; }
+
+    /* ---------------------------------------------------------------- 01 the line */
+    .gd-line { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .gd-line li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px var(--gutter); align-items: baseline; padding: clamp(24px, 4vh, 40px) 0; border-bottom: 1px solid var(--line); }
+    .gd-line .phrase { grid-column: 1 / span 6; margin: 0; font: 600 clamp(44px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .gd-line .quality { grid-column: 7 / span 2; font: 500 12px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-text); }
+    .gd-line .what { grid-column: 9 / -1; margin: 0; color: var(--ink-soft); }
+    @media (max-width: 860px) { .gd-line .phrase, .gd-line .quality, .gd-line .what { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- 02 principles */
+    .gd-princ { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); }
+    .gd-princ > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 14px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-1); }
+    .gd-princ b { font: 600 clamp(48px, 5vw, 72px)/.9 var(--font-display); letter-spacing: -.04em; color: var(--soft-400); }
+    .gd-princ h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .gd-princ > li > p { margin: 0; color: var(--ink-soft); }
+    .gd-ex { display: grid; gap: 14px; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .gd-ex p { margin: 6px 0 0; }
+    .gd-ex .say { font: 500 18px/1.4 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+    @media (max-width: 960px) { .gd-princ { grid-template-columns: 1fr; row-gap: var(--gutter); } .gd-princ > li { grid-row: auto; grid-template-rows: none; } }
+
+    /* ---------------------------------------------------------------- 03 tone table */
+    .gd-tone { width: 100%; border-collapse: collapse; }
+    .gd-tone th { text-align: left; padding: 0 16px 14px 0; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); border-bottom: 1px solid var(--line-strong); }
+    .gd-tone td { padding: 22px 16px 22px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .gd-tone td:first-child strong { display: block; font: 600 22px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .gd-tone .tone { color: var(--ink-soft); font-size: 15px; max-width: 26ch; }
+    .gd-tone .do { color: var(--ink); font-weight: 500; }
+    .gd-tone .dont { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .5); }
+    .gd-meter { display: flex; gap: 5px; margin-top: 12px; }
+    .gd-meter i { width: 9px; height: 9px; border-radius: 50%; background: var(--soft-300); }
+    .gd-meter i.on { background: var(--ink); }
+    .gd-meter-key { margin-top: 14px; }
+    @media (max-width: 860px) {
+      .gd-tone, .gd-tone tbody, .gd-tone tr, .gd-tone td { display: block; }
+      .gd-tone thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .gd-tone tr { padding: 22px 0; border-bottom: 1px solid var(--line); }
+      .gd-tone td { padding: 6px 0; border: 0; }
+      .gd-tone td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    }
+
+    /* ---------------------------------------------------------------- 04 patterns */
+    .gd-pat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-pat > article { display: grid; gap: 18px; align-content: start; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-1); }
+    .gd-pat .s7 { grid-column: span 7; } .gd-pat .s5 { grid-column: span 5; } .gd-pat .s4 { grid-column: span 4; } .gd-pat .s8 { grid-column: span 8; }
+    .gd-pat h3 { margin: 0; font: 600 22px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .gd-pat .rule { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+    .gd-pat .rule strong { color: var(--ink); }
+    .gd-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gd-btns .ln-btn { pointer-events: none; }
+    .gd-errs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .gd-errs li { padding: 12px 14px; border-radius: var(--r-md); background: var(--bad-soft); color: var(--ink); font-size: 15px; }
+    .gd-empty { display: grid; justify-items: center; gap: 10px; padding: 28px 20px; border-radius: var(--r-lg); background: var(--soft-100); text-align: center; }
+    .gd-empty .sv-count { width: 64px; }
+    .gd-empty strong { font: 600 19px/1.2 var(--font-display); color: var(--ink); }
+    .gd-empty p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+    .gd-dialog { display: grid; gap: 10px; padding: 22px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-3); }
+    .gd-dialog strong { font: 600 19px/1.2 var(--font-display); color: var(--ink); }
+    .gd-dialog p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+    .gd-dialog .gd-btns { justify-content: flex-end; margin-top: 6px; }
+    .gd-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .gd-notes li { display: grid; grid-template-columns: 36px 1fr; gap: 4px 12px; align-items: center; padding: 14px; border-radius: 16px; background: var(--soft-100); font-size: 14px; color: var(--ink-body); }
+    .gd-notes li > span:first-child { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--night); color: var(--soft-300); }
+    .gd-notes small { font: 500 12px/1 var(--font-mono); color: var(--ink-faint); }
+    .gd-load { background: var(--night) !important; box-shadow: none !important; color: #D7D9EC; --sv-ink: #F2F3FC; --sv-line: #3A3F82; --open-r: var(--r-xl); }
+    .gd-load h3 { color: #F6F6FF; }
+    .gd-load .sv-loader { color: #F6F6FF; min-height: 52px; }
+    .gd-load .rule { color: #B9BCD1; border-color: rgb(246 246 255 / .14); }
+    .gd-load .rule strong { color: #F6F6FF; }
+    .gd-verbs { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .gd-verbs li { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: var(--r-pill); background: rgb(246 246 255 / .07); box-shadow: inset 0 0 0 1px rgb(246 246 255 / .12); color: #D7D9EC; font-size: 13px; }
+    .gd-done { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 960px) { .gd-pat > article { grid-column: 1 / -1 !important; } }
+
+    /* ---------------------------------------------------------------- 05 word list */
+    .gd-banned { margin: 0 0 clamp(40px, 6vh, 64px); padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .gd-banned li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong);
+      font: 500 clamp(17px, 1.6vw, 22px)/1 var(--font-display); letter-spacing: -.01em; color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .6); text-decoration-thickness: 2px; }
+    .gd-banned code { text-decoration: none; color: var(--bad); }
+    .gd-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+    .gd-words > div { padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-1); }
+    .gd-words dl { margin: 16px 0 0; display: grid; }
+    .gd-words dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .gd-words dl > div:last-child { border-bottom: 0; }
+    .gd-words dt { font: 600 17px/1.3 var(--font-display); color: var(--ink); }
+    .gd-words dd { margin: 0; font-size: 15px; color: var(--ink-soft); }
+    .gd-words .is-avoid dt { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgb(169 18 64 / .5); }
+    .gd-words .is-avoid dt code { text-decoration: none; }
+    @media (max-width: 860px) { .gd-words { grid-template-columns: 1fr; } }
+
+    /* ---------------------------------------------------------------- 06 mechanics */
+    .gd-mech { margin: 0; padding: 0; list-style: none; display: grid; }
+    .gd-mech li { position: relative; display: grid; grid-template-columns: minmax(150px, 3fr) 5fr 4fr; gap: 10px var(--gutter); padding: 22px 0; }
+    .gd-mech h3 { margin: 0; font: 600 20px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--ink); }
+    .gd-mech p { margin: 0; color: var(--ink-soft); }
+    .gd-mech .eg { display: grid; gap: 6px; align-content: start; font-size: 15px; }
+    .gd-mech .eg span { display: flex; gap: 10px; align-items: baseline; }
+    .gd-mech .eg .gd-yes, .gd-mech .eg .gd-no { flex: none; width: 44px; }
+    .gd-hair { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); }
+    @media (max-width: 860px) { .gd-mech li { grid-template-columns: 1fr; } }
+
+    /* ---------------------------------------------------------------- 07 rewrites */
+    .gd-rw { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .gd-rw details { border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-1); }
+    .gd-rw summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1fr auto; gap: 8px 20px; align-items: center; padding: clamp(20px, 2.4vw, 30px); border-radius: var(--r-xl); }
+    .gd-rw summary::-webkit-details-marker { display: none; }
+    .gd-rw summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .gd-rw .n { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-faint); }
+    .gd-rw .before { display: grid; gap: 6px; }
+    .gd-rw .before q { quotes: "“" "”"; font: 500 clamp(19px, 1.8vw, 24px)/1.3 var(--font-display); letter-spacing: -.015em; color: var(--ink-soft); }
+    .gd-rw .open { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); font: 500 14px/1 var(--font-text); color: var(--ink); white-space: nowrap; }
+    .gd-rw .open .ln-i { transition: rotate var(--t-ui) var(--ease-ui); }
+    .gd-rw details[open] .open .ln-i { rotate: 180deg; }
+    .gd-rw .open .hide, .gd-rw details[open] .open .show { display: none; }
+    .gd-rw details[open] .open .hide { display: inline; }
+    .gd-rw .after { display: grid; grid-template-columns: 56px 1fr; gap: 8px 20px; padding: 0 clamp(20px, 2.4vw, 30px) clamp(22px, 2.6vw, 32px); }
+    .gd-rw .after > div { grid-column: 2; display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .gd-rw .after q { quotes: "“" "”"; font: 600 clamp(22px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -.025em; color: var(--ink); }
+    .gd-rw .after p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    .ln-motion .gd-rw details[open] .after > div { animation: gd-in .5s var(--ease-out) both; }
+    @keyframes gd-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+    @media (max-width: 700px) {
+      .gd-rw summary { grid-template-columns: 1fr; }
+      .gd-rw .open { justify-self: start; }
+      .gd-rw .after { grid-template-columns: 1fr; }
+      .gd-rw .after > div { grid-column: 1; }
+    }
+
+    /* ---------------------------------------------------------------- the cheat sheet */
+    .gd-sheet { position: relative; display: grid; gap: 28px; padding: clamp(24px, 4vw, 56px); border-radius: var(--r-xl); background: #fff; box-shadow: var(--lift-2); --open-r: var(--r-xl); }
+    .gd-sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line-strong); }
+    .gd-sheet-head img { height: 26px; width: auto; display: block; }
+    .gd-sheet-line { margin: 0; font: 600 clamp(32px, 4vw, 56px)/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .gd-sheet-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gutter); }
+    .gd-sheet h3 { margin: 0 0 10px; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-text); }
+    .gd-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    .gd-sheet li { font-size: 14px; line-height: 1.5; color: var(--ink-body); }
+    .gd-sheet li strong { color: var(--ink); }
+    .gd-sheet-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .gd-sheet-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    @media (max-width: 960px) { .gd-sheet-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .gd-sheet-cols { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      html, body { background: #fff !important; }
+      .bk-bar, .bk-foot, .sv-stick, .ln-skip, .bk-ch:not(#cheat), #cheat .bk-open, .gd-sheet-actions { display: none !important; }
+      .sv-over { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; overflow: visible !important; }
+      #cheat { padding: 0 !important; background: #fff !important; }
+      #cheat .bk-wrap { width: 100%; }
+      [data-reveal], [data-reveal] *, .sv-w { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+      .gd-sheet { box-shadow: none; padding: 0; gap: 18px; }
+      .gd-sheet-cols { grid-template-columns: repeat(3, 1fr); gap: 16px 18px; }
+      .gd-sheet li { font-size: 9.5pt; line-height: 1.4; }
+      .gd-sheet-line { font-size: 28pt; }
+      .gd-sheet { break-inside: avoid; }
+    }
+  </style>
+  <script src="brand.js" defer></script>
+  <script src="seven.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#line">Skip to the guide</a>
+
+<header class="bk-bar" style="view-transition-name:sv-bar">
+  <div class="bk-wrap bk-bar-in">
+    <a class="bk-bar-logo" href="index.html" aria-label="Rishi, back to the brand book"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <ol class="bk-toc" aria-label="Sections">
+      <li><a href="#line"><b>01</b><span>The line</span></a></li>
+      <li><a href="#principles"><b>02</b><span>Principles</span></a></li>
+      <li><a href="#tone"><b>03</b><span>Tone</span></a></li>
+      <li><a href="#patterns"><b>04</b><span>Patterns</span></a></li>
+      <li><a href="#words"><b>05</b><span>Words</span></a></li>
+      <li><a href="#mechanics"><b>06</b><span>Mechanics</span></a></li>
+      <li><a href="#rewrites"><b>07</b><span>Rewrites</span></a></li>
+    </ol>
+    <div class="bk-bar-end">
+      <span class="sv-progress-count bk-bar-count" data-chapter-count role="img" aria-label="Cover"></span>
+      <button class="ln-btn is-night is-sm sn-btn" type="button" data-studio-rooms>Rooms</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================================================================ cover -->
+  <div class="sv-stick bk-stick">
+  <section class="bk-cover gd-cover" data-chapter="0" aria-labelledby="cover-title">
+    <div class="bk-wrap">
+      <div class="bk-cover-grid">
+        <div class="bk-cover-text">
+          <p class="bk-cap">Voice guide · companion to the brand book · 2026</p>
+          <h1 class="gd-title" id="cover-title" data-ln-split>Say it the way a friend would.</h1>
+          <p class="bk-cover-lede" data-ln style="--i:3">How Rishi sounds on every screen, in every email and on every button. Seven parts, then a cheat sheet that prints on one page.</p>
+          <div class="bk-cover-cta" data-ln style="--i:4">
+            <a class="ln-btn" href="#principles">Read the principles</a>
+            <a class="ln-btn is-ghost" href="#cheat">Get the cheat sheet</a>
+          </div>
+        </div>
+        <div class="bk-cover-sky">
+          <figure class="gd-talk" style="margin:0" aria-label="Three pieces of interface copy in the Rishi voice">
+            <div class="gd-toast"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Your page is live. Take a look.</div>
+            <div class="gd-card is-shift">
+              <span class="lbl">Email</span>
+              <span class="gd-fakeinput">maya@example (sample)</span>
+              <p class="gd-hint-bad">That email is missing the part after the @. Add it and try again.</p>
+            </div>
+            <div class="gd-btnrow"><span class="ln-btn is-ghost is-sm">Not now</span><span class="ln-btn is-sm">Start a project</span></div>
+          </figure>
+        </div>
+      </div>
+      <ol class="bk-contents" aria-label="Contents">
+        <li><a href="#line"><span class="sv-count" data-n="1" aria-hidden="true"></span><b>01</b><span>The line</span></a></li>
+        <li><a href="#principles"><span class="sv-count" data-n="2" aria-hidden="true"></span><b>02</b><span>Principles</span></a></li>
+        <li><a href="#tone"><span class="sv-count" data-n="3" aria-hidden="true"></span><b>03</b><span>Tone by moment</span></a></li>
+        <li><a href="#patterns"><span class="sv-count" data-n="4" aria-hidden="true"></span><b>04</b><span>Patterns</span></a></li>
+        <li><a href="#words"><span class="sv-count" data-n="5" aria-hidden="true"></span><b>05</b><span>Word list</span></a></li>
+        <li><a href="#mechanics"><span class="sv-count" data-n="6" aria-hidden="true"></span><b>06</b><span>Mechanics</span></a></li>
+        <li><a href="#rewrites"><span class="sv-count" data-n="7" aria-hidden="true"></span><b>07</b><span>Rewrites</span></a></li>
+      </ol>
+    </div>
+  </section>
+  </div>
+
+  <div class="sv-over">
+  <!-- ================================================================ 01 the line -->
+  <section class="bk-ch" id="line" data-chapter="1" aria-labelledby="line-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="1" aria-label="Part 1 of 7"></span><p class="bk-cap">01 · The voice in one line</p></div>
+        <h2 class="bk-h" id="line-title" data-reveal="words">A friend who knows the way.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Every sentence Rishi writes should sound like this one person: on your side, sure of the answer, and plain enough that you can act on it straight away.</p>
+      </header>
+
+      <ol class="gd-line">
+        <li data-reveal="rise"><p class="phrase">A friend</p><span class="quality">Warm</span><p class="what">On your side, never above you. Talks to one person with “you” and “I”, uses contractions, and says a kind word when it is true.</p></li>
+        <li data-reveal="rise" style="--r:3"><p class="phrase">who knows</p><span class="quality">Sure</span><p class="what">Knows the answer and says it. No hedging, no “just”, no “maybe try”. Gives the number, the date and the next step.</p></li>
+        <li data-reveal="rise" style="--r:6"><p class="phrase">the way.</p><span class="quality">Plain</span><p class="what">Points to the next step in words anyone can follow. Short sentences, common words, one idea at a time.</p></li>
+      </ol>
+
+      <div class="bk-sub"><p class="bk-cap">Every message, a line at a time</p></div>
+      <div class="sv-read bk-read">
+        <p>Say what happened.</p>
+        <p>Say what to do next.</p>
+        <p>Then stop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 02 principles -->
+  <section class="bk-ch is-band" id="principles" data-chapter="2" aria-labelledby="principles-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="2" aria-label="Part 2 of 7"></span><p class="bk-cap">02 · Three principles</p></div>
+        <h2 class="bk-h" id="principles-title" data-reveal="words">Three habits, and what they sound like.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">When a line feels wrong, one of these three is missing. Check them in order.</p>
+      </header>
+
+      <ol class="gd-princ">
+        <li data-reveal="sheet">
+          <b>01</b><h3>Say the one thing.</h3>
+          <p>Lead with what matters to the reader, then stop. One idea per sentence, one action per screen.</p>
+          <div class="gd-ex">
+            <div><span class="gd-yes"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Write</span><p class="say">Your invoice is paid.</p></div>
+            <div><span class="gd-no"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Not</span><p class="gd-strike">We’re pleased to let you know that your recent payment has been successfully processed.</p></div>
+          </div>
+        </li>
+        <li data-reveal="sheet" style="--r:4">
+          <b>02</b><h3>Warm, not cute.</h3>
+          <p>Talk the way you would across a table. Kind words, no jokes at the reader’s expense, no baby talk when something breaks.</p>
+          <div class="gd-ex">
+            <div><span class="gd-yes"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Write</span><p class="say">That didn’t save. Your draft is safe; try again in a minute.</p></div>
+            <div><span class="gd-no"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Not</span><p class="gd-strike">Oopsie, our hamsters fell off the wheel.</p></div>
+          </div>
+        </li>
+        <li data-reveal="sheet" style="--r:8">
+          <b>03</b><h3>Sure, not loud.</h3>
+          <p>Confidence comes from being specific, not from volume. A number and a date beat any adjective.</p>
+          <div class="gd-ex">
+            <div><span class="gd-yes"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Write</span><p class="say">Two weeks, one page, done properly.</p></div>
+            <div><span class="gd-no"><svg class="ln-i" aria-hidden="true"><use href="icons.svg#i-close"/></svg>Not</span><p class="gd-strike">Blazing fast, best-in-class delivery, guaranteed.</p></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================================================================ 03 tone by moment -->
+  <section class="bk-ch" id="tone" data-chapter="3" aria-labelledby="tone-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="3" aria-label="Part 3 of 7"></span><p class="bk-cap">03 · Tone by moment</p></div>
+        <h2 class="bk-h" id="tone-title" data-reveal="words">The voice stays. The tone moves with the moment.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Same friend, different days. Turn the warmth up or down to fit what the reader is going through; never turn up the volume.</p>
+      </header>
+
+      <div data-reveal="fade">
+        <table class="gd-tone">
+          <caption class="ln-sr">Tone for five moments, with a line to write and a line to avoid</caption>
+          <thead><tr><th scope="col">Moment</th><th scope="col">Tone</th><th scope="col">Write</th><th scope="col">Not</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Celebrating</strong><span class="gd-meter" role="img" aria-label="Warmth 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td>
+              <td class="tone" data-label="Tone">Warm and brief. Let the work speak; one kind line is enough.</td>
+              <td class="do" data-label="Write">Your page is live. Take a look.</td>
+              <td class="dont" data-label="Not">Woohoo, you absolutely crushed it!!</td>
+            </tr>
+            <tr>
+              <td><strong>Guiding</strong><span class="gd-meter" role="img" aria-label="Warmth 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td>
+              <td class="tone" data-label="Tone">Patient, one step at a time. Say how long it takes.</td>
+              <td class="do" data-label="Write">Add your logo next. It takes about a minute.</td>
+              <td class="dont" data-label="Not">Simply leverage our powerful uploader to get started.</td>
+            </tr>
+            <tr>
+              <td><strong>Warning</strong><span class="gd-meter" role="img" aria-label="Warmth 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></td>
+              <td class="tone" data-label="Tone">Calm and exact. Say what will happen and whether it can be undone.</td>
+              <td class="do" data-label="Write">This deletes 12 drafts (sample). You can’t undo it.</td>
+              <td class="dont" data-label="Not">WARNING: Are you absolutely sure?</td>
+            </tr>
+            <tr>
+              <td><strong>Apologising</strong><span class="gd-meter" role="img" aria-label="Warmth 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td>
+              <td class="tone" data-label="Tone">Own it once, plainly, then say what is fixed and what is safe.</td>
+              <td class="do" data-label="Write">Sorry, that was our mistake. Your files are safe and the page is back.</td>
+              <td class="dont" data-label="Not">We apologise for any inconvenience this may have caused.</td>
+            </tr>
+            <tr>
+              <td><strong>Selling</strong><span class="gd-meter" role="img" aria-label="Warmth 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td>
+              <td class="tone" data-label="Tone">Specific and honest. Give the facts; the reader decides.</td>
+              <td class="do" data-label="Write">One page in two weeks, built and tested. From $2,400 (sample).</td>
+              <td class="dont" data-label="Not">Unlock revolutionary results with our seamless solution!</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="bk-note gd-meter-key">The pearls show warmth, from one (cool and exact) to five (closest). The voice itself never changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 04 patterns -->
+  <section class="bk-ch is-band" id="patterns" data-chapter="4" aria-labelledby="patterns-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="4" aria-label="Part 4 of 7"></span><p class="bk-cap">04 · Patterns</p></div>
+        <h2 class="bk-h" id="patterns-title" data-reveal="words">Real copy for the moments that repeat.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Buttons, errors, empty states, confirmations, notifications, waiting and done. Copy these and change the nouns. Names and numbers are samples.</p>
+      </header>
+
+      <div class="gd-pat">
+        <article class="s7" data-reveal="rise">
+          <h3>Buttons</h3>
+          <div class="gd-btns" aria-label="Example buttons">
+            <span class="ln-btn">Start a project</span><span class="ln-btn is-night">Send the brief</span><span class="ln-btn is-ghost">Save changes</span><span class="ln-btn is-ghost">Open the draft</span><span class="ln-btn is-quiet">Not now</span>
+          </div>
+          <p class="rule"><strong>Verb first, one to three words, sentence case.</strong> Say what happens when you press it. Never “Submit”, “OK” or “Click here”.</p>
+        </article>
+        <article class="s5" data-reveal="rise" style="--r:4">
+          <h3>Errors</h3>
+          <ul class="gd-errs">
+            <li>We couldn’t reach the server. Check your connection and try again.</li>
+            <li>That file is over 10 MB. Try a smaller one, or compress it first.</li>
+          </ul>
+          <p class="rule"><strong>What happened, then what to do.</strong> No blame, no codes up front, no “Oops”.</p>
+        </article>
+
+        <article class="s4" data-reveal="rise">
+          <h3>Empty states</h3>
+          <div class="gd-empty"><span class="sv-count" data-n="2" aria-hidden="true"></span><strong>No projects yet</strong><p>When you start one, it lands here with its drafts and notes.</p><span class="ln-btn is-sm">Start a project</span></div>
+          <p class="rule"><strong>Say what will live here and how to begin.</strong> Never “No data”.</p>
+        </article>
+        <article class="s4" data-reveal="rise" style="--r:4">
+          <h3>Confirmations</h3>
+          <div class="gd-dialog"><strong>Delete this draft?</strong><p>It goes for good, with its 3 comments (sample).</p><div class="gd-btns"><span class="ln-btn is-ghost is-sm">Keep it</span><span class="ln-btn is-night is-sm">Delete draft</span></div></div>
+          <p class="rule"><strong>Ask with the real verb.</strong> The safe choice is always the easy one to press.</p>
+        </article>
+        <article class="s4" data-reveal="rise" style="--r:8">
+          <h3>Notifications</h3>
+          <ul class="gd-notes">
+            <li><span aria-hidden="true"><svg class="ln-i is-sm"><use href="icons.svg#i-chat"/></svg></span>Anaya commented on Home page. <small>2 min ago · sample</small></li>
+            <li><span aria-hidden="true"><svg class="ln-i is-sm"><use href="icons.svg#i-file"/></svg></span>Your December invoice is ready. <small>Today · sample</small></li>
+          </ul>
+          <p class="rule"><strong>Who did what, to what.</strong> One line; the details are one tap away.</p>
+        </article>
+
+        <article class="s8 gd-load" data-reveal="open">
+          <h3>Waiting</h3>
+          <span class="sv-loader is-large" data-verbs data-seven-loader><span class="sv-sky" aria-hidden="true"></span><span class="ln-verb-word" aria-live="off">Reading the sky…</span></span>
+          <ul class="gd-verbs" aria-label="The waiting words">
+            <li>Gathering the light</li><li>Tuning the dusk</li><li>Folding moonlight</li><li>Warming the glow</li><li>Softening the edges</li><li>Easing the curves</li><li>Settling the springs</li><li>Weaving the light</li><li>Stirring the gradient</li><li>Buffing the glass</li><li>Lighting the lamps</li><li>Arranging the quiet</li><li>Inking the outlines</li><li>Nudging by a pixel</li><li>Hand-setting the type</li><li>Dimming the noise</li><li>Polishing the night</li><li>Pressing the pearls</li><li>Breathing in the calm</li><li>Drawing the curtain</li><li>Reading the sky</li><li>Finding north</li><li>Lining up the pointers</li><li>Lighting the seventh pearl</li><li>Charting the way</li><li>Counting the sages</li><li>Waiting for first light</li>
+          </ul>
+          <p class="rule"><strong>Never just “Loading…”:</strong> borrow a line from the sky or the craft, end it with one ellipsis character, and let the seven pearls light one by one beside it.</p>
+        </article>
+        <article class="s4" data-reveal="rise" style="--r:4">
+          <h3>Done</h3>
+          <ul class="gd-done" aria-label="The finishing lines">
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Done, and glowing.</li>
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Ready when you are.</li>
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>Your page is live.</li>
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>All set. Take a look.</li>
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>North found.</li>
+            <li class="ln-chip is-on"><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-check"/></svg>First light. Take a look.</li>
+          </ul>
+          <p class="rule"><strong>When the wait ends, say so in a few words.</strong> A full stop, not a fanfare.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 05 word list -->
+  <section class="bk-ch" id="words" data-chapter="5" aria-labelledby="words-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="5" aria-label="Part 5 of 7"></span><p class="bk-cap">05 · The word list</p></div>
+        <h2 class="bk-h" id="words-title" data-reveal="words">Words we reach for, and words we leave out.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Hype words promise without saying anything. Leave them out and the sentence usually gets shorter and truer.</p>
+      </header>
+
+      <p class="bk-cap" style="margin-bottom:16px">Never in our copy</p>
+      <ul class="gd-banned" data-reveal="fade" aria-label="Banned words and marks">
+        <li>seamless</li><li>unlock</li><li>leverage</li><li>simply</li><li>powerful</li><li>revolutionary</li><li>exclamation marks <code>!</code></li><li>em dashes <code>&amp;mdash;</code></li>
+      </ul>
+
+      <div class="gd-words">
+        <div data-reveal="fade">
+          <p class="bk-cap">Use</p>
+          <dl>
+            <div><dt>you, your</dt><dd>Talk to one person.</dd></div>
+            <div><dt>start, open, send, save</dt><dd>Plain verbs, first on buttons.</dd></div>
+            <div><dt>you’re, it’s, we’ll</dt><dd>Contractions sound like a person.</dd></div>
+            <div><dt>ready, live, done</dt><dd>Say the state, not the process.</dd></div>
+            <div><dt>next</dt><dd>Always point to the next step.</dd></div>
+            <div><dt>sorry</dt><dd>Once, when it is our fault.</dd></div>
+            <div><dt>sample</dt><dd>On every invented name, number or price.</dd></div>
+            <div><dt>first light, soft, night, pearl, ember</dt><dd>The names of our colours.</dd></div>
+          </dl>
+        </div>
+        <div class="is-avoid" data-reveal="fade" style="--r:4">
+          <p class="bk-cap">Avoid, and say instead</p>
+          <dl>
+            <div><dt>seamless</dt><dd>Say what actually works: “It syncs as you type.”</dd></div>
+            <div><dt>unlock</dt><dd>open, get, see</dd></div>
+            <div><dt>leverage</dt><dd>use</dd></div>
+            <div><dt>simply, just</dt><dd>Delete it. If it were simple, they wouldn’t be reading.</dd></div>
+            <div><dt>powerful, revolutionary</dt><dd>Say what it does, or what changed.</dd></div>
+            <div><dt>Click here, Submit</dt><dd>Name the place or the action.</dd></div>
+            <div><dt>Oops, Uh-oh</dt><dd>Say what happened.</dd></div>
+            <div><dt><code>!</code> and <code>&amp;mdash;</code></dt><dd>A full stop; a comma or a colon.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 06 mechanics -->
+  <section class="bk-ch is-band" id="mechanics" data-chapter="6" aria-labelledby="mechanics-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="6" aria-label="Part 6 of 7"></span><p class="bk-cap">06 · Grammar and mechanics</p></div>
+        <h2 class="bk-h" id="mechanics-title" data-reveal="words">The small rules that show someone cared.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Nobody notices these when they are right. Everybody feels it when they are wrong.</p>
+      </header>
+
+      <ul class="gd-mech">
+        <li data-reveal="rise"><h3>Sentence case</h3><p>Everywhere: headings, buttons, labels, menus. Capitals only for names. Mono labels are written in sentence case and shown in caps by CSS.</p><div class="eg"><span><span class="gd-yes">Yes</span>Start a project</span><span><span class="gd-no">No</span><span class="gd-strike">Start A Project</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Curly quotes</h3><p>Opening and closing quotes, and a real apostrophe. Straight marks belong in code only.</p><div class="eg"><span><span class="gd-yes">Yes</span>“It’s ready,” she said.</span><span><span class="gd-no">No</span><code>"It's ready," she said.</code></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Numbers</h3><p>Numerals in the interface, always. In long prose, spell out one to nine. Commas from 1,000; the currency sign first.</p><div class="eg"><span><span class="gd-yes">Yes</span>3 drafts · 12 files · $2,400</span><span><span class="gd-no">No</span><span class="gd-strike">three drafts · 2400 dollars</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Dates</h3><p>Day, month, year. No ordinals, no commas, no numbers-only dates. Short form when space is tight.</p><div class="eg"><span><span class="gd-yes">Yes</span>8 December 2026 · 8 Dec 2026</span><span><span class="gd-no">No</span><span class="gd-strike">December 8th, 2026 · 08/12/26</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Times</h3><p>Twelve-hour, lower case, a space before am and pm, no “:00”. Ranges with “to”. Noon and midnight in words.</p><div class="eg"><span><span class="gd-yes">Yes</span>9:30 am · 2 pm · 9 am to 5 pm</span><span><span class="gd-no">No</span><span class="gd-strike">09:30AM · 2:00 P.M. · 9-5</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Sample data</h3><p>Every invented name, number, quote, price, email or client carries the word “sample”, so nobody mistakes a mock-up for a fact.</p><div class="eg"><span><span class="gd-yes">Yes</span>Anaya Kulkarni, founder (sample)</span><span><span class="gd-no">No</span><span class="gd-strike">A made-up quote with no label</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Colour names</h3><p>Call the colours by their names in the system. Never name the soft colours after a flower or a herb in copy.</p><div class="eg"><span><span class="gd-yes">Yes</span>first light, soft, night, pearl, ember</span><span><span class="gd-no">No</span><span class="gd-strike">a flower name for the soft colours</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Punctuation</h3><p>No em dashes: use a comma, a colon or a full stop. No exclamation marks. No serial comma. One ellipsis character, only in waiting lines.</p><div class="eg"><span><span class="gd-yes">Yes</span>Plain, warm and sure.</span><span><span class="gd-no">No</span><span class="gd-strike">Plain, warm, and sure!</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+        <li data-reveal="rise"><h3>Spelling</h3><p>British spelling, everywhere the reader sees it. Code keeps its own words.</p><div class="eg"><span><span class="gd-yes">Yes</span>colour · centre · organise</span><span><span class="gd-no">No</span><span class="gd-strike">color · center · organize</span></span></div><i class="gd-hair" data-reveal="line" aria-hidden="true"></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================ 07 rewrites -->
+  <section class="bk-ch" id="rewrites" data-chapter="7" aria-labelledby="rewrites-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><span class="sv-count" data-n="7" aria-label="Part 7 of 7"></span><p class="bk-cap">07 · Before and after</p></div>
+        <h2 class="bk-h" id="rewrites-title" data-reveal="words">Five rewrites to train the ear.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Read the first version, rewrite it in your head, then open ours. Each one fixes one habit.</p>
+      </header>
+
+      <ol class="gd-rw">
+        <li data-reveal="sheet"><details>
+          <summary><span class="n">01</span><span class="before"><span class="gd-no">Before</span><q>Oops! Something went wrong. Please try again later.</q></span><span class="open"><span class="show">Show ours</span><span class="hide">Hide ours</span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chevron-down"/></svg></span></summary>
+          <div class="after"><div><span class="gd-yes">After</span><q>We couldn’t save your draft. Your changes are still here; try again in a minute.</q><p>Fixed: says what happened, what is safe and what to do. No “Oops”.</p></div></div>
+        </details></li>
+        <li data-reveal="sheet" style="--r:3"><details>
+          <summary><span class="n">02</span><span class="before"><span class="gd-no">Before</span><q>Unlock the full power of seamless collaboration with our revolutionary platform!</q></span><span class="open"><span class="show">Show ours</span><span class="hide">Hide ours</span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chevron-down"/></svg></span></summary>
+          <div class="after"><div><span class="gd-yes">After</span><q>Invite your team. Everyone edits the same page, and you see each change as it lands.</q><p>Fixed: four hype words become what it actually does.</p></div></div>
+        </details></li>
+        <li data-reveal="sheet" style="--r:6"><details>
+          <summary><span class="n">03</span><span class="before"><span class="gd-no">Before</span><q>Are you sure you want to proceed? This action cannot be undone. [OK] [Cancel]</q></span><span class="open"><span class="show">Show ours</span><span class="hide">Hide ours</span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chevron-down"/></svg></span></summary>
+          <div class="after"><div><span class="gd-yes">After</span><q>Delete 12 drafts? You can’t undo this. [Keep them] [Delete drafts]</q><p>Fixed: the real verb, the real number (sample), buttons that say what they do.</p></div></div>
+        </details></li>
+        <li data-reveal="sheet" style="--r:9"><details>
+          <summary><span class="n">04</span><span class="before"><span class="gd-no">Before</span><q>Your Submission Has Been Received And Is Currently Being Processed.</q></span><span class="open"><span class="show">Show ours</span><span class="hide">Hide ours</span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chevron-down"/></svg></span></summary>
+          <div class="after"><div><span class="gd-yes">After</span><q>Got it. You’ll hear from us by 10 December 2026 (sample).</q><p>Fixed: sentence case, a person’s words, and a date to hold on to.</p></div></div>
+        </details></li>
+        <li data-reveal="sheet" style="--r:12"><details>
+          <summary><span class="n">05</span><span class="before"><span class="gd-no">Before</span><q>Simply click here to get started on your journey.</q></span><span class="open"><span class="show">Show ours</span><span class="hide">Hide ours</span><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-chevron-down"/></svg></span></summary>
+          <div class="after"><div><span class="gd-yes">After</span><q>Start a project</q><p>Fixed: a verb first, no “simply”, and the link says where it goes.</p></div></div>
+        </details></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================================================================ cheat sheet -->
+  <section class="bk-ch is-band" id="cheat" data-chapter="7" aria-labelledby="cheat-title">
+    <div class="bk-wrap">
+      <header class="bk-open">
+        <div class="bk-open-meta"><p class="bk-cap">The cheat sheet</p></div>
+        <h2 class="bk-h" id="cheat-title" data-reveal="words">The whole voice on one page.</h2>
+        <p class="bk-lede" data-reveal="rise" style="--r:6">Print it, pin it by the desk, or keep the tab open while you write.</p>
+      </header>
+
+      <article class="gd-sheet" data-reveal="open" aria-label="Voice cheat sheet">
+        <div class="gd-sheet-head"><img src="mark/lockup.svg" alt="Rishi" width="112" height="26"><p class="bk-cap">Voice cheat sheet · Seven Lights 2.1</p></div>
+        <p class="gd-sheet-line">A friend who knows the way.</p>
+        <div class="gd-sheet-cols">
+          <div><h3>Three principles</h3><ul>
+            <li><strong>Say the one thing.</strong> One idea per sentence, one action per screen.</li>
+            <li><strong>Warm, not cute.</strong> Talk to one person. Kind, never jokey when it breaks.</li>
+            <li><strong>Sure, not loud.</strong> A number and a date beat any adjective.</li></ul></div>
+          <div><h3>Tone by moment</h3><ul>
+            <li><strong>Celebrating:</strong> warm and brief.</li>
+            <li><strong>Guiding:</strong> one step at a time, with how long.</li>
+            <li><strong>Warning:</strong> calm, exact, say if it can be undone.</li>
+            <li><strong>Apologising:</strong> own it once, say what is safe.</li>
+            <li><strong>Selling:</strong> facts and a price; the reader decides.</li></ul></div>
+          <div><h3>Patterns</h3><ul>
+            <li><strong>Buttons:</strong> verb first, one to three words.</li>
+            <li><strong>Errors:</strong> what happened, then what to do.</li>
+            <li><strong>Empty:</strong> what lives here, how to begin.</li>
+            <li><strong>Confirm:</strong> the real verb; the safe choice is easy.</li>
+            <li><strong>Waiting:</strong> a sky line with one ellipsis, never “Loading”.</li>
+            <li><strong>Done:</strong> a few words and a full stop.</li></ul></div>
+          <div><h3>Never</h3><ul>
+            <li>seamless, unlock, leverage, simply, powerful, revolutionary</li>
+            <li>Exclamation marks and em dashes</li>
+            <li>“Click here”, “Submit”, “Oops”</li>
+            <li>A flower name for the soft colours</li></ul></div>
+          <div><h3>Mechanics</h3><ul>
+            <li>Sentence case everywhere</li>
+            <li>Curly quotes: “ ” ’</li>
+            <li>Numerals in the interface: 3 drafts, $2,400</li>
+            <li>8 December 2026 · 9:30 am · 9 am to 5 pm</li>
+            <li>British spelling, no serial comma</li></ul></div>
+          <div><h3>Before you ship</h3><ul>
+            <li>Read it aloud. Would a friend say it?</li>
+            <li>Is the next step clear?</li>
+            <li>Can a word go? Take it out.</li>
+            <li>Is every invented fact marked “sample”?</li></ul></div>
+        </div>
+        <div class="gd-sheet-foot"><p class="bk-cap">Say what happened. Say what to do next. Then stop.</p><p class="bk-cap">voice.html</p></div>
+      </article>
+      <div class="gd-sheet-actions">
+        <button class="ln-btn" type="button" data-print><svg class="ln-i is-sm" aria-hidden="true"><use href="icons.svg#i-file"/></svg>Print the cheat sheet</button>
+        <a class="ln-btn is-ghost" href="imagery.html">Imagery guide</a>
+        <a class="ln-btn is-ghost" href="index.html">Back to the brand book</a>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="bk-foot">
+  <div class="bk-wrap bk-foot-in">
+    <div style="display:grid;gap:14px"><span class="bk-foot-mask"><img src="mark/lockup.svg" alt="Rishi" width="129" height="30" data-reveal="climb"></span><p class="bk-cap">Find the way.</p></div>
+    <p class="bk-cap">Voice guide · Seven Lights · version 2.2 · 9 December 2026</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
+    /* the bar: mark the part in view */
+    const links = $$('.bk-toc a');
+    const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && secs.length) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${e.target.id}`)));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      secs.forEach((s) => io.observe(s));
+    }
+  });
+</script>
+<script src="studio-nav.js" defer></script>
+</body>
+</html>

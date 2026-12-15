@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: portfolio home template (Seven Lights 2.1, 2026-12-09).
+       The proof site: a designer-builder's home. Every client, number, quote, price and address here is a sample.
+       Keep one lit pearl per screen outside the logo: the hero mark and the closing mark are the only lit ones.
+       The page takes its look from a studio theme chosen per project: data-palette="<name>" on <html> or ?palette=<name>
+       in the address (names in ../themes.json). Contrasting panels use .ln-invert, so they flip with the theme. -->
+  <title>Rishi · Designer and builder (portfolio template)</title>
+  <meta name="description" content="Sample portfolio: Rishi gives loose ideas a clear direction, then designs and builds them by hand.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    section { padding-block: clamp(80px, 12vh, 128px); }
+    .band { background: var(--bg-2); }
+    a { color: var(--brand-text); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    /* section opener: the same on every section (marker, label, headline, one line) */
+    .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end; margin-bottom: clamp(48px, 6vw, 64px); }
+    .head-l { grid-column: 1 / span 7; display: grid; gap: 16px; justify-items: start; }
+    .head-l .sv-count { width: 52px; }
+    .head h2 { margin: 0; font: 600 clamp(40px, 5.4vw, 76px)/.96 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .head-r { grid-column: 9 / -1; margin: 0; font-size: clamp(16px, 1.25vw, 18px); color: var(--ink-soft); max-width: 36ch; }
+    @media (max-width: 860px) { .head-l, .head-r { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- nav */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav-logo { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-logo img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 32px; }
+    .nav nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; padding-block: 12px; }
+    .nav nav a:hover { color: var(--ink); }
+    .nav-end { display: flex; align-items: center; gap: 20px; }
+    .nav-status { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .nav-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+    @media (max-width: 1080px) { .nav-status { display: none; } }
+    @media (max-width: 760px) { .nav nav { display: none; } }
+
+    /* ---------------------------------------------------------------- hero: the held cover */
+    .hero { padding-block: clamp(24px, 4.5vh, 48px) clamp(32px, 5vh, 48px); }
+    .hero .grid { align-items: start; }
+    .hero-intro { grid-column: 1 / span 5; grid-row: 1; display: grid; gap: 24px; justify-items: start; padding-top: 8px; }
+    .hero-intro p:not(.cap) { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .hero-intro p strong { color: var(--ink); font-weight: 600; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-sky { grid-column: 8 / -1; grid-row: 1; position: relative; padding-top: 8px; }
+    .hero-sky .sv-mark { width: 100%; }
+    .here { position: absolute; right: calc(14% + 8px); top: calc(8px + (100% - 8px) * .159); transform: translateY(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .here::after { content: ""; width: 40px; height: 1px; background: var(--line-strong); }
+    .hero h1 { grid-column: 1 / -1; grid-row: 2; margin: clamp(8px, 2vh, 24px) 0 0; font: 600 clamp(50px, 10.6vw, 160px)/.88 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .hero-meta { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: clamp(24px, 3.5vh, 40px) 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .hero-meta div { display: grid; gap: 6px; }
+    .cue { grid-column: 10 / -1; grid-row: 2; align-self: end; justify-self: end; display: flex; align-items: center; gap: 12px; padding-bottom: 14px; color: var(--ink-soft); text-decoration: none; font-size: 15px; min-height: 44px; }
+    .cue svg { width: 18px; height: 18px; rotate: 90deg; }
+    .cue:hover { color: var(--ink); }
+    .hero-meta dt { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .hero-meta dd { margin: 0; font: 600 17px/1.3 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+    /* the pearls arrive in sky order and end on Dubhe, the pointer */
+    .ln-motion .hero-sky .sv-pearl { transform-box: fill-box; transform-origin: center; animation: pearl-in .9s var(--spring-calm) both; animation-delay: calc(.35s + var(--i) * 110ms); }
+    .ln-motion .hero-sky .sv-line { animation: fade-in 1.2s var(--ease-out) 1.1s both; }
+    .ln-motion .here { animation: fade-in .8s var(--ease-out) 1.4s both; }
+    @keyframes pearl-in { from { opacity: 0; transform: scale(.2); } }
+    @keyframes fade-in { from { opacity: 0; } }
+    @media (max-width: 900px) {
+      .hero-intro { grid-column: 1 / -1; grid-row: 3; margin-top: 28px; }
+      .hero-sky { grid-column: 1 / -1; grid-row: 1; max-width: 520px; width: 100%; justify-self: end; }
+      .hero h1 { grid-row: 2; margin-top: 20px; }
+      .cue { display: none; }
+      .hero-meta { grid-row: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+    }
+    @media (max-width: 520px) { .here { display: none; } }
+
+    /* ---------------------------------------------------------------- selected work: cards that open in place */
+    .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(56px, 7vw, 104px); align-items: start; }
+    .work .sv-open-card { gap: 14px; }
+    .work .sv-open-media { aspect-ratio: 16 / 10; }
+    .w-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-top: 6px; }
+    .work .sv-open-title { font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.025em; }
+    .w-line { max-width: 46ch; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+    .w-n { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-faint); margin-right: 12px; vertical-align: 3px; }
+    .w1 { grid-column: 1 / span 7; }
+    .w2 { grid-column: 9 / -1; margin-top: clamp(80px, 14vw, 200px); }
+    .w3 { grid-column: 2 / span 5; margin-top: clamp(40px, 8vw, 120px); }
+    .w4 { grid-column: 8 / -1; }
+    .w5 { grid-column: 1 / span 7; }
+    .w-more { grid-column: 9 / -1; align-self: center; display: grid; gap: 18px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--line); }
+    .w-more h3 { margin: 18px 0 0; font: 600 clamp(26px, 2.6vw, 36px)/1.04 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .w-more p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    @media (max-width: 860px) {
+      .w1, .w2, .w3, .w4, .w5, .w-more { grid-column: 1 / -1; margin-top: 0; }
+    }
+
+    /* the panels */
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 6px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .facts div { display: grid; gap: 4px; }
+    .facts dt { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .facts dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+    .sv-panel-copy .ln-btn { justify-self: start; }
+    .sv-panel-copy p.cap { font-size: 12px; line-height: 1.4; color: var(--brand-text); }
+    @media (max-width: 520px) { .facts { grid-template-columns: 1fr 1fr; } }
+
+    /* ---------------------------------------------------------------- the sideways gallery */
+    .sv-gallery { padding-block: 0; }
+    .gal-pad { padding-block: clamp(80px, 12vh, 128px); }
+    @supports (animation-timeline: view()) {
+      @media (min-width: 861px) and (prefers-reduced-motion: no-preference) { .gal-pad { padding-block: 68px 0; } } /* pinned: centred under the bar */
+    }
+    .sv-gal-head h2 { margin: 0; font: 600 clamp(36px, 4.4vw, 60px)/.98 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .sv-gal-head > div { display: grid; gap: 14px; }
+    .sv-gal-head > p { margin: 0; max-width: 32ch; color: var(--ink-soft); }
+    .sv-gal-card figcaption span { white-space: nowrap; }
+    @media (max-width: 860px) { .sv-gal-head { flex-direction: column; align-items: start; } }
+    .gal-num { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+    /* gallery cards follow the theme: .ln-invert is the contrasting card, .is-tint mixes the theme's fill into it */
+    :root .sv-gal-card.ln-invert { --g: var(--bg); --cap: var(--ink-soft); --capb: var(--ink); }
+    :root .sv-gal-card.ln-invert.is-tint { background: color-mix(in oklab, var(--brand) 14%, var(--bg)); }
+    .sv-gal-card.is-light { --g: var(--surface); }
+    /* drawn cards take the height of the screenshot cards beside them */
+    .sv-gal-card.is-art { aspect-ratio: auto; min-height: 260px; }
+    .art { position: absolute; inset: 60px 18px 18px; border-radius: var(--r-lg); overflow: hidden; container-type: size; }
+    /* type specimen */
+    .art-type { display: grid; align-content: space-between; padding: 8cqh 22px 22px; background: var(--surface); box-shadow: var(--lift-2); }
+    .art-type .aa { font: 600 46cqh/.8 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .art-type ul { list-style: none; margin: 0; padding: 14px 0 0; display: grid; gap: 8px; border-top: 1px solid var(--line); }
+    .art-type li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-soft); }
+    .art-type li b { font-weight: 600; color: var(--ink); }
+    .art-type li:nth-child(1) b { font-family: var(--font-display); }
+    .art-type li:nth-child(3) b { font: 500 13px/1.6 var(--font-mono); }
+    /* the nine darks: a swatch card, so its colours are his nine hexes by name (fixed on purpose) */
+    .art-night { display: grid; grid-template-rows: repeat(9, 1fr); box-shadow: var(--lift-2); }
+    .art-night i { font-style: normal; }
+    .art-night span { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #D7D9EC; }
+    /* the grid */
+    .art-grid { background: var(--surface); display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; padding: 18px; }
+    .art-grid i { background: rgb(var(--glow) / .12); border-radius: 3px; }
+    .art-grid .blk { position: absolute; left: 18px; right: 18px; display: grid; gap: 10px; }
+    .art-grid .b1 { top: 22%; } .art-grid .b1 b { display: block; height: 18px; border-radius: 4px; background: var(--ink); }
+    .art-grid .b1 b:nth-child(1) { width: 92%; } .art-grid .b1 b:nth-child(2) { width: 66%; }
+    .art-grid .b2 { top: 44%; } .art-grid .b2 b { display: block; height: 7px; border-radius: 4px; background: var(--ink-faint); }
+    .art-grid .b2 b:nth-child(1) { width: 58%; } .art-grid .b2 b:nth-child(2) { width: 50%; }
+    .art-grid .b3 { bottom: 18px; grid-template-columns: repeat(3, 1fr); }
+    .art-grid .b3 b { display: block; aspect-ratio: 1; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px rgb(var(--glow) / .2); }
+    .art-grid .pill { position: absolute; left: 18px; top: 56%; width: 34%; height: 30px; border-radius: 999px; background: var(--brand); }
+
+    /* ---------------------------------------------------------------- services */
+    .offers { border-top: 1px solid var(--line-strong); }
+    .offer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; padding-block: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); align-items: start; }
+    .offer-n { grid-column: 1 / span 1; padding-top: 10px; }
+    .offer-main { grid-column: 2 / span 5; display: grid; gap: 12px; }
+    .offer h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font: 600 clamp(28px, 3vw, 42px)/1.02 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .offer-main p { margin: 0; max-width: 44ch; color: var(--ink-soft); }
+    .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-text); font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+    .offer .sv-list { grid-column: 7 / span 3; padding-top: 8px; font-size: 15px; }
+    .offer-price { grid-column: 10 / -1; display: grid; gap: 10px; justify-items: end; text-align: right; }
+    .price { margin: 0; font: 600 clamp(34px, 3.4vw, 48px)/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .offer.is-main .price { color: var(--brand-text); }
+    @media (max-width: 960px) {
+      .offer-n { grid-column: 1 / -1; padding: 0; }
+      .offer-main { grid-column: 1 / span 7; }
+      .offer .sv-list { grid-column: 1 / span 7; padding: 0; }
+      .offer-price { grid-column: 8 / -1; grid-row: 2 / span 2; }
+    }
+    @media (max-width: 620px) {
+      .offer-main, .offer .sv-list, .offer-price { grid-column: 1 / -1; grid-row: auto; }
+      .offer-price { justify-items: start; text-align: left; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
+      .offer-price .ln-btn { grid-column: 1 / -1; }
+    }
+
+    /* ---------------------------------------------------------------- how I work: pearls on a line */
+    .how.sv-steps { --pearl-size: 16px; column-gap: var(--gutter); }
+    .how.sv-steps > li { display: grid; gap: 10px; align-content: start; padding-top: 44px; font: 400 15px/1.55 var(--font-text); color: var(--ink-soft); }
+    .how.sv-steps > li::after { right: 0; left: 28px; }
+    .how strong { font: 600 clamp(24px, 2.4vw, 32px)/1.05 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .how p { margin: 0; max-width: 30ch; }
+    @media (max-width: 860px) and (min-width: 561px) { .how.sv-steps { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 40px; } .how.sv-steps > li::after { display: none; } }
+    @media (max-width: 560px) { .how.sv-steps { gap: 32px; } .how.sv-steps > li { padding: 0 0 0 36px; } }
+
+    /* ---------------------------------------------------------------- quote */
+    .quote { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; margin: 0; }
+    .quote .q-mark { grid-column: 1 / span 1; font: 600 clamp(80px, 9vw, 140px)/.7 var(--font-display); color: var(--brand); }
+    .quote blockquote { grid-column: 2 / span 10; margin: 0; }
+    .quote blockquote p { margin: 0; font: 500 clamp(30px, 4vw, 58px)/1.08 var(--font-display); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+    .quote figcaption { grid-column: 2 / span 10; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; padding-top: 22px; border-top: 1px solid var(--line-strong); color: var(--ink-soft); font-size: 15px; }
+    .quote figcaption strong { color: var(--ink); font: 600 18px/1.2 var(--font-display); }
+    @media (max-width: 700px) { .quote .q-mark, .quote blockquote, .quote figcaption { grid-column: 1 / -1; } .quote .q-mark { line-height: .5; } }
+
+    /* ---------------------------------------------------------------- closing panel (.ln-invert: contrasts with the theme) */
+    .close { --open-r: 28px; border-radius: 28px; padding: clamp(36px, 7vw, 96px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; align-items: end; }
+    .close .cap { grid-column: 1 / span 8; color: var(--ink-faint); }
+    .close h2 { grid-column: 1 / span 8; margin: 0; font: 600 clamp(40px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+    .close-cta { grid-column: 1 / span 8; display: flex; flex-wrap: wrap; gap: 12px; }
+    .close .sv-mark { grid-column: 9 / -1; grid-row: 1 / span 3; align-self: center; width: 100%; }
+    @media (max-width: 860px) { .close { grid-template-columns: minmax(0, 1fr); } .close .cap, .close h2, .close-cta, .close .sv-mark { grid-column: 1 / -1; grid-row: auto; } .close .sv-mark { max-width: 240px; order: -1; } }
+
+    /* ---------------------------------------------------------------- footer: the lockup climbs */
+    footer.site { padding-block: clamp(64px, 9vh, 96px) 32px; }
+    .foot-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; padding-bottom: clamp(48px, 7vw, 96px); }
+    .foot-write { grid-column: 1 / span 6; display: grid; gap: 10px; justify-items: start; }
+    .foot-mail { display: inline-flex; align-items: center; min-height: 44px; font: 600 clamp(26px, 3.2vw, 44px)/1.1 var(--font-display); letter-spacing: -.035em; color: var(--ink); text-decoration: none; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 2px no-repeat; transition: background-size var(--t-panel) var(--ease-out); }
+    .foot-mail:hover { background-size: 100% 2px; }
+    .foot-nav { grid-column: 8 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); align-content: start; }
+    .foot-nav .cap { grid-column: 1 / -1; margin-bottom: 6px; }
+    .foot-nav a { display: flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font-size: 15px; border-bottom: 1px solid var(--line); }
+    .foot-nav a:hover { color: var(--ink); }
+    .mask { display: block; overflow: hidden; }
+    .foot-mark img { display: block; width: 100%; height: auto; }
+    .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; }
+    @media (max-width: 760px) { .foot-write, .foot-nav { grid-column: 1 / -1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-sky .sv-pearl, .hero-sky .sv-line, .here { animation: none !important; }
+    }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#main">Skip to content</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a class="nav-logo" href="#top" aria-label="Rishi, home"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="case-study.html">Case study</a></nav>
+    <div class="nav-end">
+      <span class="nav-status">Booking March 2027 · sample</span>
+      <a class="ln-btn is-night is-sm" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="sv-stick" style="--stick-top:68px">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <div class="hero-intro">
+        <p class="cap">Rishi · designer and builder · sample copy</p>
+        <p>I take a loose idea, give it <strong>one clear direction</strong>, then design and build it myself. Brands, sites and product screens.</p>
+        <div class="hero-cta"><a class="ln-btn" href="#work">See the work</a><a class="ln-btn is-ghost" href="#contact">Start a project</a></div>
+      </div>
+      <div class="hero-sky" aria-hidden="true">
+        <span class="sv-mark" data-seven-mark></span>
+        <span class="here cap">You are here</span>
+      </div>
+      <h1 id="hero-title" data-ln-split>Clear direction,<br>built by hand.</h1>
+      <a class="cue" href="#work"><span class="cap">Five projects below</span><svg aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+      <dl class="hero-meta">
+        <div><dt>Now</dt><dd>Booking March 2027 · sample</dd></div>
+        <div><dt>Focus</dt><dd>Brands, sites, product UI</dd></div>
+        <div><dt>Based</dt><dd>India, working anywhere · sample</dd></div>
+        <div><dt>Since</dt><dd>2019 · sample</dd></div>
+      </dl>
+    </div>
+  </section>
+  </div>
+
+  <div class="sv-over">
+  <!-- ============================================================ selected work -->
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="head">
+        <div class="head-l"><span class="sv-count" data-n="2" aria-hidden="true"></span><p class="cap">Selected work · 2024 to 2026</p><h2 id="work-title" data-reveal="words">Five projects, one way of working.</h2></div>
+        <p class="head-r" data-reveal="fade">Open any of them where it sits. Every client and number on this page is a sample.</p>
+      </header>
+
+      <div class="work">
+        <button class="sv-open-card w1" type="button" data-open="#p-kadam" aria-haspopup="dialog" aria-label="Kadam, launch site. Open the project" data-reveal="rise">
+          <span class="sv-open-media"><img src="previews/landing.webp" alt="" width="1440" height="900" loading="lazy"><span class="sv-open-hint">Open <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg></span></span>
+          <span class="w-row"><span class="sv-open-title"><span class="w-n">01</span>Kadam</span><span class="sv-open-meta">Launch site · 2026 · sample</span></span>
+          <span class="w-line">A launch page cut from nine messages to one, designed and built in three weeks.</span>
+        </button>
+        <button class="sv-open-card w2" type="button" data-open="#p-orchard" aria-haspopup="dialog" aria-label="Orchard Lane, proposal deck. Open the project" data-reveal="rise" style="--r:6">
+          <span class="sv-open-media"><img src="previews/slides.webp" alt="" width="1440" height="900" loading="lazy"><span class="sv-open-hint">Open <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg></span></span>
+          <span class="w-row"><span class="sv-open-title"><span class="w-n">02</span>Orchard Lane</span><span class="sv-open-meta">Proposal deck · sample</span></span>
+          <span class="w-line">Five slides that carry one argument into the room.</span>
+        </button>
+        <button class="sv-open-card w3" type="button" data-open="#p-tidewater" aria-haspopup="dialog" aria-label="Tidewater, social kit. Open the project" data-reveal="rise">
+          <span class="sv-open-media"><img src="previews/posts.webp" alt="" width="1440" height="900" loading="lazy"><span class="sv-open-hint">Open <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg></span></span>
+          <span class="w-row"><span class="sv-open-title"><span class="w-n">03</span>Tidewater</span><span class="sv-open-meta">Social kit · sample</span></span>
+          <span class="w-line">One sentence per post, night and first light in turn.</span>
+        </button>
+        <button class="sv-open-card w4" type="button" data-open="#p-saltrow" aria-haspopup="dialog" aria-label="Salt Row, stationery. Open the project" data-reveal="rise" style="--r:6">
+          <span class="sv-open-media"><img src="previews/card.webp" alt="" width="1440" height="900" loading="lazy"><span class="sv-open-hint">Open <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg></span></span>
+          <span class="w-row"><span class="sv-open-title"><span class="w-n">04</span>Salt Row</span><span class="sv-open-meta">Stationery · sample</span></span>
+          <span class="w-line">A card that says who and how, and nothing else.</span>
+        </button>
+        <button class="sv-open-card w5" type="button" data-open="#p-studio" aria-haspopup="dialog" aria-label="Studio system, components. Open the project" data-reveal="rise">
+          <span class="sv-open-media"><img src="previews/components.webp" alt="" width="1440" height="900" loading="lazy"><span class="sv-open-hint">Open <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg></span></span>
+          <span class="w-row"><span class="sv-open-title"><span class="w-n">05</span>Studio system</span><span class="sv-open-meta">Components · 2026</span></span>
+          <span class="w-line">The parts every project above is built from: colour, type, controls and motion.</span>
+        </button>
+        <div class="w-more" data-reveal="rise" style="--r:6">
+          <h3>Want the long version?</h3>
+          <p>How Kadam went from a page that said nine things to one that says one, step by step.</p>
+          <a class="ln-btn is-ghost" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ the work, sideways -->
+  <section class="sv-gallery band" style="--n:5" aria-labelledby="gal-title">
+    <div class="sv-gal-stage gal-pad">
+      <header class="sv-gal-head">
+        <div><span class="sv-count" data-n="3" aria-hidden="true" style="width:52px"></span><h2 id="gal-title">Inside the work</h2></div>
+        <p>Seven frames from the projects and the system behind them. Keep scrolling and the row moves sideways.</p>
+      </header>
+      <div class="sv-gal-track" tabindex="0" role="region" aria-label="Seven frames from the work">
+        <figure class="sv-gal-card is-wide ln-invert"><img src="previews/landing.webp" alt="Kadam launch page on the night ground" width="1440" height="900" loading="lazy"><figcaption><b>Kadam</b><span>01 / 07</span></figcaption></figure>
+        <figure class="sv-gal-card is-art is-soft">
+          <div class="art art-type" aria-hidden="true"><span class="aa">Aa</span><ul><li><b>Bricolage</b>Display</li><li><b>Plus Jakarta</b>Text</li><li><b>Geist Mono</b>Labels</li></ul></div>
+          <figcaption><b>Type</b><span>02 / 07</span></figcaption>
+        </figure>
+        <figure class="sv-gal-card is-wide ln-invert is-tint"><img src="previews/slides.webp" alt="Orchard Lane proposal deck on the plum ground" width="1440" height="900" loading="lazy"><figcaption><b>Orchard Lane</b><span>03 / 07</span></figcaption></figure>
+        <figure class="sv-gal-card is-art is-light">
+          <div class="art art-night" aria-hidden="true">
+            <span style="background:#020921">Night<i>#020921</i></span><span style="background:#080D23">Dusk<i>#080D23</i></span><span style="background:#0B1020">Ink<i>#0B1020</i></span>
+            <span style="background:#040515">Abyss<i>#040515</i></span><span style="background:#01011A">Void<i>#01011A</i></span><span style="background:#02024A">Indigo<i>#02024A</i></span>
+            <span style="background:#04037A">Ultra<i>#04037A</i></span><span style="background:#26141D">Plum<i>#26141D</i></span><span style="background:#0C0C0C">Carbon<i>#0C0C0C</i></span>
+          </div>
+          <figcaption><b>Nine darks</b><span>04 / 07</span></figcaption>
+        </figure>
+        <figure class="sv-gal-card is-wide is-soft"><img src="previews/posts.webp" alt="Tidewater social posts on the soft ground" width="1440" height="900" loading="lazy"><figcaption><b>Tidewater</b><span>05 / 07</span></figcaption></figure>
+        <figure class="sv-gal-card is-art ln-invert">
+          <div class="art art-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <span class="blk b1"><b></b><b></b></span><span class="blk b2"><b></b><b></b></span><span class="pill"></span><span class="blk b3"><b></b><b></b><b></b></span></div>
+          <figcaption><b>Twelve columns</b><span>06 / 07</span></figcaption>
+        </figure>
+        <figure class="sv-gal-card is-wide is-light"><img src="previews/card.webp" alt="Salt Row business card, front and back" width="1440" height="900" loading="lazy"><figcaption><b>Salt Row</b><span>07 / 07</span></figcaption></figure>
+      </div>
+      <div class="sv-gal-foot"><span class="sv-count" data-seven-progress aria-hidden="true"></span><div class="sv-gal-bar" aria-hidden="true"><i></i></div><span class="gal-num">Seven frames</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ services -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <header class="head">
+        <div class="head-l"><span class="sv-count" data-n="4" aria-hidden="true"></span><p class="cap">Services</p><h2 id="services-title" data-reveal="words">Three ways to work together.</h2></div>
+        <p class="head-r" data-reveal="fade">Every project starts with a short call. Prices are samples; replace them with real ones.</p>
+      </header>
+      <div class="offers">
+        <article class="offer" data-reveal="rise">
+          <p class="cap offer-n">01</p>
+          <div class="offer-main"><h3>Direction sprint</h3><p>One week to turn a loose idea into a clear direction: the sentence, the page outline and a first screen to react to.</p></div>
+          <ul class="sv-list"><li>A call and ten plain questions</li><li>One direction, agreed</li><li>A first screen, designed</li></ul>
+          <div class="offer-price"><p class="price">$1,800</p><p class="cap">One week · sample</p><a class="ln-btn is-ghost is-sm" href="#contact">Ask about it</a></div>
+        </article>
+        <article class="offer is-main" data-reveal="rise">
+          <p class="cap offer-n">02</p>
+          <div class="offer-main"><h3>Site, designed and built </h3><p>A site designed and built by hand in plain code, tested on real phones, and handed over with a short guide.</p></div>
+          <ul class="sv-list"><li>The direction sprint, included</li><li>Up to six pages, built by hand</li><li>Checked at four widths before launch</li></ul>
+          <div class="offer-price"><p class="price">$6,400</p><p class="cap">Four weeks · sample</p><a class="ln-btn is-sm" href="#contact">Start a project</a></div>
+        </article>
+        <article class="offer" data-reveal="rise">
+          <p class="cap offer-n">03</p>
+          <div class="offer-main"><h3>Designer on call</h3><p>New pages, screens and fixes, one at a time, from someone who already knows your brand.</p></div>
+          <ul class="sv-list"><li>Replies within a working day</li><li>One request in flight at a time</li><li>Pause or stop any month</li></ul>
+          <div class="offer-price"><p class="price">$2,200</p><p class="cap">A month · sample</p><a class="ln-btn is-ghost is-sm" href="#contact">Ask about it</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ how I work -->
+  <section class="band" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <header class="head">
+        <div class="head-l"><span class="sv-count" data-n="5" aria-hidden="true"></span><p class="cap">How I work</p><h2 id="process-title" data-reveal="words">Four steps, about four weeks.</h2></div>
+        <p class="head-r" data-reveal="fade">You always know which step we are on and what comes next. Timings are samples.</p>
+      </header>
+      <ol class="sv-steps how" data-step="5">
+        <li data-reveal="rise"><span class="cap">Week 1</span><strong>Listen</strong><p>A call and ten plain questions. I listen more than I talk.</p></li>
+        <li data-reveal="rise" style="--r:4"><span class="cap">Week 1</span><strong>Direct</strong><p>One sentence, one outline, one first screen, agreed before anything else.</p></li>
+        <li data-reveal="rise" style="--r:8"><span class="cap">Weeks 2 and 3</span><strong>Make</strong><p>Designed and built by hand in the same weeks, reviewed twice by you.</p></li>
+        <li data-reveal="rise" style="--r:12"><span class="cap">Week 4</span><strong>Launch</strong><p>Live, measured and handed over with a short guide.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ quote -->
+  <section aria-label="What a client said (sample)">
+    <div class="wrap">
+      <figure class="quote">
+        <span class="q-mark" aria-hidden="true">“</span>
+        <blockquote><p data-reveal="words">Rishi asked the one question we had avoided for a year. Three weeks later, the page answered it.”</p></blockquote>
+        <figcaption data-reveal="rise"><strong>Anaya Kulkarni</strong><span>Founder, Kadam · sample quote</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ closing -->
+  <section id="contact" aria-labelledby="contact-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="close ln-deep" data-reveal="open">
+        <p class="cap">Now booking March 2027 · sample</p>
+        <h2 id="contact-title">Have a loose idea? Let’s find its direction.</h2>
+        <div class="close-cta"><a class="ln-btn" href="mailto:hello@example.com">Start a project</a><a class="ln-btn is-ghost" href="case-study.html">Read a case study</a></div>
+        <span class="sv-mark" data-seven-mark aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-write"><p class="cap">Write to me</p><a class="foot-mail" href="mailto:hello@example.com">hello@example.com</a><p class="cap">Sample address · replies within a working day</p></div>
+      <nav class="foot-nav" aria-label="Footer"><p class="cap">On this site</p><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="case-study.html">Case study</a><a href="../index.html">Brand book</a><a href="#top">Back to top</a></nav>
+    </div>
+    <span class="mask foot-mark"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="1217" height="283" data-reveal="climb"></span>
+    <div class="foot-base"><p class="cap">© 2026 Rishi · Find the way.</p><p class="cap">Designed and built by hand</p></div>
+  </div>
+</footer>
+
+<!-- ============================================================ project panels (open in place) -->
+<dialog class="sv-panel" id="p-kadam" aria-labelledby="p-kadam-t">
+  <button class="sv-panel-x" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+  <div class="sv-panel-in">
+    <div class="sv-open-media"><img src="previews/landing.webp" alt="The Kadam launch page: one headline, two buttons and the trust row" width="1440" height="900"></div>
+    <div class="sv-panel-copy">
+      <p class="cap">01 · Launch site · sample</p>
+      <h3 id="p-kadam-t">Kadam</h3>
+      <p>Kadam’s page tried to say nine things and visitors left before the second. We cut it to one sentence, one button and one proof row, then built it by hand in three weeks.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>Kadam, sample</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Direction, design, build</dd></div></dl>
+      <a class="ln-btn" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog class="sv-panel" id="p-orchard" aria-labelledby="p-orchard-t">
+  <button class="sv-panel-x" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+  <div class="sv-panel-in">
+    <div class="sv-open-media"><img src="previews/slides.webp" alt="The Orchard Lane proposal: a title slide and the mark" width="1440" height="900"></div>
+    <div class="sv-panel-copy">
+      <p class="cap">02 · Proposal deck · sample</p>
+      <h3 id="p-orchard-t">Orchard Lane</h3>
+      <p>A pitch that had grown to forty slides. We kept five: the problem, the direction, the plan, the price and the next step. The room said yes on the fourth.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>Orchard Lane, sample</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Role</dt><dd>Story, slides</dd></div></dl>
+      <a class="ln-btn" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog class="sv-panel" id="p-tidewater" aria-labelledby="p-tidewater-t">
+  <button class="sv-panel-x" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+  <div class="sv-panel-in">
+    <div class="sv-open-media"><img src="previews/posts.webp" alt="The Tidewater social kit: four post frames" width="1440" height="900"></div>
+    <div class="sv-panel-copy">
+      <p class="cap">03 · Social kit · sample</p>
+      <h3 id="p-tidewater-t">Tidewater</h3>
+      <p>Four post frames, one sentence each: a statement, a quote, an announcement and a carousel cover. Night and first light take turns, so a feed never repeats itself.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>Tidewater, sample</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Role</dt><dd>Templates, voice</dd></div></dl>
+      <a class="ln-btn" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog class="sv-panel" id="p-saltrow" aria-labelledby="p-saltrow-t">
+  <button class="sv-panel-x" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+  <div class="sv-panel-in">
+    <div class="sv-open-media"><img src="previews/card.webp" alt="The Salt Row business card, front and back" width="1440" height="900"></div>
+    <div class="sv-panel-copy">
+      <p class="cap">04 · Stationery · sample</p>
+      <h3 id="p-saltrow-t">Salt Row</h3>
+      <p>A card for a small practice: the mark alone on the night front, the name and two lines on the back. Printed at 85 by 55 mm on a soft uncoated stock.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>Salt Row, sample</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Role</dt><dd>Identity, print</dd></div></dl>
+      <a class="ln-btn" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</dialog>
+<dialog class="sv-panel" id="p-studio" aria-labelledby="p-studio-t">
+  <button class="sv-panel-x" type="button" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+  <div class="sv-panel-in">
+    <div class="sv-open-media"><img src="previews/components.webp" alt="The studio components page: headline, buttons and colour chips" width="1440" height="900"></div>
+    <div class="sv-panel-copy">
+      <p class="cap">05 · Components · 2026</p>
+      <h3 id="p-studio-t">Studio system</h3>
+      <p>The kit behind every project here: nine dark colours, the soft scale, three typefaces, the controls and six signature moves. One system, so every page looks made by one hand.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>My own studio</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Everything</dd></div></dl>
+      <a class="ln-btn" href="case-study.html">Read the case study <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

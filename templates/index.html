@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: the templates hub (Seven Lights, 2026-12-09). Every template in two groups, each a card
+       with its 1440 x 900 preview (templates/previews/*.webp) that opens the page. When a template is added, add a
+       card here and a preview shot next to the others. The page takes its look from a studio theme chosen per project:
+       data-palette="<name>" on <html> or ?palette=<name> in the address (names in ../themes.json). -->
+  <title>Rishi · Templates</title>
+  <meta name="description" content="Every Seven Lights template in one place: landing, portfolio, case study, dashboard, newsletter, deck, slides, stories, posts, stationery and the business card.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+
+    /* ---------------------------------------------------------------- bar (the template pages' shell) */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 24px; }
+    .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    @media (max-width: 760px) { .nav nav a:not(.all), .nav .act { display: none; } }
+
+    /* ---------------------------------------------------------------- opener: title and spec rows */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(48px, 7vh, 80px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 7; display: grid; gap: 20px; justify-items: start; }
+    .opener h1 { margin: 0; font: 600 clamp(48px, 7vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); text-align: right; }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; }
+    .specs a { color: var(--brand-text); font-weight: 600; }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- the groups */
+    .group { padding-block: clamp(56px, 8vh, 96px); }
+    .group.band { background: var(--bg-2); }
+    .group-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px var(--gutter); align-items: end; margin-bottom: 40px; }
+    .group-head > div { grid-column: 1 / span 7; display: grid; gap: 14px; }
+    .group-head h2 { margin: 0; font: 600 clamp(32px, 4vw, 56px)/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .group-head > p { grid-column: 9 / -1; margin: 0; color: var(--ink-soft); }
+    .group-head .sv-count { width: 52px; }
+    @media (max-width: 900px) { .group-head > div, .group-head > p { grid-column: 1 / -1; } }
+
+    .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gutter); }
+    @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+    .card { position: relative; display: grid; gap: 16px; align-content: start; }
+    .shot { display: block; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-2); aspect-ratio: 16 / 10; }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-panel) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .card:hover .shot img { transform: scale(1.025); } }
+    .card-text { display: grid; gap: 6px; }
+    .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .card h3 { margin: 0; font: 600 22px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+    .card:focus-within .shot { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+    .card .cap { white-space: nowrap; }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+    footer.site a:hover { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .card:hover .shot img { transform: none; } }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#web">Skip to the templates</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a class="all" href="index.html" aria-current="page">All templates</a><a href="landing.html">Landing</a><a href="deck.html">Deck</a><a href="newsletter.html">Newsletter</a><a href="letterhead.html">Stationery</a></nav>
+    <a class="ln-btn is-night is-sm act" href="landing.html">Start from the landing</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="7" aria-hidden="true"></span>
+        <p class="cap">Templates · 12 pages</p>
+        <h1 id="page-title" data-reveal="words">Templates</h1>
+        <p data-reveal="rise">Every page a project needs, made from the same tokens, type and motion. Open one, copy the file and replace the lines marked sample. Each one works on a 320 px phone and a wide screen.</p>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="What every template shares">
+        <li><b>Web and app</b>6 pages</li>
+        <li><b>Print, deck, social</b>6 pages</li>
+        <li><b>Built from</b>tokens, brand, seven, motion</li>
+        <li><b>Content</b>Sample, clearly tagged</li>
+        <li><b>Rules</b><a href="../index.html">The brand book</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group band" id="web" aria-labelledby="web-title">
+    <div class="wrap">
+      <header class="group-head">
+        <div><span class="sv-count" data-n="1" aria-hidden="true"></span><h2 id="web-title" data-reveal="words">Web and app</h2></div>
+        <p data-reveal="rise">Sites, a client portal and an email. Each wears the theme its project picks, with contrasting panels framed inside.</p>
+      </header>
+      <ul class="cards">
+        <li class="card" data-reveal="rise">
+          <a class="shot" href="landing.html" tabindex="-1" aria-hidden="true"><img src="previews/landing.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="landing.html">Landing page</a></h3><span class="cap">Web</span></div><p>Hero panel, features, steps, pricing, questions and a closing call. Copy it to start any site.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:4">
+          <a class="shot" href="portfolio.html" tabindex="-1" aria-hidden="true"><img src="previews/portfolio.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="portfolio.html">Portfolio</a></h3><span class="cap">Web</span></div><p>A personal site with five projects that open in place.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:8">
+          <a class="shot" href="case-study.html" tabindex="-1" aria-hidden="true"><img src="previews/case-study.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="case-study.html">Case study</a></h3><span class="cap">Web</span></div><p>One project told from brief to result, with a before and after.</p></div>
+        </li>
+        <li class="card" data-reveal="rise">
+          <a class="shot" href="dashboard.html" tabindex="-1" aria-hidden="true"><img src="previews/dashboard.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="dashboard.html">Dashboard</a></h3><span class="cap">App</span></div><p>A client portal in light and dark, with every app state.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:4">
+          <a class="shot" href="newsletter.html" tabindex="-1" aria-hidden="true"><img src="previews/newsletter.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="newsletter.html">Newsletter</a></h3><span class="cap">Email</span></div><p>A 600 px email in tables and inline styles, with dark mode.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:8">
+          <a class="shot" href="../404.html" tabindex="-1" aria-hidden="true"><img src="previews/404.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="../404.html">Wrong turn (404)</a></h3><span class="cap">Web</span></div><p>The page for a missing address, with the way back home.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group" id="print" aria-labelledby="print-title">
+    <div class="wrap">
+      <header class="group-head">
+        <div><span class="sv-count" data-n="2" aria-hidden="true"></span><h2 id="print-title" data-reveal="words">Print, deck and social</h2></div>
+        <p data-reveal="rise">Drawn at real size, in pixels or millimetres, so what you export or print is what you see.</p>
+      </header>
+      <ul class="cards">
+        <li class="card" data-reveal="rise">
+          <a class="shot" href="deck.html" tabindex="-1" aria-hidden="true"><img src="previews/deck.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="deck.html">Proposal deck</a></h3><span class="cap">1920 × 1080</span></div><p>Twelve slides with an overview, present mode and print.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:4">
+          <a class="shot" href="slide.html" tabindex="-1" aria-hidden="true"><img src="previews/slides.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="slide.html">Slide set</a></h3><span class="cap">1920 × 1080</span></div><p>Five layouts: title, section, content, quote and end.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:8">
+          <a class="shot" href="story.html" tabindex="-1" aria-hidden="true"><img src="previews/story.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="story.html">Story frames</a></h3><span class="cap">1080 × 1920</span></div><p>Five frames for stories, with safe zones and export.</p></div>
+        </li>
+        <li class="card" data-reveal="rise">
+          <a class="shot" href="social-post.html" tabindex="-1" aria-hidden="true"><img src="previews/posts.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="social-post.html">Social posts</a></h3><span class="cap">1080 × 1350</span></div><p>A statement, a quote, an announcement and a carousel cover.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:4">
+          <a class="shot" href="letterhead.html" tabindex="-1" aria-hidden="true"><img src="previews/letterhead.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="letterhead.html">Letterhead and invoice</a></h3><span class="cap">A4</span></div><p>A letter, an invoice and a compliment slip that print as you see them.</p></div>
+        </li>
+        <li class="card" data-reveal="rise" style="--r:8">
+          <a class="shot" href="business-card.html" tabindex="-1" aria-hidden="true"><img src="previews/card.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></a>
+          <div class="card-text"><div class="card-top"><h3><a href="business-card.html">Business card</a></h3><span class="cap">85 × 55 mm</span></div><p>Front and back, print-ready with 3 mm bleed.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="../components.html">Components</a><a href="../voice.html">Voice</a><a href="../imagery.html">Imagery</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+</body>
+</html>

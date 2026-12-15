@@ -4,7 +4,6 @@ window.RK_PALETTE = {
   {
    "name": "night",
    "hex": "#020921",
-   "job": "headings, body ink, the dark button",
    "pin": "950",
    "ramp": {
     "50": "#f2f7fe",
@@ -23,7 +22,6 @@ window.RK_PALETTE = {
   {
    "name": "dusk",
    "hex": "#080D23",
-   "job": "ink on white cards, dark chips",
    "pin": "950",
    "ramp": {
     "50": "#f6f6fe",
@@ -42,7 +40,6 @@ window.RK_PALETTE = {
   {
    "name": "ink",
    "hex": "#0B1020",
-   "job": "code blocks, terminal, dark tooltips",
    "pin": "950",
    "ramp": {
     "50": "#f5f7fa",
@@ -61,7 +58,6 @@ window.RK_PALETTE = {
   {
    "name": "abyss",
    "hex": "#040515",
-   "job": "the night card",
    "pin": "950",
    "ramp": {
     "50": "#f7f6fb",
@@ -80,7 +76,6 @@ window.RK_PALETTE = {
   {
    "name": "void",
    "hex": "#01011A",
-   "job": "wells inside a night card",
    "pin": "950",
    "ramp": {
     "50": "#f3f7ff",
@@ -99,7 +94,6 @@ window.RK_PALETTE = {
   {
    "name": "indigo",
    "hex": "#02024A",
-   "job": "deep end of gradients, pressed dark button",
    "pin": "950",
    "ramp": {
     "50": "#f5f6ff",
@@ -118,7 +112,6 @@ window.RK_PALETTE = {
   {
    "name": "ultra",
    "hex": "#04037A",
-   "job": "links, key-word gradient, dark button hover",
    "pin": "950",
    "ramp": {
     "50": "#f3f7ff",
@@ -137,7 +130,6 @@ window.RK_PALETTE = {
   {
    "name": "plum",
    "hex": "#26141D",
-   "job": "the warm card",
    "pin": "950",
    "ramp": {
     "50": "#fbf5f7",
@@ -156,7 +148,6 @@ window.RK_PALETTE = {
   {
    "name": "carbon",
    "hex": "#0C0C0C",
-   "job": "frames behind photos and video",
    "pin": "950",
    "ramp": {
     "50": "#f7f7f7",
@@ -177,7 +168,6 @@ window.RK_PALETTE = {
   {
    "name": "soft",
    "hex": "#F6F6FF",
-   "job": "page background",
    "pin": "50",
    "ramp": {
     "50": "#F6F6FF",
@@ -191,19 +181,6 @@ window.RK_PALETTE = {
     "800": "#5639B1",
     "900": "#361F77",
     "950": "#1B0E41"
-   },
-   "jobs": {
-    "50": "page background",
-    "100": "alternate sections",
-    "200": "hero field, footer",
-    "300": "glow",
-    "400": "the soft colour itself, orbs",
-    "500": "glow core",
-    "600": "input borders",
-    "700": "main button",
-    "800": "soft-colour text, links",
-    "900": "press, shadow tint",
-    "950": "deepest soft"
    }
   }
  ],
@@ -211,7 +188,6 @@ window.RK_PALETTE = {
   {
    "name": "spark",
    "hex": "#FF7A45",
-   "job": "warm accent",
    "pin": "400",
    "ramp": {
     "50": "#fff4f0",
@@ -230,7 +206,6 @@ window.RK_PALETTE = {
   {
    "name": "ice",
    "hex": "#A8CFF7",
-   "job": "cool glint",
    "pin": "300",
    "ramp": {
     "50": "#f1f8fe",
@@ -249,7 +224,6 @@ window.RK_PALETTE = {
   {
    "name": "rose",
    "hex": "#F7A8D8",
-   "job": "illustration",
    "pin": "300",
    "ramp": {
     "50": "#fff3fa",

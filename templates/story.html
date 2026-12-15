@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Rishi brand identity: story frames (Seven Lights, 2026-12-09). Five 1080 x 1920 frames for Instagram and
+       WhatsApp stories, drawn at real size and shown scaled. To export one, add ?export=1&n=3 to the URL to show only
+       frame 3 at full size, then screenshot the element (or run the site-craft page tools).
+       Safe zones: the top 250 px and the bottom 340 px stay free of key text (the apps put their own bars there).
+       Tick "Show safe zones" in the overview to see them. Every name, number and quote is a sample. One lit pearl per frame.
+       The frames take their colours from the page's studio theme, chosen per project: data-palette="<name>" on <html> or
+       ?palette=<name> in the address. Five grounds from that theme take turns: the contrasting panel (.ln-invert), the same
+       panel tinted with the accent, the ground, the fill and the second ground. -->
+  <title>Rishi · Story frames</title>
+  <meta name="description" content="Five 1080 by 1920 story frames in the Seven Lights identity. Sample content.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+
+    /* ---------------------------------------------------------------- top bar */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav-mid { margin-right: auto; padding-left: 20px; border-left: 1px solid var(--line); }
+    .nav a.back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); font-size: 15px; text-decoration: none; }
+    .nav a.back:hover { color: var(--ink); }
+    @media (max-width: 560px) { .nav-mid { display: none; } }
+
+    /* ---------------------------------------------------------------- intro */
+    .intro { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .intro .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .intro-copy { grid-column: 1 / span 7; display: grid; gap: 24px; }
+    .intro h1 { margin: 0; font: 600 clamp(44px, 6.6vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .intro .lede { margin: 0; max-width: 48ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-soft); }
+    .tools { grid-column: 9 / -1; display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .tools p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+    .tools code { font: 500 13px/1 var(--font-mono); color: var(--ink); }
+    .ln-switch { min-height: 44px; font-weight: 500; color: var(--ink); }
+    @media (max-width: 900px) { .intro-copy, .tools { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- the grid of frames */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--gutter); padding-bottom: clamp(64px, 10vh, 128px); }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+    .frame { display: grid; gap: 12px; align-content: start; margin: 0; }
+    .frame-label { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .frame-label b { font: 600 17px/1.2 var(--font-display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+    .frame-label span:last-child { margin-left: auto; }
+    .scale { --k: .355; position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 18px; box-shadow: var(--lift-2); }
+    @media (max-width: 1247px) { .scale { --k: .3; } }
+    @media (max-width: 600px) { .scale { --k: .32; } }
+    .notes { align-self: stretch; display: grid; align-content: end; gap: 16px; padding: 32px; border-radius: 18px; }
+    .notes h2 { margin: 0; font: 600 clamp(26px, 2.4vw, 34px)/1.05 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .notes p { margin: 0; font-size: 15px; }
+    .notes ul { margin: 0; }
+    .notes .sv-list > li { color: var(--ink-body); font-size: 15px; }
+    @media (max-width: 1000px) { .notes { grid-column: 1 / -1; } }
+
+    footer.site { padding-block: 40px 48px; }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); font-size: 14px; text-decoration: none; }
+    footer.site a:hover { color: var(--ink); }
+
+    /* ================================================================ the frames (drawn at 1080 x 1920) */
+    /* key text lives between y 250 and y 1580: the padding is the safe zone */
+    .story { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(var(--k)); transform-origin: 0 0; overflow: hidden;
+      padding: 282px 96px 372px; display: grid; grid-template-rows: auto 1fr auto; gap: 48px; font: 400 40px/1.4 var(--font-text); }
+    /* every ground is a role from the page's theme; .frame .scale raises this above the theme's own .ln-invert ground */
+    .frame .scale .story { background: var(--ground); color: var(--fg); }
+    .story { --ground: var(--bg); --fg: var(--ink); --fg-2: var(--ink-body); --fg-3: var(--ink-faint); --rule: var(--line); }
+    .is-soft  { --ground: var(--bg-2); }
+    .is-plum  { --ground: color-mix(in oklab, var(--spark) 14%, var(--bg)); }   /* the contrasting panel, warmed by the accent */
+    .is-ultra { --ground: var(--brand); --fg: var(--on-brand); --fg-2: var(--on-brand); --fg-3: color-mix(in oklab, var(--on-brand) 82%, var(--brand));
+                --rule: color-mix(in oklab, var(--on-brand) 22%, var(--brand)); --sv-ink: var(--on-brand); }
+    .story h2, .story p, .story ol, .story figure, .story blockquote { margin: 0; }
+    .st-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 64px; }
+    .st-top img { height: 56px; width: auto; display: block; }
+    .tag { font: 500 28px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .st-big { font: 600 140px/.94 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .st-sub { font-size: 44px; line-height: 1.36; color: var(--fg-2); text-wrap: pretty; }
+    .st-mid { display: grid; gap: 40px; align-content: end; }
+    .st-bot { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .pill { display: inline-flex; align-items: center; gap: 20px; height: 104px; padding: 0 44px; border-radius: 999px; font: 600 38px/1 var(--font-display); letter-spacing: -.02em; }
+    .pill svg { width: 40px; height: 40px; }
+    .pearl { display: inline-block; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fg); }
+
+    /* 01 announcement */
+    .st-announce .sv-count { width: 520px; justify-self: start; margin-bottom: 24px; }
+    .st-announce .pill { background: var(--brand); color: var(--on-brand); }
+
+    /* 02 quote */
+    .st-quote blockquote { font: 500 104px/1.02 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .st-quote blockquote p { text-indent: -.42em; }
+    .st-quote .by { display: flex; align-items: center; gap: 28px; font-size: 40px; color: var(--fg-2); }
+    .st-quote .by::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--fg-2); flex: none; }
+
+    /* 03 carousel teaser: a fanned stack of the guide's first cards */
+    .st-swipe .st-big { font-size: 128px; }
+    .stack { position: relative; height: 560px; margin-top: 8px; }
+    .stack .card { position: absolute; top: 40px; width: 384px; height: 480px; border-radius: 32px; padding: 40px; display: grid; align-content: space-between; }
+    .stack .c3 { left: 440px; rotate: 9deg; background: color-mix(in oklab, var(--brand) 14%, var(--surface)); }
+    .stack .c2 { left: 300px; rotate: 4deg; background: var(--surface); box-shadow: 0 30px 60px -30px rgb(var(--shade) / .35); }
+    .stack .c1 { left: 0; top: 0; rotate: -3deg; background: var(--solid); color: var(--on-solid); box-shadow: 0 40px 80px -30px rgb(var(--shade) / .6); }
+    .stack .c1 p:first-child { font: 500 24px/1 var(--font-mono); letter-spacing: .1em; color: color-mix(in oklab, var(--on-solid) 72%, var(--solid)); }
+    .stack .c1 p:last-child { font: 600 46px/1.04 var(--font-display); letter-spacing: -.03em; }
+    .stack .c2 p, .stack .c3 p { font: 500 24px/1 var(--font-mono); letter-spacing: .1em; color: var(--ink-soft); justify-self: end; }
+    .swipe { display: grid; gap: 28px; width: 100%; }
+    .swipe .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .dots { display: flex; align-items: center; gap: 22px; }
+    .dots i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--line-loud); }
+    .dots i:first-child { background: var(--brand); box-shadow: none; width: 30px; height: 30px; }
+    .st-swipe .pill { background: var(--solid); color: var(--on-solid); }
+
+    /* 04 big number */
+    .st-number .n { display: flex; align-items: flex-end; gap: 32px; }
+    .st-number .n b { font: 600 900px/.72 var(--font-display); letter-spacing: -.04em; margin-left: -36px; }
+    .st-number .n span { font: 600 104px/1 var(--font-display); letter-spacing: -.04em; padding-bottom: 8px; }
+    .st-number .say { font: 600 64px/1.06 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+    .secs { display: flex; align-items: center; gap: 28px; padding-top: 40px; border-top: 2px solid var(--rule); font: 500 28px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .secs .pearl { background: color-mix(in oklab, var(--fg) 45%, var(--ground)); }
+    .secs .pearl.is-lit { background: var(--fg); width: 40px; height: 40px; }   /* on the fill the lit pearl is the fill's own text colour, so it always shows */
+    .secs span:last-child { margin-left: auto; }
+
+    /* 05 new work */
+    .st-work figure { padding: 16px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px rgb(var(--shade) / .06), 0 50px 90px -40px rgb(var(--shade) / .45); }
+    .st-work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 26px; }
+    .st-work .st-mid { gap: 36px; }
+    .st-work .st-big { font-size: 120px; margin-top: 8px; }
+    .st-work .pill { box-shadow: inset 0 0 0 3px var(--fg); color: var(--fg); }
+
+    /* ---------------------------------------------------------------- safe zones (overview only) */
+    .safe { display: none; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    body:has(#safe:checked) .safe { display: block; }
+    .safe span { position: absolute; left: 0; right: 0; display: grid; place-items: center; font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-solid);
+      background: repeating-linear-gradient(135deg, rgb(var(--glow) / .55) 0 6px, rgb(var(--glow) / .28) 6px 12px); }
+    .safe b { font-weight: 500; padding: 5px 9px; border-radius: 6px; background: var(--solid); }
+    .safe span:first-child { top: 0; height: calc(250 / 1920 * 100%); box-shadow: inset 0 -2px 0 var(--brand); }
+    .safe span:last-child { bottom: 0; height: calc(340 / 1920 * 100%); box-shadow: inset 0 2px 0 var(--brand); }
+
+    /* ---------------------------------------------------------------- export: one frame at full size */
+    body.export { padding: 0; background: none; }
+    body.export .nav, body.export .intro, body.export .notes, body.export footer.site, body.export .frame-label, body.export .safe, body.export .ln-skip { display: none !important; }
+    body.export main .wrap { width: auto; margin: 0; }
+    body.export .grid { display: block; padding: 0; }
+    body.export .frame { display: block; animation: none !important; }
+    .frame[hidden] { display: none !important; }
+    body.export .scale { --k: 1 !important; width: 1080px; height: 1920px; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#frames">Skip to the frames</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi brand book" style="display:inline-flex;align-items:center;min-height:44px"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <p class="cap nav-mid">Templates · Story frames</p>
+    <a class="back" href="deck.html">Proposal deck</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="intro-copy">
+        <p class="cap">Story frames · 5 frames · 1080 × 1920 · sample content</p>
+        <h1 id="story-title" data-reveal="words">Five frames for stories.</h1>
+        <p class="lede" data-reveal="rise">For Instagram and WhatsApp: an announcement, a quote, a guide teaser, a number and new work. Grounds change from frame to frame so a run of stories never repeats itself. Words are samples.</p>
+      </div>
+      <div class="tools" data-reveal="fade" style="--r:4">
+        <label class="ln-switch"><input type="checkbox" role="switch" id="safe"><i aria-hidden="true"></i>Show safe zones</label>
+        <p>The top 250 px and the bottom 340 px stay free of key text: the apps draw their own bars there.</p>
+        <p>To export, add <code>?export=1&amp;n=3</code> to the address and screenshot the frame at 1080 × 1920.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="grid" id="frames">
+
+      <!-- 01 announcement · contrasting panel · the lockup carries the one lit pearl; the two unlit pearls are the two open places -->
+      <figure class="frame" data-reveal="rise" aria-label="Frame 1, announcement">
+        <figcaption class="frame-label"><span>01</span><b>Announcement</b><span>Contrast</span></figcaption>
+        <div class="scale">
+          <article class="story is-night ln-invert st-announce">
+            <div class="st-top"><img data-mark="lockup" src="../mark/lockup-night.svg" alt="Rishi" width="241" height="56"><span class="tag">Now booking · sample</span></div>
+            <div class="st-mid">
+              <span class="sv-count" data-n="5" aria-hidden="true"></span>
+              <p class="tag">January 2027 · sample</p>
+              <h2 class="st-big">Two places open for January.</h2>
+              <p class="st-sub">Launch pages, designed and built by hand in three weeks.</p>
+            </div>
+            <div class="st-bot"><span class="pill">Reply “January” to book a call</span></div>
+          </article>
+          <div class="safe" aria-hidden="true"><span><b>Keep clear · 250 px</b></span><span><b>Keep clear · 340 px</b></span></div>
+        </div>
+      </figure>
+
+      <!-- 02 quote · the contrasting panel warmed by the accent, the one warm frame -->
+      <figure class="frame" data-reveal="rise" style="--r:4" aria-label="Frame 2, quote">
+        <figcaption class="frame-label"><span>02</span><b>Quote</b><span>Warm contrast</span></figcaption>
+        <div class="scale">
+          <article class="story is-plum ln-invert st-quote">
+            <div class="st-top"><span class="tag">What a client said · sample</span></div>
+            <div class="st-mid" style="align-content:center">
+              <blockquote><p>“The page went live in nine days. Sign-ups doubled in the first month.”</p></blockquote>
+              <p class="by">Anaya Kulkarni, founder of Kadam (sample)</p>
+            </div>
+            <div class="st-bot"><img data-mark="lockup" src="../mark/lockup-night.svg" alt="Rishi" width="241" height="56" style="height:56px;width:auto"><span class="tag">rishi.studio</span></div>
+          </article>
+          <div class="safe" aria-hidden="true"><span><b>Keep clear · 250 px</b></span><span><b>Keep clear · 340 px</b></span></div>
+        </div>
+      </figure>
+
+      <!-- 03 carousel teaser · the ground -->
+      <figure class="frame" data-reveal="rise" style="--r:8" aria-label="Frame 3, carousel teaser">
+        <figcaption class="frame-label"><span>03</span><b>Swipe teaser</b><span>Ground</span></figcaption>
+        <div class="scale">
+          <article class="story is-light st-swipe">
+            <div class="st-top"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="241" height="56"><span class="tag">Guide · 7 parts</span></div>
+            <div class="st-mid">
+              <h2 class="st-big">Seven questions to ask before any website.</h2>
+              <div class="stack" aria-hidden="true">
+                <div class="card c3"><p>3 / 7</p></div>
+                <div class="card c2"><p>2 / 7</p></div>
+                <div class="card c1"><p>1 / 7</p><p>Who is this page for, in one sentence?</p></div>
+              </div>
+            </div>
+            <div class="st-bot swipe">
+              <div class="row"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pill">Swipe on the feed <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span></div>
+            </div>
+          </article>
+          <div class="safe" aria-hidden="true"><span><b>Keep clear · 250 px</b></span><span><b>Keep clear · 340 px</b></span></div>
+        </div>
+      </figure>
+
+      <!-- 04 big number · the fill · the one lit pearl is the fifth second -->
+      <figure class="frame" data-reveal="rise" aria-label="Frame 4, big number">
+        <figcaption class="frame-label"><span>04</span><b>Big number</b><span>Fill</span></figcaption>
+        <div class="scale">
+          <article class="story is-ultra st-number">
+            <div class="st-top"><span class="tag">Field note · sample</span><span class="tag">rishi.studio</span></div>
+            <div class="st-mid">
+              <p class="n" aria-label="5 seconds"><b>5</b><span>seconds</span></p>
+              <p class="say">How long a visitor gives a page to say what it is.</p>
+              <p class="secs"><i class="pearl" aria-hidden="true"></i><i class="pearl" aria-hidden="true"></i><i class="pearl" aria-hidden="true"></i><i class="pearl" aria-hidden="true"></i><i class="pearl is-lit" aria-hidden="true"></i><span>Sample figure</span></p>
+            </div>
+            <div class="st-bot"></div>
+          </article>
+          <div class="safe" aria-hidden="true"><span><b>Keep clear · 250 px</b></span><span><b>Keep clear · 340 px</b></span></div>
+        </div>
+      </figure>
+
+      <!-- 05 new work · the second ground · the screenshot is the work itself -->
+      <figure class="frame" data-reveal="rise" style="--r:4" aria-label="Frame 5, new work">
+        <figcaption class="frame-label"><span>05</span><b>New work</b><span>Second ground</span></figcaption>
+        <div class="scale">
+          <article class="story is-soft st-work">
+            <div class="st-top"><span class="tag">New work · sample</span><span class="tag">rishi.studio</span></div>
+            <div class="st-mid">
+              <figure><img src="previews/landing.webp" alt="The Orchard Lane launch page (sample): a light page headed “From a loose idea to a clear first page.”" width="1440" height="900" decoding="async"></figure>
+              <h2 class="st-big">Orchard Lane is live.</h2>
+              <p class="st-sub">A launch page for a sample client, designed and built in two weeks.</p>
+            </div>
+            <div class="st-bot"><span class="pill">See it: link in bio</span></div>
+          </article>
+          <div class="safe" aria-hidden="true"><span><b>Keep clear · 250 px</b></span><span><b>Keep clear · 340 px</b></span></div>
+        </div>
+      </figure>
+
+      <aside class="notes ln-invert" data-reveal="open" aria-labelledby="notes-title">
+        <h2 id="notes-title">Keep the middle for the words.</h2>
+        <ul class="sv-list">
+          <li>Key text between 250 px and 1580 px from the top</li>
+          <li>One lit pearl per frame, the logo included</li>
+          <li>Change the ground each frame: contrast, warm contrast, ground, fill, second ground</li>
+        </ul>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <a href="../index.html">Back to the brand book</a>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* every frame is drawn at 1080 x 1920 and scaled to its box */
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (q.has('export')) {
+      document.body.classList.add('export');
+      const n = parseInt(q.get('n') || '1', 10);
+      document.querySelectorAll('.frame').forEach((f, i) => { f.hidden = i + 1 !== n; });
+      return;
+    }
+    const fit = (box) => box.style.setProperty('--k', box.clientWidth / 1080);
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.scale').forEach((b) => { fit(b); ro.observe(b); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: social post frames (Seven Lights, 2026-12-09).
+       Each .post is drawn at its real size (1080 x 1080 or 1080 x 1350) and shown scaled to its box. To export one,
+       add ?export=1&n=2 to the URL: only post 2 shows, at full size, with nothing around it. Then screenshot the
+       element (or run the site-craft page tools). Edit the words and the colours to suit the post. -->
+  <title>Rishi · Social post frames</title>
+  <meta name="description" content="Four social post frames in the Seven Lights identity: statement, quote, announcement and a tall carousel cover.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    code { font: 500 13px/1 var(--font-mono); color: var(--ink); background: var(--bg-2); padding: 2px 6px; border-radius: 6px; }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+
+    /* ---------------------------------------------------------------- bar (the template pages' shell) */
+    .nav { position: sticky; top: 0; z-index: 40; background: rgb(246 246 255 / .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 24px; }
+    .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    @media (max-width: 760px) { .nav nav a:not(.all), .nav .act { display: none; } }
+
+    /* ---------------------------------------------------------------- opener: title and spec rows */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 7; display: grid; gap: 20px; justify-items: start; }
+    .opener h1 { margin: 0; font: 600 clamp(48px, 7vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); text-align: right; }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- the frames, two across, scaled to their boxes */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px var(--gutter); align-items: start; padding-bottom: clamp(80px, 11vh, 140px); }
+    @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+    .frame { display: grid; gap: 12px; margin: 0; min-width: 0; }
+    .frame-label { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .frame-label b { font: 600 17px/1.2 var(--font-display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+    .frame-label span:last-child { margin-left: auto; text-align: right; }
+    .frame-label a { color: var(--brand-text); text-transform: none; letter-spacing: 0; font: 500 14px/1 var(--font-text); display: inline-flex; align-items: center; min-height: 44px; margin-block: -14px; }
+    .frame[hidden] { display: none !important; }
+    .scale { --k: .5; position: relative; width: 100%; aspect-ratio: var(--ar, 1); overflow: hidden; border-radius: 14px; box-shadow: var(--lift-2); }
+    @media (max-width: 1100px) { .scale { --k: .4; } }
+    @media (max-width: 760px) { .scale { --k: .3; } }
+
+    /* ---------------------------------------------------------------- the posts themselves, at real size */
+    .post { position: absolute; left: 0; top: 0; width: 1080px; height: var(--h); transform: scale(var(--k)); transform-origin: 0 0; padding: 96px; display: grid; align-content: space-between; overflow: hidden; }
+    .post.is-night { background: var(--night); color: #F6F6FF; --sv-ink: #F2F3FC; --sv-line: #3A3F82; }
+    .post.is-light { background: var(--first-light); color: var(--ink); }
+    .post.is-soft { background: var(--soft-200); color: var(--ink); }
+    .post .big { margin: 0; font: 600 104px/.98 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .post .mid { margin: 0; font: 500 64px/1.12 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
+    .post .sub { margin: 24px 0 0; font-size: 32px; line-height: 1.45; opacity: .78; max-width: 26ch; }
+    .post .tag { font: 500 24px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+    .post footer { display: flex; justify-content: space-between; align-items: center; }
+    .post footer img { height: 44px; width: auto; display: block; }
+    .post .sv-count { width: 150px; }
+    .post .sv-mark.huge { position: absolute; right: 96px; bottom: 190px; width: 560px; }
+
+    /* ---------------------------------------------------------------- how to use it */
+    .howto { padding-block: clamp(64px, 9vh, 112px); background: var(--bg-2); }
+    .howto .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px var(--gutter); align-items: start; }
+    .howto-head { grid-column: 1 / span 4; display: grid; gap: 14px; }
+    .howto h2 { margin: 0; font: 600 clamp(30px, 3.4vw, 44px)/1.02 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
+    .howto h3 { margin: 0 0 14px; font: 600 20px/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .howto-head p { margin: 0; color: var(--ink-soft); }
+    .howto ol { grid-column: 5 / span 4; margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 16px; }
+    .howto ol li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; gap: 4px; font-size: 15px; line-height: 1.55; }
+    .howto ol li::before { content: counter(n, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--ink-faint); }
+    .howto .keep { grid-column: 9 / -1; }
+    .howto .keep .sv-list { font-size: 15px; gap: 8px; }
+    .howto code { background: var(--surface); }
+    @media (max-width: 1000px) { .howto-head { grid-column: 1 / -1; } .howto ol { grid-column: 1 / span 6; } .howto .keep { grid-column: 7 / -1; } }
+    @media (max-width: 680px) { .howto ol, .howto .keep { grid-column: 1 / -1; } }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+    footer.site a:hover { color: var(--ink); }
+
+    /* ---------------------------------------------------------------- export: one post at full size, nothing around it */
+    body.export { padding: 0; background: none; }
+    body.export .ln-skip, body.export .nav, body.export .opener, body.export .howto, body.export footer.site, body.export .frame-label { display: none !important; }
+    body.export main .wrap { width: auto; margin: 0; }
+    body.export .grid { display: block; padding: 0; }
+    body.export .frame { display: block; animation: none !important; }
+    body.export .scale { --k: 1 !important; width: 1080px; height: var(--h); aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#frames">Skip to the posts</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a class="all" href="index.html">All templates</a><a href="deck.html">Deck</a><a href="slide.html">Slides</a><a href="social-post.html" aria-current="page">Posts</a><a href="business-card.html">Card</a></nav>
+    <a class="ln-btn is-night is-sm act" href="?export=1&amp;n=1">Export post 1</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="4" aria-hidden="true"></span>
+        <p class="cap">Template · social</p>
+        <h1 id="page-title" data-reveal="words">Social posts</h1>
+        <p data-reveal="rise">Four frames: a statement, a quote, an announcement and a tall carousel cover. Night, first light and soft take turns, so a feed never looks the same twice in a row. The words, names and links on them are sample.</p>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="What the posts are built from">
+        <li><b>Square</b>1080 × 1080 px</li>
+        <li><b>Tall</b>1080 × 1350 px</li>
+        <li><b>Grounds</b>Night, first light, soft</li>
+        <li><b>Type</b>Bricolage and Geist Mono</li>
+        <li><b>Export</b><span><code>?export=1&amp;n=2</code></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="grid" id="frames">
+      <figure class="frame" data-reveal="rise" style="--h:1080px;--ar:1">
+        <figcaption class="frame-label"><span>01</span><b>Statement</b><span><a href="?export=1&amp;n=1">Export<span class="ln-sr"> post 1</span></a></span></figcaption>
+        <div class="scale"><article class="post is-night">
+          <span class="sv-count" data-n="3" aria-hidden="true"></span>
+          <div><p class="big">Most pages need one clear sentence, not more features.</p></div>
+          <footer><img src="../mark/lockup-night.svg" alt="Rishi"><span class="tag">Note 03</span></footer>
+        </article></div>
+      </figure>
+
+      <figure class="frame" data-reveal="rise" style="--h:1080px;--ar:1;--r:4">
+        <figcaption class="frame-label"><span>02</span><b>Quote</b><span><a href="?export=1&amp;n=2">Export<span class="ln-sr"> post 2</span></a></span></figcaption>
+        <div class="scale"><article class="post is-light">
+          <span class="tag" style="color:var(--brand-text);opacity:1">What a client said · sample</span>
+          <div><p class="mid">“The page went live in nine days. Sign-ups doubled in the first month.”</p><p class="sub">Anaya Kulkarni, founder of Kadam (sample)</p></div>
+          <footer><img src="../mark/lockup.svg" alt="Rishi"><span class="tag">rishi.studio</span></footer>
+        </article></div>
+      </figure>
+
+      <figure class="frame" data-reveal="rise" style="--h:1080px;--ar:1">
+        <figcaption class="frame-label"><span>03</span><b>Announcement</b><span><a href="?export=1&amp;n=3">Export<span class="ln-sr"> post 3</span></a></span></figcaption>
+        <div class="scale"><article class="post is-soft">
+          <span class="tag">New work · sample</span>
+          <span class="sv-mark huge" data-seven-mark aria-hidden="true"></span>
+          <div style="position:relative"><p class="big">Kadam is live.</p><p class="sub">A launch page in two weeks, built by hand.</p></div>
+          <footer style="position:relative"><span class="tag" style="opacity:1">rishi.studio</span><span class="tag">Link in bio</span></footer>
+        </article></div>
+      </figure>
+
+      <figure class="frame" data-reveal="rise" style="--h:1350px;--ar:1080/1350;--r:4">
+        <figcaption class="frame-label"><span>04</span><b>Carousel cover</b><span><a href="?export=1&amp;n=4">Export<span class="ln-sr"> post 4</span></a></span></figcaption>
+        <div class="scale"><article class="post is-night">
+          <span class="tag">Guide · 1 of 7</span>
+          <div><p class="big">Seven questions to ask before any website.</p><p class="sub">Swipe. Each one saves a week.</p></div>
+          <footer><img src="../mark/lockup-night.svg" alt="Rishi"><span class="sv-count" data-n="1" aria-hidden="true" style="width:120px"></span></footer>
+        </article></div>
+      </figure>
+    </div>
+  </div>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <div class="wrap">
+      <div class="howto-head">
+        <h2 id="howto-title">How to use it</h2>
+        <p>Each post is drawn at its real size, so what you export is exactly what you see here.</p>
+      </div>
+      <ol>
+        <li><span>Change the words in the file. One sentence per post; the big line holds about ten words.</span></li>
+        <li><span>Open the page with <code>?export=1&amp;n=2</code> on the address (or press Export under a post). Only that post shows, at full size.</span></li>
+        <li><span>Screenshot the post element at 1080 px wide, or run the site-craft page tools to save it as PNG.</span></li>
+        <li><span>Post them in turn: night, then first light or soft, so the grid keeps its rhythm.</span></li>
+      </ol>
+      <div class="keep">
+        <h3>What keeps them on brand</h3>
+        <ul class="sv-list">
+          <li>One lit pearl per post, and only in the mark</li>
+          <li>96 px margins on every side</li>
+          <li>Sentence case, no exclamation marks</li>
+          <li>Invented names and quotes tagged sample</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="index.html">All templates</a><a href="story.html">Story frames</a><a href="slide.html">Slides</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* every post is drawn at 1080 wide and scaled to its box; ?export=1&n= shows one post at full size */
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (q.has('export')) {
+      document.body.classList.add('export');
+      const n = parseInt(q.get('n') || '1', 10);
+      document.querySelectorAll('.frame').forEach((f, i) => { f.hidden = i + 1 !== n; });
+      return;
+    }
+    const fit = (box) => box.style.setProperty('--k', box.clientWidth / 1080);
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.scale').forEach((b) => { fit(b); ro.observe(b); });
+  })();
+</script>
+</body>
+</html>

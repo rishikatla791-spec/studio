@@ -22,25 +22,20 @@
  *   3. Shadows: --shade is soft-900 (54 31 119), so every --lift-* and every rgb(var(--shade) / a) in the kit is
  *      soft-tinted, never grey.
  *
- * WHY DARK ALSO RESOLVES TO LAVENDER
- *   Rishi's rule for this identity: the background is soft, never dark blue ("remove that dark blue as background
- *   and make it soft"). The library has a dark theme: demo pages flip <html data-theme="dark"> with a toggle, some
- *   sections carry data-theme="dark" on themselves (ambient hero, CTA band, terminal tile), and rk-tokens.css follows
- *   prefers-color-scheme. Every one of those would paint a dark-blue ground. So [data-theme="dark"] and the
- *   no-attribute dark-scheme case receive the SAME soft values as light. The toggle still works; it just has
- *   nothing dark to switch to. A small dark panel is still allowed in Rishi's identity: put class="ln-night" on the card
- *   (tokens.css), never on a page or section.
+ * DARK MODE
+ *   Rishi (2026-11-27): dark pages are on-brand. [data-theme="dark"] (on <html> or a section) maps the library to
+ *   the identity's dark mode in tokens.css: his #020921 ground, #080D23 second ground, soft #BAB4FB buttons with
+ *   a #020921 label. The default (no attribute) stays light, #F6F6FF.
  *
  * Fonts: Bricolage Grotesque (display), Plus Jakarta Sans (text), Geist Mono (labels). Library pages declare their
  * own --font-* on :root AFTER this file (inline <style>, sections/base.css), so the font block uses :root:root to win.
  */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&family=Geist+Mono:wght@400..600&display=swap");
 
-/* ------------------------------------------------------------------ colour roles: light, and dark forced to light */
+/* ------------------------------------------------------------------ colour roles: light (default) */
 :root,
 :root:not([data-theme]),
-[data-theme="light"],
-[data-theme="dark"] {
+[data-theme="light"] {
   color-scheme: light;
 
   /* grounds and surfaces */
@@ -100,6 +95,29 @@
 
   /* library-local tokens that switch on [data-theme="dark"]: pin them to their light meaning */
   --fm-thumb: #FFFFFF;              /* forms/choices.css slider thumb would turn night in dark */
+}
+
+/* ------------------------------------------------------------------ colour roles: dark (his darks as grounds) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #020921; --bg-2: #080D23; --surface: #080D23; --surface-2: #0B1020;
+  --ink: #F2F3FC; --ink-soft: #B9BCD1; --ink-faint: #9A9DB4;
+  --line: #252D42; --line-strong: #2F374D;
+  --brand: #BAB4FB; --brand-hover: #CECAFD; --brand-press: #A79DF8; --on-brand: #020921;
+  --brand-soft: rgb(186 180 251 / .12); --brand-text: #CECAFD; --focus: #BAB4FB;
+  --spark: #FF7A45; --spark-strong: #FF7A45; --on-spark: #020921; --spark-text: #FF7A45;
+  --ok: #8EE6C4;   --on-ok: #020921;   --ok-soft: rgb(142 230 196 / .12);  --ok-text: #8EE6C4;
+  --warn: #F5C77A; --on-warn: #020921; --warn-soft: rgb(245 199 122 / .12); --warn-text: #F5C77A;
+  --bad: #FF9AA8;  --on-bad: #020921;  --bad-soft: rgb(255 154 168 / .12);  --bad-text: #FF9AA8;
+  --info: #A8CFF7; --on-info: #020921; --info-soft: rgb(168 207 247 / .12); --info-text: #A8CFF7;
+  --ground: #020921; --ground-2: #080D23; --accent: #BAB4FB; --accent-2: #CECAFD; --on-accent: #020921;
+  --shade: 1 1 26; --glow: 186 180 251; --grain-opacity: .06;
+  --paper: #0B1020; --paper-ink: #F2F3FC;
+  --lift-1: inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 2px rgb(1 1 26 / .5);
+  --lift-2: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px rgb(255 255 255 / .06), 0 16px 36px -16px rgb(1 1 26 / .9);
+  --lift-3: inset 0 1px 0 rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .08), 0 34px 70px -24px rgb(1 1 26 / 1);
+  --ring: 0 0 0 2px #020921, 0 0 0 4px #BAB4FB;
+  --fm-thumb: #FFFFFF;
 }
 
 /* ------------------------------------------------------------------ shape, size, motion (theme-independent) */

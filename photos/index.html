@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rishi · Photo collection</title>
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.6 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    header.top img { height: 26px; width: auto; display: block; }
+    .head { display: grid; gap: 16px; padding-block: 56px 36px; max-width: 760px; }
+    .head h1 { margin: 0; font: 600 clamp(40px, 5.4vw, 72px)/.98 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .head p { margin: 0; font-size: clamp(17px, 1.35vw, 20px); color: var(--ink-soft); }
+    .grounds { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 28px; }
+    .grounds .cap { margin-right: 6px; }
+    .grounds button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); font: 500 14px/1 var(--font-text); color: var(--ink-body); box-shadow: inset 0 0 0 1px var(--line-strong); }
+    .grounds button i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(54 31 119 / .2); }
+    .grounds button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+    .grounds button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .group { margin: 8px 0 18px; font: 600 24px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--gutter); padding-bottom: 72px; }
+    .card { margin: 0; display: grid; gap: 12px; }
+    .stage { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-xl); overflow: hidden; background: var(--ground, #F6F6FF); box-shadow: var(--lift-1); display: grid; place-items: end center; transition: background-color var(--t-panel) var(--ease-ui); }
+    .stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; object-position: bottom center; }
+    .card figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .card strong { font: 600 17px/1.2 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+    .card nav { display: flex; gap: 14px; font: 500 12px/1 var(--font-mono); }
+    .card nav a { display: inline-block; min-width: 40px; text-align: center; color: var(--brand-text); text-decoration: none; padding: 14px 0; }
+    .card nav a:hover { text-decoration: underline; }
+    .note { margin: 0 0 40px; padding: 18px 22px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-1); color: var(--ink-soft); font-size: 15px; max-width: 900px; }
+    .note strong { color: var(--ink); }
+  </style>
+  <script src="../brand.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a href="../index.html" aria-label="Back to the brand book" style="display:inline-flex;min-height:44px;align-items:center"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a><a class="ln-btn is-ghost is-sm" href="../index.html">Brand book</a></header>
+
+    <section class="head">
+      <p class="cap">Photo collection · 26 cut-outs · women and men · 2026-11-29</p>
+      <h1>Editorial quiet luxury.</h1>
+      <p>Oversized tailoring, crisp shirts, high-waisted pleated trousers, a neutral palette and warm sunlight. Every person is cut out on a transparent background, ready to sit on any ground of the identity.</p>
+    </section>
+
+    <p class="note"><strong>Before using one on a live site:</strong> these come from Pinterest pins posted by other people (most look like AI-made ad mock-ups; 26 still carries a small YSL emblem). They are fine for mock-ups and drafts. For a live or client site, change them enough (new face or styling) or confirm who made them. Use them in frontends, never on the brand book itself.</p>
+
+    <div class="grounds" role="group" aria-label="Preview ground">
+      <p class="cap">Ground</p>
+      <button type="button" data-ground="#F6F6FF" aria-pressed="true"><i style="background:#F6F6FF"></i>First light</button>
+      <button type="button" data-ground="#DFDDFE" aria-pressed="false"><i style="background:#DFDDFE"></i>Soft</button>
+      <button type="button" data-ground="#020921" aria-pressed="false"><i style="background:#020921"></i>Night</button>
+      <button type="button" data-ground="#26141D" aria-pressed="false"><i style="background:#26141D"></i>Plum</button>
+    </div>
+
+    <h2 class="group">Women · 15</h2>
+    <div class="grid">
+      <figure class="card"><div class="stage"><img src="01-burgundy-shirt.webp" alt="Woman in a burgundy silk shirt and ivory pleated trousers" loading="lazy"></div><figcaption><strong>01 · Burgundy shirt</strong><nav><a href="01-burgundy-shirt.png" download>PNG</a><a href="01-burgundy-shirt.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="02-sand-suit.webp" alt="Woman in an oversized sand suit with a tan bag" loading="lazy"></div><figcaption><strong>02 · Sand suit</strong><nav><a href="02-sand-suit.png" download>PNG</a><a href="02-sand-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="03-bw-sunglasses.webp" alt="Black and white portrait of a woman in cat-eye sunglasses" loading="lazy"></div><figcaption><strong>03 · Black and white</strong><nav><a href="03-bw-sunglasses.png" download>PNG</a><a href="03-bw-sunglasses.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="04-city-coat.webp" alt="Woman in a long charcoal coat seen from a low angle" loading="lazy"></div><figcaption><strong>04 · City coat</strong><nav><a href="04-city-coat.png" download>PNG</a><a href="04-city-coat.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="05-black-blazer.webp" alt="Woman in a black blazer and ivory trousers with sunglasses" loading="lazy"></div><figcaption><strong>05 · Black blazer</strong><nav><a href="05-black-blazer.png" download>PNG</a><a href="05-black-blazer.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="06-grey-blazer-tie.webp" alt="Woman in a grey blazer and loose tie in a chair" loading="lazy"></div><figcaption><strong>06 · Grey blazer, tie</strong><nav><a href="06-grey-blazer-tie.png" download>PNG</a><a href="06-grey-blazer-tie.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="07-white-shirt.webp" alt="Woman in a white shirt and sand trousers" loading="lazy"></div><figcaption><strong>07 · White shirt</strong><nav><a href="07-white-shirt.png" download>PNG</a><a href="07-white-shirt.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="08-camel-coat.webp" alt="Woman in a camel coat, turned to the side" loading="lazy"></div><figcaption><strong>08 · Camel coat</strong><nav><a href="08-camel-coat.png" download>PNG</a><a href="08-camel-coat.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="09-camel-suit.webp" alt="Woman in a camel suit with a small bag" loading="lazy"></div><figcaption><strong>09 · Camel suit</strong><nav><a href="09-camel-suit.png" download>PNG</a><a href="09-camel-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="10-olive-suit.webp" alt="Woman in an olive double-breasted suit holding a clutch" loading="lazy"></div><figcaption><strong>10 · Olive suit</strong><nav><a href="10-olive-suit.png" download>PNG</a><a href="10-olive-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="11-ivory-turtleneck.webp" alt="Woman in an ivory turtleneck and coat, hand at her chin" loading="lazy"></div><figcaption><strong>11 · Ivory turtleneck</strong><nav><a href="11-ivory-turtleneck.png" download>PNG</a><a href="11-ivory-turtleneck.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="12-charcoal-blazer.webp" alt="Woman in an oversized charcoal blazer and trousers" loading="lazy"></div><figcaption><strong>12 · Charcoal blazer</strong><nav><a href="12-charcoal-blazer.png" download>PNG</a><a href="12-charcoal-blazer.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="13-ivory-suit.webp" alt="Woman in an oversized ivory suit" loading="lazy"></div><figcaption><strong>13 · Ivory suit</strong><nav><a href="13-ivory-suit.png" download>PNG</a><a href="13-ivory-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="14-silk-blouse.webp" alt="Woman in a silk blouse and brown wide trousers" loading="lazy"></div><figcaption><strong>14 · Silk blouse</strong><nav><a href="14-silk-blouse.png" download>PNG</a><a href="14-silk-blouse.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="15-cream-suit-seated.webp" alt="Woman in a cream suit sitting and smiling" loading="lazy"></div><figcaption><strong>15 · Cream suit, seated</strong><nav><a href="15-cream-suit-seated.png" download>PNG</a><a href="15-cream-suit-seated.webp" download>WebP</a></nav></figcaption></figure>
+    </div>
+    <h2 class="group">Men · 10</h2>
+    <div class="grid">
+      <figure class="card"><div class="stage"><img src="16-men-knit-polo.webp" alt="Man in a knit polo and cream trousers holding a jacket" loading="lazy"></div><figcaption><strong>16 · Knit polo</strong><nav><a href="16-men-knit-polo.png" download>PNG</a><a href="16-men-knit-polo.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="17-men-brown-suit.webp" alt="Man in a brown suit leaning back" loading="lazy"></div><figcaption><strong>17 · Brown suit</strong><nav><a href="17-men-brown-suit.png" download>PNG</a><a href="17-men-brown-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="18-men-cream-suit.webp" alt="Man in a cream suit leaning in sunlight" loading="lazy"></div><figcaption><strong>18 · Cream suit</strong><nav><a href="18-men-cream-suit.png" download>PNG</a><a href="18-men-cream-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="19-men-bw-blazer.webp" alt="Black and white photo of a man in an oversized blazer" loading="lazy"></div><figcaption><strong>19 · Black and white</strong><nav><a href="19-men-bw-blazer.png" download>PNG</a><a href="19-men-bw-blazer.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="20-men-brown-double-breasted.webp" alt="Man in a brown double-breasted suit" loading="lazy"></div><figcaption><strong>20 · Brown double-breasted</strong><nav><a href="20-men-brown-double-breasted.png" download>PNG</a><a href="20-men-brown-double-breasted.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="21-men-beige-suit.webp" alt="Man in a beige jacket and high-waisted trousers" loading="lazy"></div><figcaption><strong>21 · Beige suit</strong><nav><a href="21-men-beige-suit.png" download>PNG</a><a href="21-men-beige-suit.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="22-men-brown-jacket.webp" alt="Man in a brown jacket and wide taupe trousers" loading="lazy"></div><figcaption><strong>22 · Brown jacket</strong><nav><a href="22-men-brown-jacket.png" download>PNG</a><a href="22-men-brown-jacket.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="23-men-linen-shirt.webp" alt="Man in an open cream linen shirt" loading="lazy"></div><figcaption><strong>23 · Linen shirt</strong><nav><a href="23-men-linen-shirt.png" download>PNG</a><a href="23-men-linen-shirt.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="24-men-lineup.webp" alt="The same man in six outfits in a row" loading="lazy"></div><figcaption><strong>24 · Six looks</strong><nav><a href="24-men-lineup.png" download>PNG</a><a href="24-men-lineup.webp" download>WebP</a></nav></figcaption></figure>
+      <figure class="card"><div class="stage"><img src="25-men-black-coat.webp" alt="Young man in a long black coat and cream trousers" loading="lazy"></div><figcaption><strong>25 · Black coat</strong><nav><a href="25-men-black-coat.png" download>PNG</a><a href="25-men-black-coat.webp" download>WebP</a></nav></figcaption></figure>
+    </div>
+    <h2 class="group">Outfit · reference only</h2>
+    <div class="grid">
+      <figure class="card"><div class="stage"><img src="26-black-suit-outfit.webp" alt="A black suit and long coat with no person, reference only" loading="lazy"></div><figcaption><strong>26 · Black suit outfit</strong><nav><a href="26-black-suit-outfit.png" download>PNG</a><a href="26-black-suit-outfit.webp" download>WebP</a></nav></figcaption></figure>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const btns = [...document.querySelectorAll('.grounds button')];
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll('.stage').forEach((s) => s.style.setProperty('--ground', b.dataset.ground));
+      }));
+    })();
+  </script>
+</body>
+</html>

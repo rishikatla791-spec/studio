@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rishi brand identity: slide set (Seven Lights, 2026-12-09). Five 1920 x 1080 layouts shown scaled.
+       Present: add ?present=1 and use the arrow keys (one slide fills the screen on night). Words are samples.
+       For a full proposal with overview, notes and print, use deck.html. -->
+  <title>Rishi · Slide set</title>
+  <meta name="description" content="Five 1920 by 1080 slide layouts in the Seven Lights identity: title, section, content, quote and end.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <style>html{background:#F6F6FF}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    code { font: 500 13px/1 var(--font-mono); color: var(--ink); background: var(--bg-2); padding: 2px 6px; border-radius: 6px; }
+    kbd { font: 500 12px/1 var(--font-mono); color: var(--ink); background: var(--surface); padding: 3px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+
+    /* ---------------------------------------------------------------- bar (the template pages' shell) */
+    .nav { position: sticky; top: 0; z-index: 40; background: rgb(246 246 255 / .84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav nav { display: flex; gap: 24px; }
+    .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font-size: 15px; }
+    .nav nav a:hover, .nav nav a[aria-current] { color: var(--ink); }
+    @media (max-width: 760px) { .nav nav a:not(.all), .nav .act { display: none; } }
+
+    /* ---------------------------------------------------------------- opener: title and spec rows */
+    .opener { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .opener .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .opener-copy { grid-column: 1 / span 7; display: grid; gap: 20px; justify-items: start; }
+    .opener h1 { margin: 0; font: 600 clamp(48px, 7vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .opener p:not(.cap) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+    .opener .sv-count { width: 52px; }
+    .opener-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .specs { grid-column: 9 / -1; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); text-align: right; }
+    .specs b { font: 500 12px/1.9 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; }
+    @media (max-width: 900px) { .opener-copy, .specs { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- workspace: notes beside the slides */
+    .work { padding-bottom: clamp(80px, 11vh, 140px); }
+    .work .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px var(--gutter); align-items: start; }
+    .notes { grid-column: 1 / span 4; position: sticky; top: 100px; display: grid; gap: 32px; }
+    .notes h2 { margin: 0 0 12px; font: 600 24px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .notes ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 16px; }
+    .notes ol li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 4px; font-size: 15px; line-height: 1.55; }
+    .notes ol li::before { content: counter(n, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--ink-faint); }
+    .notes .sv-list { font-size: 15px; gap: 8px; }
+    .notes a { color: var(--brand-text); font-weight: 600; }
+    .deck { grid-column: 5 / -1; display: grid; gap: 48px; }
+    @media (max-width: 600px) { .deck { gap: 64px; } }
+    @media (max-width: 1000px) { .notes, .deck { grid-column: 1 / -1; } .notes { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); } }
+    .frame { display: grid; gap: 12px; margin: 0; min-width: 0; }
+    .frame-label { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .frame-label b { font: 600 17px/1.2 var(--font-display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+    .frame-label span:last-child { margin-left: auto; }
+
+    /* ---------------------------------------------------------------- the slides, drawn at 1920 x 1080 and scaled */
+    .scale { --k: .4; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; box-shadow: var(--lift-2); }
+    .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(var(--k)); transform-origin: 0 0; padding: 120px 144px; display: grid; }
+    @media (max-width: 1000px) { .scale { --k: .3; } }
+    @media (max-width: 600px) { .scale { --k: .15; } }
+    .slide.is-light { background: var(--first-light); color: var(--ink); }
+    .slide.is-night { background: var(--night); color: #F6F6FF; --sv-ink: #F2F3FC; --sv-line: #3A3F82; }
+    .slide.is-soft { background: var(--soft-100); color: var(--ink); }
+    .t-hero { margin: 0; font: 600 150px/.92 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .t-h { margin: 0; font: 600 96px/1 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .t-lede { margin: 32px 0 0; font-size: 38px; line-height: 1.45; opacity: .75; max-width: 30ch; }
+    .t-cap { margin: 0; font: 500 26px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+    .foot { position: absolute; left: 144px; right: 144px; bottom: 72px; display: flex; justify-content: space-between; align-items: center; font: 500 24px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+    .foot img { height: 40px; width: auto; }
+    .s-title { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 96px; }
+    .s-title .sv-mark { width: 100%; }
+    .s-section { align-content: center; gap: 40px; }
+    .s-section .sv-count { width: 220px; }
+    .s-content { grid-template-columns: 1fr 1fr; gap: 120px; align-content: center; }
+    .s-content ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 34px; }
+    .s-content li { display: grid; grid-template-columns: 40px 1fr; gap: 20px; font-size: 38px; line-height: 1.35; }
+    .s-content li::before { content: ""; width: 16px; height: 16px; margin-top: 18px; border-radius: 50%; background: var(--ink); }
+    .s-quote { align-content: center; gap: 48px; }
+    .s-quote blockquote { margin: 0; font: 500 92px/1.08 var(--font-display); letter-spacing: -.035em; max-width: 22ch; text-wrap: balance; }
+    .s-end { place-items: center; text-align: center; align-content: center; gap: 48px; }
+    .s-end .sv-mark { width: 520px; }
+
+    footer.site { padding-block: 48px 56px; border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    footer.site nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+    footer.site a { display: inline-block; padding: 12px 0; color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+    footer.site a:hover { color: var(--ink); }
+
+    /* ---------------------------------------------------------------- present: one slide fills the screen, on night */
+    body.present { padding: 0; background: #020921; overflow: hidden; }
+    html:has(body.present) { background: #020921; }
+    body.present .ln-skip, body.present .nav, body.present .opener, body.present .notes, body.present footer.site, body.present .frame-label { display: none !important; }
+    body.present .work, body.present .work .wrap, body.present .deck { display: block; padding: 0; width: auto; margin: 0; }
+    body.present .frame { position: fixed; inset: 0; display: none; place-items: center; animation: none !important; }
+    body.present .frame.is-on { display: grid; }
+    body.present .scale { width: min(100vw, 177.78vh); border-radius: 0; box-shadow: none; }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#slides">Skip to the slides</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi, brand book" style="display:inline-flex;align-items:center;min-height:44px"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <nav aria-label="Templates"><a class="all" href="index.html">All templates</a><a href="deck.html">Deck</a><a href="slide.html" aria-current="page">Slides</a><a href="social-post.html">Posts</a><a href="business-card.html">Card</a></nav>
+    <a class="ln-btn is-night is-sm act" href="?present=1">Present <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-play"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="opener-copy">
+        <span class="sv-count" data-n="5" aria-hidden="true"></span>
+        <p class="cap">Template · slides</p>
+        <h1 id="page-title" data-reveal="words">Slide set</h1>
+        <p data-reveal="rise">Five layouts for proposals, talks and reviews: title, section, content, quote and end. Present them full screen from this page. The words, names and email on them are sample.</p>
+        <div class="opener-cta" data-reveal="rise" style="--r:4"><a class="ln-btn" href="?present=1">Present full screen</a><a class="ln-btn is-ghost" href="deck.html">The full deck</a></div>
+      </div>
+      <ul class="specs" data-reveal="rise" style="--r:6" aria-label="What the slides are built from">
+        <li><b>Size</b>1920 × 1080 px, 16:9</li>
+        <li><b>Layouts</b>Title, section, content, quote, end</li>
+        <li><b>Grounds</b>First light, night, soft</li>
+        <li><b>Margins</b>144 px sides, 120 px top</li>
+        <li><b>Present</b><span><code>?present=1</code></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" aria-label="The slides and how to use them">
+    <div class="wrap">
+      <aside class="notes" aria-labelledby="howto-title" data-reveal="fade">
+        <div>
+          <h2 id="howto-title">How to use it</h2>
+          <ol>
+            <li><span>Copy a slide’s block and change the words. One idea per slide; the headline holds about eight words.</span></li>
+            <li><span>Press Present, or add <code>?present=1</code> to the address. Use <kbd>→</kbd> and <kbd>←</kbd> (or Space and Page Down) to move.</span></li>
+            <li><span>Switch the browser to full screen (F11, or Ctrl Cmd F on a Mac) so the slide fills the room.</span></li>
+            <li><span>For speaker notes, an overview and print, start from the <a href="deck.html">proposal deck</a>.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h2>What keeps it on brand</h2>
+          <ul class="sv-list">
+            <li>One idea per slide</li>
+            <li>Light and night take turns through a talk</li>
+            <li>The lockup and page number sit in the foot</li>
+            <li>Quotes and names tagged sample until real</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="deck" id="slides">
+        <section class="frame" data-reveal="rise" aria-label="Slide 1, title"><p class="frame-label"><span>01</span><b>Title</b><span>First light</span></p><div class="scale"><div class="slide is-light s-title">
+          <div><p class="t-cap">Proposal · sample</p><h2 class="t-hero" style="margin-top:36px">A clear direction for your launch.</h2><p class="t-lede">Three weeks, one page, built and measured.</p></div>
+          <span class="sv-mark" data-seven-mark aria-hidden="true"></span>
+          <div class="foot"><img src="../mark/lockup.svg" alt="Rishi"><span>01</span></div>
+        </div></div></section>
+
+        <section class="frame" data-reveal="rise" aria-label="Slide 2, section"><p class="frame-label"><span>02</span><b>Section</b><span>Night</span></p><div class="scale"><div class="slide is-night s-section">
+          <span class="sv-count" data-n="2" aria-hidden="true"></span>
+          <p class="t-cap">Part two</p>
+          <h2 class="t-h" style="font-size:136px">How we get there</h2>
+          <div class="foot"><img src="../mark/lockup-night.svg" alt="Rishi"><span>02</span></div>
+        </div></div></section>
+
+        <section class="frame" data-reveal="rise" aria-label="Slide 3, content"><p class="frame-label"><span>03</span><b>Content</b><span>First light</span></p><div class="scale"><div class="slide is-light s-content">
+          <div><p class="t-cap">The plan · sample</p><h2 class="t-h" style="margin-top:32px">One idea, one action, one page.</h2></div>
+          <ul><li>A short brief and ten plain questions in week one</li><li>One direction, agreed before any design</li><li>Built by hand, tested on a real phone, then live</li></ul>
+          <div class="foot"><img src="../mark/lockup.svg" alt="Rishi"><span>03</span></div>
+        </div></div></section>
+
+        <section class="frame" data-reveal="rise" aria-label="Slide 4, quote"><p class="frame-label"><span>04</span><b>Quote</b><span>Soft</span></p><div class="scale"><div class="slide is-soft s-quote">
+          <p class="t-cap">What a client said · sample</p>
+          <blockquote>“The page went live in nine days. Sign-ups doubled in the first month.”</blockquote>
+          <p class="t-lede" style="margin:0">Anaya Kulkarni, founder of Kadam (sample)</p>
+          <div class="foot"><img src="../mark/lockup.svg" alt="Rishi"><span>04</span></div>
+        </div></div></section>
+
+        <section class="frame" data-reveal="rise" aria-label="Slide 5, end"><p class="frame-label"><span>05</span><b>End</b><span>Night</span></p><div class="scale"><div class="slide is-night s-end">
+          <span class="sv-mark" data-seven-mark aria-hidden="true"></span>
+          <h2 class="t-h">Find the way.</h2>
+          <p class="t-cap">hello@rishi.studio · sample</p>
+        </div></div></section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <nav aria-label="Footer"><a href="../index.html">Brand book</a><a href="index.html">All templates</a><a href="deck.html">Proposal deck</a><a href="social-post.html">Posts</a></nav>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<script>
+  /* each slide is drawn at 1920 x 1080 and scaled to its frame */
+  (() => {
+    const fit = (box) => box.style.setProperty('--k', box.clientWidth / 1920);
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.scale').forEach((b) => { fit(b); ro.observe(b); });
+  })();
+  (() => {
+    if (!new URLSearchParams(location.search).has('present')) return;
+    document.body.classList.add('present');
+    const frames = [...document.querySelectorAll('.frame')];
+    let i = 0;
+    const show = () => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+    addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) i = Math.min(frames.length - 1, i + 1);
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) i = Math.max(0, i - 1);
+      else return;
+      e.preventDefault(); show();
+    });
+    show();
+  })();
+</script>
+</body>
+</html>

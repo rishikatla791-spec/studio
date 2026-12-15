@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Rishi brand identity: proposal deck (Seven Lights, 2026-12-09). Twelve 1920 x 1080 slides.
+       Overview: every slide scaled in a grid. Present: add ?present=1 (and &s=3 to start on slide 3), or click a slide.
+       Keys while presenting: right, down, space, page down = next; left, up, page up = back; Home, End; f = full screen;
+       Esc = back to the overview. Print (Ctrl P, margins none, background graphics on) gives one slide per page.
+       Every name, number, price and quote is a sample: replace each line marked "sample". The accent lives in the mark only;
+       mark a key point with a pearl in the theme's fill (.pearl.is-lit).
+       The deck takes its look from a studio theme chosen per project: data-palette="<name>" on <html> or ?palette=<name>
+       in the address (names in ../themes.json). Slides sit on the theme's ground (.is-ground, .is-ground-2), on its
+       contrasting panel (.is-invert, .is-invert-2, both .ln-invert) or on its fill (.is-fill). -->
+  <title>Rishi · Proposal deck</title>
+  <meta name="description" content="A twelve-slide proposal deck template in the Seven Lights identity. Sample content.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 16px/1.62 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - var(--margin) * 2, 1200px); margin-inline: auto; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+
+    /* ---------------------------------------------------------------- top bar */
+    .nav { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .nav img { height: 26px; width: auto; display: block; }
+    .nav-mid { margin-right: auto; padding-left: 20px; border-left: 1px solid var(--line); }
+    @media (max-width: 560px) { .nav-mid { display: none; } }
+
+    /* ---------------------------------------------------------------- intro */
+    .intro { padding-block: clamp(48px, 9vh, 104px) clamp(40px, 6vh, 64px); }
+    .intro .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+    .intro-copy { grid-column: 1 / span 8; display: grid; gap: 24px; }
+    .intro h1 { margin: 0; font: 600 clamp(44px, 6.6vw, 96px)/.94 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .intro .lede { margin: 0; max-width: 50ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-soft); }
+    .intro-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .keys { grid-column: 9 / -1; margin: 0; padding: 20px 0 0; display: grid; gap: 12px; border-top: 1px solid var(--line); }
+    .keys div { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .keys dt { margin: 0; font-size: 14px; color: var(--ink-soft); }
+    .keys dd { margin: 0; display: flex; gap: 4px; }
+    kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 0 var(--line-strong); font: 500 12px/1 var(--font-mono); color: var(--ink); }
+    @media (max-width: 900px) { .intro-copy, .keys { grid-column: 1 / -1; } }
+
+    /* ---------------------------------------------------------------- overview grid */
+    .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--gutter); padding-bottom: clamp(64px, 10vh, 128px); }
+    @media (max-width: 1100px) { .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .deck { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+    .deck:focus { outline: none; }
+    .frame { position: relative; display: grid; gap: 12px; align-content: start; }
+    .frame-label { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .frame-label b { font: 600 17px/1.2 var(--font-display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+    .frame-label .g { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+    .frame-label .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); }
+    .scale { --k: .2; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; box-shadow: var(--lift-2); transition: translate var(--t-panel) var(--ease-out), box-shadow var(--t-panel) var(--ease-out); }
+    @media (max-width: 1247px) { .scale { --k: .26; } }
+    @media (max-width: 640px) { .scale { --k: .18; } }
+    .open { position: absolute; inset: -6px; z-index: 3; border-radius: 16px; }
+    .open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .frame:focus-within .scale { translate: 0 -4px; box-shadow: var(--lift-3); }
+    @media (hover: hover) and (pointer: fine) { .frame:hover .scale { translate: 0 -4px; box-shadow: var(--lift-3); } }
+    .hint { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: var(--r-pill);
+      background: color-mix(in oklab, var(--surface) 92%, transparent); color: var(--ink); font: 500 13px/1 var(--font-text); box-shadow: var(--lift-1); opacity: 0; translate: 0 6px; transition: opacity var(--t-ui), translate var(--t-ui) var(--ease-ui); pointer-events: none; }
+    .hint .ln-i { width: 14px; height: 14px; }
+    .frame:focus-within .hint { opacity: 1; translate: 0 0; }
+    @media (hover: hover) and (pointer: fine) { .frame:hover .hint { opacity: 1; translate: 0 0; } }
+    @media (hover: none) { .hint { display: none; } }
+
+    /* ---------------------------------------------------------------- how to use */
+    .howto { background: var(--bg-2); padding-block: clamp(64px, 10vh, 112px); }
+    .howto .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+    .howto h2 { grid-column: 1 / span 4; margin: 0; font: 600 clamp(32px, 3.6vw, 48px)/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .howto ol { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+    .howto li { display: grid; gap: 10px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+    .howto strong { font: 600 20px/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+    .howto p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+    .howto code { font: 500 13px/1 var(--font-mono); color: var(--ink); }
+    @media (max-width: 900px) { .howto h2, .howto ol { grid-column: 1 / -1; } }
+    @media (max-width: 640px) { .howto ol { grid-template-columns: 1fr; } }
+
+    footer.site { padding-block: 40px 48px; }
+    footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    footer.site .mask { display: inline-block; overflow: hidden; }
+    footer.site img { height: 26px; width: auto; display: block; }
+    footer.site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); font-size: 14px; text-decoration: none; }
+    footer.site a:hover { color: var(--ink); }
+
+    /* ================================================================ the slides (drawn at 1920 x 1080) */
+    .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(var(--k)); transform-origin: 0 0; overflow: hidden;
+      padding: 184px 144px 176px; display: grid; background: var(--ground); color: var(--fg); font: 400 30px/1.42 var(--font-text); }
+    /* slide grounds: every one reads the theme's roles where it sits (.ln-invert flips them for the contrasting slides) */
+    .is-ground, .is-ground-2, .is-invert, .is-invert-2 { --key: var(--brand-text); --fg: var(--ink); --fg-2: var(--ink-body); --fg-3: var(--ink-faint); --rule: var(--line); }
+    .is-ground   { --ground: var(--bg); }
+    .is-ground-2 { --ground: var(--bg-2); }
+    .is-invert   { --ground: var(--bg); }
+    .is-invert-2 { --ground: var(--bg-2); }
+    .is-fill { --ground: var(--brand); --key: var(--on-brand); --fg: var(--on-brand); --fg-2: var(--on-brand); --fg-3: var(--on-brand);
+      --rule: color-mix(in oklab, var(--on-brand) 24%, transparent); --sv-ink: var(--on-brand); --sv-line: color-mix(in oklab, var(--on-brand) 40%, var(--brand)); }
+    :root .slide.ln-invert { background: var(--ground); color: var(--fg); } /* over the panel defaults, so .is-invert-2 keeps its own ground */
+    .slide h2, .slide h3, .slide p, .slide ol, .slide ul, .slide dl, .slide dd, .slide blockquote, .slide figure { margin: 0; }
+    .s-head, .s-foot { position: absolute; left: 144px; right: 144px; display: flex; justify-content: space-between; align-items: center; gap: 32px;
+      font: 500 22px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .s-head { top: 88px; }
+    .s-foot { bottom: 80px; }
+    .s-head b { font-weight: 500; color: var(--fg); }
+    .t-hero { font: 600 150px/.92 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .t-h { font: 600 104px/.98 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+    .t-lede { font-size: 36px; line-height: 1.42; color: var(--fg-2); text-wrap: pretty; }
+    .t-label { font: 500 22px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .pearl { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--fg); }
+    .pearl.is-lit { background: var(--key); } /* the marked point: the theme's fill, never the accent (the accent stays in the mark) */
+
+    /* 01 cover */
+    .s-cover { grid-template-columns: 1.08fr .92fr; gap: 96px; align-items: center; }
+    .s-cover .copy { display: grid; gap: 44px; }
+    .s-cover .t-lede { max-width: 25ch; }
+    .s-cover .sv-mark { width: 100%; }
+
+    /* 02 problem */
+    .s-problem { grid-template-columns: 1.15fr .85fr; gap: 144px; align-items: center; }
+    .s-problem .t-h { font-size: 96px; }
+    .s-problem .seen { display: grid; gap: 28px; }
+    .s-problem ol { list-style: none; padding: 0; display: grid; gap: 0; counter-reset: p; }
+    .s-problem li { counter-increment: p; display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 30px 0; border-top: 1px solid var(--rule); color: var(--fg-2); font-size: 32px; line-height: 1.35; }
+    .s-problem li::before { content: "0" counter(p); font: 500 22px/1.9 var(--font-mono); letter-spacing: .1em; color: var(--fg-3); }
+
+    /* 03 idea: the seven pearls carry the page */
+    .s-idea .copy { display: grid; gap: 36px; align-content: start; width: 580px; }
+    .s-idea .t-lede { font-size: 32px; max-width: 21ch; }
+    .s-idea .sky { position: absolute; left: 656px; top: 224px; width: 1120px; }
+    .s-idea .sky .sv-mark { width: 100%; }
+    .s-idea .pt { position: absolute; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; font: 600 30px/1.1 var(--font-display); letter-spacing: -.015em; color: var(--fg); }
+    .s-idea .pt span { font: 500 20px/1 var(--font-mono); letter-spacing: .1em; color: var(--fg-3); }
+
+    /* 04 approach */
+    .s-approach { grid-template-rows: auto 1fr; gap: 64px; }
+    .s-approach .top { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: end; }
+    .s-approach .t-lede { font-size: 32px; max-width: 30ch; justify-self: end; }
+    .steps3 { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-self: end; }
+    .steps3 li { display: grid; gap: 22px; align-content: start; padding-top: 36px; border-top: 2px solid var(--fg); }
+    .steps3 .sv-count { width: 110px; }
+    .steps3 h3 { font: 600 52px/1 var(--font-display); letter-spacing: -.035em; }
+    .steps3 p { color: var(--fg-2); font-size: 29px; max-width: 24ch; }
+
+    /* 05 the number */
+    .s-number { grid-template-columns: auto 1fr; gap: 88px; align-items: end; padding-bottom: 200px; }
+    .s-number .n { font: 600 600px/.74 var(--font-display); letter-spacing: -.04em; margin-left: -20px; }
+    .s-number .n small { font-size: 260px; letter-spacing: -.02em; vertical-align: top; margin-left: 16px; }
+    .s-number .say { display: grid; gap: 36px; padding-bottom: 12px; }
+    .s-number .say p:first-child { font: 600 56px/1.04 var(--font-display); letter-spacing: -.035em; max-width: 15ch; }
+    .s-number .goal { display: flex; align-items: center; gap: 20px; padding-top: 28px; border-top: 1px solid var(--rule); font-size: 30px; color: var(--fg); }
+    .s-number .src { font-size: 24px; color: var(--fg-3); }
+
+    /* 06 quote */
+    .s-quote { align-content: center; gap: 64px; }
+    .s-quote blockquote { font: 500 116px/1.02 var(--font-display); letter-spacing: -.042em; max-width: 19ch; text-wrap: balance; }
+    .s-quote blockquote p { text-indent: -.42em; }
+    .s-quote .by { display: flex; align-items: center; gap: 28px; font-size: 32px; color: var(--fg-2); }
+    .s-quote .by::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--fg-2); }
+
+    /* 07 timeline */
+    .s-time { grid-template-rows: auto 1fr; }
+    .s-time .top { display: flex; justify-content: space-between; align-items: end; gap: 64px; }
+    .s-time .t-lede { font-size: 32px; }
+    .track { position: relative; align-self: end; height: 420px; }
+    .weeks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .weeks span { padding: 0 0 0 20px; border-left: 1px solid var(--rule); font: 500 22px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .weeks span:last-child { border-right: 1px solid var(--rule); }
+    .track::before { content: ""; position: absolute; left: 0; right: 0; top: 220px; height: 2px; background: var(--fg); opacity: .9; }
+    .ms { list-style: none; padding: 0; }
+    .ms li { position: absolute; left: var(--at); top: 220px; width: 0; }
+    .ms .pearl { position: absolute; left: -12px; top: -11px; width: 24px; height: 24px; box-shadow: 0 0 0 8px var(--ground); }
+    .ms .pearl.is-lit { left: -18px; top: -17px; width: 36px; height: 36px; }
+    .ms time, .ms b { position: absolute; left: -12px; white-space: nowrap; }
+    .ms time { bottom: 40px; font: 500 22px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .ms b { top: 40px; font: 600 36px/1.08 var(--font-display); letter-spacing: -.025em; }
+    .ms li.end time, .ms li.end b { left: auto; right: -12px; text-align: right; }
+
+    /* 08 scope and price */
+    .s-price { grid-template-columns: 520px 1fr; gap: 96px; align-items: start; }
+    .s-price .copy { display: grid; gap: 36px; }
+    .s-price .t-h { font-size: 84px; }
+    .s-price .t-lede { font-size: 29px; }
+    .s-price table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 27px; color: var(--fg-2); margin-top: -16px; }
+    .s-price th, .s-price td { padding: 15px 28px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+    .s-price thead th { padding-top: 24px; padding-bottom: 20px; vertical-align: bottom; font: 600 32px/1.05 var(--font-display); letter-spacing: -.025em; color: var(--fg); }
+    .s-price thead th small { display: block; margin-bottom: 12px; font: 500 19px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .s-price thead th.rec small { color: var(--brand-text); }
+    .s-price tbody th, .s-price tfoot th { padding-left: 0; font-weight: 500; color: var(--fg); }
+    .s-price td, .s-price thead th:not(:first-child) { width: 290px; }
+    .s-price .rec { background: var(--surface); box-shadow: inset 2px 0 0 var(--brand), inset -2px 0 0 var(--brand); }
+    .s-price thead .rec { border-radius: 24px 24px 0 0; box-shadow: inset 2px 2px 0 var(--brand), inset -2px 0 0 var(--brand); }
+    .s-price tfoot .rec { border-radius: 0 0 24px 24px; box-shadow: inset 2px -2px 0 var(--brand), inset -2px 0 0 var(--brand); }
+    .s-price tfoot th, .s-price tfoot td { border-bottom: 0; padding-top: 22px; padding-bottom: 24px; }
+    .s-price tfoot th { vertical-align: top; padding-top: 34px; font-weight: 500; color: var(--fg-3); }
+    .s-price tfoot td { vertical-align: top; font: 600 48px/1 var(--font-display); letter-spacing: -.04em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .s-price tfoot td small { display: block; margin-top: 10px; font: 500 22px/1.2 var(--font-text); letter-spacing: 0; color: var(--fg-3); }
+    .yes { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--fg); vertical-align: middle; }
+    .no { display: inline-block; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--fg-3); vertical-align: middle; }
+
+    /* 09 who builds it */
+    .s-who { grid-template-columns: .92fr 1.08fr; gap: 104px; align-items: center; }
+    .s-who .copy { display: grid; gap: 40px; }
+    .s-who .t-h { font-size: 96px; }
+    .s-who .t-lede { font-size: 32px; max-width: 27ch; }
+    .card { display: grid; gap: 28px; padding: 52px 56px 40px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px rgb(var(--shade) / .06), 0 40px 80px -40px rgb(var(--shade) / .35); }
+    .card .who { display: grid; gap: 10px; }
+    .card .who strong { font: 600 72px/.95 var(--font-display); letter-spacing: -.04em; color: var(--fg); }
+    .card .who span { font-size: 30px; color: var(--fg-3); }
+    .card dl { display: grid; gap: 0; }
+    .card dl div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule); }
+    .card dt { font: 500 20px/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .card dd { font-size: 27px; line-height: 1.35; color: var(--fg-2); }
+    .values { display: flex; gap: 40px; font: 600 40px/1 var(--font-display); letter-spacing: -.03em; }
+    .values span { display: inline-flex; align-items: center; gap: 16px; }
+    .values .pearl { width: 14px; height: 14px; }
+
+    /* 10 case preview */
+    .s-case { grid-template-columns: 560px 1fr; gap: 88px; align-items: center; }
+    .s-case .copy { display: grid; gap: 40px; }
+    .s-case .t-h { font-size: 84px; }
+    .s-case dl { display: grid; }
+    .s-case dl div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
+    .s-case dt { font: 500 20px/1.6 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+    .s-case dd { font-size: 27px; line-height: 1.35; color: var(--fg-2); }
+    .s-case figure { padding: 18px; border-radius: 40px; background: var(--well); box-shadow: 0 0 0 1px var(--line), 0 60px 120px -40px rgb(var(--shade) / .9); }
+    .s-case img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 24px; }
+
+    /* 11 next steps */
+    .s-next { grid-template-columns: 1fr 560px; gap: 120px; align-items: center; }
+    .s-next .copy { display: grid; gap: 56px; }
+    .s-next ol { list-style: none; padding: 0; display: grid; counter-reset: n; }
+    .s-next li { counter-increment: n; display: grid; grid-template-columns: 112px 1fr; gap: 8px 24px; padding: 28px 0; border-top: 1px solid var(--rule); }
+    .s-next li::before { content: counter(n); grid-row: span 2; font: 600 88px/.8 var(--font-display); letter-spacing: -.04em; color: var(--key); }
+    .s-next li strong { font: 600 44px/1.05 var(--font-display); letter-spacing: -.03em; }
+    .s-next li span { font-size: 27px; color: var(--fg-3); }
+    .ask { display: grid; gap: 28px; align-content: start; padding: 64px; border-radius: 40px; background: var(--bg); color: var(--ink); } /* a .ln-invert panel */
+    .ask p:first-child { font: 600 56px/1 var(--font-display); letter-spacing: -.035em; }
+    .ask p { font-size: 30px; color: var(--ink-body); }
+    .ask .t-label { color: var(--ink-faint); }
+
+    /* 12 end */
+    .s-end { place-content: center; justify-items: center; text-align: center; gap: 56px; }
+    .s-end img { width: 760px; height: auto; display: block; }
+    .s-end .t-h { font-size: 120px; }
+
+    /* ================================================================ present mode */
+    .hud { display: none; }
+    body.present { overflow: hidden; background: var(--well); }
+    html:has(body.present) { background: var(--well); }
+    body.present .nav, body.present .intro, body.present .howto, body.present footer.site { display: none; }
+    body.present main .wrap { width: auto; }
+    body.present .deck { display: block; padding: 0; }
+    body.present .frame { position: fixed; inset: 0; z-index: 1; display: none; place-items: center; place-content: center; gap: 0; animation: none !important; touch-action: none; user-select: none; }
+    body.present .frame.is-on, body.present .frame.is-leaving { display: grid; }
+    body.present .frame.is-on { z-index: 2; }
+    body.present .frame-label, body.present .open, body.present .hint { display: none; }
+    body.present .frame .scale { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; translate: none; transition: none; }
+    body.present.is-idle { cursor: none; }
+    ::view-transition-group(deck-slide) { animation-duration: .6s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+    .hud { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; translate: -50% 0; align-items: center; gap: 2px; padding: 6px;
+      border-radius: var(--r-pill); background: color-mix(in oklab, var(--solid) 92%, transparent); color: var(--on-solid); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--on-solid) 10%, transparent), 0 16px 40px -16px rgb(var(--shade) / .9);
+      transition: opacity .45s var(--ease-out), translate .45s var(--ease-out); }
+    body.present .hud { display: flex; }
+    body.present.is-idle .hud { opacity: 0; translate: -50% 16px; }
+    .hud button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background var(--t-ui); }
+    .hud button:hover { background: color-mix(in oklab, var(--on-solid) 12%, transparent); }
+    .hud button:focus-visible { outline: 2px solid var(--on-solid); outline-offset: 1px; }
+    .hud button:disabled { opacity: .35; cursor: default; background: transparent; }
+    .hud svg.ln-i, .hud .fs { width: 18px; height: 18px; }
+    .hud-sky { width: 66px; margin: 0 10px 0 12px; line-height: 0; }
+    .hud-sky svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .hud-sky circle { fill: currentColor; opacity: .22; transition: opacity .6s var(--ease-out); }
+    .hud-sky circle.on { opacity: 1; }
+    .hud-sky path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; opacity: .14; transition: opacity .6s var(--ease-out); }
+    .hud-sky path.on { opacity: .55; }
+    .hud-n { min-width: 70px; padding-right: 8px; white-space: nowrap; font: 500 13px/1 var(--font-mono); letter-spacing: .08em; text-align: center; font-variant-numeric: tabular-nums; color: var(--on-solid); }
+    .hud-sep { width: 1px; height: 24px; margin: 0 4px; background: color-mix(in oklab, var(--on-solid) 16%, transparent); }
+    @media (max-width: 420px) { .hud-sep, .hud .is-fs { display: none; } .hud-sky { width: 54px; margin-inline: 6px; } .hud-n { min-width: 60px; } }
+    @media (prefers-reduced-motion: reduce) { .hud, .hud-sky circle, .hud-sky path { transition: none; } }
+
+    /* ================================================================ print: one slide per landscape page */
+    @page { size: 1920px 1080px; margin: 0; }
+    @media print {
+      html, body { background: var(--bg) !important; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: visible !important; }
+      .nav, .intro, .howto, footer.site, .hud, .frame-label, .open, .hint, .ln-skip, #deck-live { display: none !important; }
+      main .wrap { width: auto; margin: 0; }
+      .deck { display: block !important; padding: 0 !important; }
+      .frame { position: static !important; display: block !important; break-after: page; break-inside: avoid; animation: none !important; opacity: 1 !important; transform: none !important; }
+      .frame:last-child { break-after: auto; }
+      .scale { --k: 1 !important; width: 1920px !important; height: 1080px; aspect-ratio: auto; border-radius: 0; box-shadow: none !important; translate: none !important; }
+      .slide { transform: none !important; }
+    }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#slides">Skip to the slides</a>
+
+<header class="nav" style="view-transition-name:sv-bar">
+  <div class="wrap">
+    <a href="../index.html" aria-label="Rishi brand book" style="display:inline-flex;align-items:center;min-height:44px"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26"></a>
+    <p class="cap nav-mid">Templates · Proposal deck</p>
+    <a class="ln-btn is-night is-sm" href="?present=1" data-present="1">Present <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-play"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" aria-labelledby="deck-title">
+    <div class="wrap">
+      <div class="intro-copy">
+        <p class="cap">Proposal deck · 12 slides · 1920 × 1080 · sample content</p>
+        <h1 id="deck-title" data-reveal="words">A proposal in twelve slides.</h1>
+        <p class="lede" data-reveal="rise">Slides on the ground carry the work. The contrasting ones hold the pauses: the problem, the number, the client’s voice, the proof and the close. Every name, figure and price here is a sample.</p>
+        <div class="intro-cta" data-reveal="rise" style="--r:4"><a class="ln-btn" href="?present=1" data-present="1">Present from the start</a><a class="ln-btn is-ghost" href="#howto">How to use it</a></div>
+      </div>
+      <dl class="keys" aria-label="Keys while presenting" data-reveal="fade" style="--r:6">
+        <div><dt>Next slide</dt><dd><kbd>→</kbd><kbd>Space</kbd></dd></div>
+        <div><dt>Previous slide</dt><dd><kbd>←</kbd></dd></div>
+        <div><dt>First or last</dt><dd><kbd>Home</kbd><kbd>End</kbd></dd></div>
+        <div><dt>Full screen</dt><dd><kbd>F</kbd></dd></div>
+        <div><dt>Back to this overview</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="deck" id="slides" tabindex="-1" aria-label="Slides">
+
+      <!-- 01 cover · ground · the one lit pearl: the mark -->
+      <section class="frame" data-title="Cover" aria-label="Slide 1 of 12, Cover" data-reveal="rise">
+        <p class="frame-label">01 <b>Cover</b><span class="g"><i class="dot" style="background:var(--bg)"></i>Ground</span></p>
+        <div class="scale">
+          <div class="slide is-ground s-cover">
+            <p class="s-head"><span><b>Proposal</b> · sample</span><span>December 2026</span></p>
+            <div class="copy">
+              <h2 class="t-hero">A clear direction for Kadam’s launch.</h2>
+              <p class="t-lede">One page that says the thing, built by hand in three weeks and measured from day one.</p>
+            </div>
+            <span class="sv-mark" data-seven-mark aria-hidden="true"></span>
+            <p class="s-foot"><span>Prepared by Rishi for Kadam (sample)</span><span>01 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=1" data-present="1" aria-label="Present from slide 1, Cover"></a>
+      </section>
+
+      <!-- 02 problem · contrast -->
+      <section class="frame" data-title="The problem" aria-label="Slide 2 of 12, The problem" data-reveal="rise" style="--r:3">
+        <p class="frame-label">02 <b>The problem</b><span class="g"><i class="dot ln-invert"></i>Contrast</span></p>
+        <div class="scale">
+          <div class="slide is-invert ln-invert s-problem">
+            <p class="s-head"><span><b>02</b> · The problem</span><span>Kadam · sample</span></p>
+            <h2 class="t-h">People like Kadam. The page loses them before they find out why.</h2>
+            <div class="seen">
+              <p class="t-label">What we saw · sample</p>
+              <ol>
+                <li>The first screen lists features, not the reason to care.</li>
+                <li>Seven buttons ask for seven different things.</li>
+                <li>On a phone, the price sits fourteen screens down.</li>
+              </ol>
+            </div>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>02 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=2" data-present="2" aria-label="Present from slide 2, The problem"></a>
+      </section>
+
+      <!-- 03 idea · ground · the one lit pearl: Dubhe, the single action -->
+      <section class="frame" data-title="The idea" aria-label="Slide 3 of 12, The idea" data-reveal="rise" style="--r:6">
+        <p class="frame-label">03 <b>The idea</b><span class="g"><i class="dot" style="background:var(--bg)"></i>Ground</span></p>
+        <div class="scale">
+          <div class="slide is-ground s-idea">
+            <p class="s-head"><span><b>03</b> · The idea</span><span>Kadam · sample</span></p>
+            <div class="copy">
+              <h2 class="t-h">Seven pearls, one direction.</h2>
+              <p class="t-lede">The new page leads the eye the way the pointer stars lead to north: seven moments, each one closer to a single action.</p>
+            </div>
+            <div class="sky"><span class="sv-mark" data-seven-mark aria-hidden="true"></span></div>
+            <ol aria-label="The seven moments of the page" style="list-style:none;padding:0">
+              <li class="pt" style="left:830px;top:800px"><span>01</span>One clear line</li>
+              <li class="pt" style="right:1090px;top:652px"><span>02</span>The product, shown</li>
+              <li class="pt" style="left:960px;top:628px"><span>03</span>Proof from customers</li>
+              <li class="pt" style="left:1040px;top:420px"><span>04</span>The doubt, answered</li>
+              <li class="pt" style="left:1300px;top:704px"><span>05</span>A plain price</li>
+              <li class="pt" style="right:144px;top:636px"><span>06</span>One next step</li>
+              <li class="pt" style="left:1306px;top:292px"><span>07</span>North: book a demo</li>
+            </ol>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>03 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=3" data-present="3" aria-label="Present from slide 3, The idea"></a>
+      </section>
+
+      <!-- 04 approach · second ground -->
+      <section class="frame" data-title="Approach" aria-label="Slide 4 of 12, Approach" data-reveal="rise">
+        <p class="frame-label">04 <b>Approach</b><span class="g"><i class="dot" style="background:var(--bg-2)"></i>Ground 2</span></p>
+        <div class="scale">
+          <div class="slide is-ground-2 s-approach">
+            <p class="s-head"><span><b>04</b> · The approach</span><span>Kadam · sample</span></p>
+            <div class="top">
+              <h2 class="t-h">Three steps, three weeks.</h2>
+              <p class="t-lede">Nothing is designed before the direction is agreed. After that, every week ends with something you can open on your phone.</p>
+            </div>
+            <ol class="steps3">
+              <li><span class="sv-count" data-n="2" aria-hidden="true"></span><p class="t-label">Week 1</p><h3>Find the way</h3><p>A short brief, ten plain questions and one direction we both agree on.</p></li>
+              <li><span class="sv-count" data-n="4" aria-hidden="true"></span><p class="t-label">Week 2</p><h3>Design and build</h3><p>The page, made by hand with real words, reviewed together twice.</p></li>
+              <li><span class="sv-count" data-n="6" aria-hidden="true"></span><p class="t-label">Week 3</p><h3>Test and launch</h3><p>Checked on real phones at four widths, measured, then live.</p></li>
+            </ol>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>04 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=4" data-present="4" aria-label="Present from slide 4, Approach"></a>
+      </section>
+
+      <!-- 05 big number · fill · a pearl marks the goal -->
+      <section class="frame" data-title="The number" aria-label="Slide 5 of 12, The number" data-reveal="rise" style="--r:3">
+        <p class="frame-label">05 <b>The number</b><span class="g"><i class="dot" style="background:var(--brand)"></i>Fill</span></p>
+        <div class="scale">
+          <div class="slide is-fill s-number">
+            <p class="s-head"><span><b>05</b> · The number to beat</span><span>Kadam · sample</span></p>
+            <p class="n" aria-label="48 percent">48<small>%</small></p>
+            <div class="say">
+              <p>of visitors leave before the second screen.</p>
+              <p class="src">Sample figure from a sample analytics export, October 2026.</p>
+              <p class="goal"><span class="pearl is-lit" aria-hidden="true"></span>Goal after launch: under 25% (sample)</p>
+            </div>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>05 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=5" data-present="5" aria-label="Present from slide 5, The number"></a>
+      </section>
+
+      <!-- 06 quote · second contrast panel -->
+      <section class="frame" data-title="Quote" aria-label="Slide 6 of 12, Quote" data-reveal="rise" style="--r:6">
+        <p class="frame-label">06 <b>Quote</b><span class="g"><i class="dot ln-invert" style="background:var(--bg-2)"></i>Contrast 2</span></p>
+        <div class="scale">
+          <div class="slide is-invert-2 ln-invert s-quote">
+            <p class="s-head"><span><b>06</b> · In their words</span><span>Sample quote</span></p>
+            <blockquote><p>“We don’t need more pages. We need one page that says the thing, and says it well.”</p></blockquote>
+            <p class="by">Head of growth, Kadam (sample)</p>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>06 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=6" data-present="6" aria-label="Present from slide 6, Quote"></a>
+      </section>
+
+      <!-- 07 timeline · ground · a pearl in the fill marks launch -->
+      <section class="frame" data-title="Timeline" aria-label="Slide 7 of 12, Timeline" data-reveal="rise">
+        <p class="frame-label">07 <b>Timeline</b><span class="g"><i class="dot" style="background:var(--bg)"></i>Ground</span></p>
+        <div class="scale">
+          <div class="slide is-ground s-time">
+            <p class="s-head"><span><b>07</b> · Timeline</span><span>Sample dates</span></p>
+            <div class="top">
+              <h2 class="t-h">Live in three weeks.</h2>
+              <p class="t-lede">Dates are samples, set together at the brief.</p>
+            </div>
+            <div class="track">
+              <div class="weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span></div>
+              <ol class="ms">
+                <li style="--at:3.3%"><span class="pearl" aria-hidden="true"></span><time datetime="2027-01-05">Mon 5 Jan</time><b>Brief call</b></li>
+                <li class="end" style="--at:30%"><span class="pearl" aria-hidden="true"></span><time datetime="2027-01-09">Fri 9 Jan</time><b>Direction agreed</b></li>
+                <li class="end" style="--at:63.3%"><span class="pearl" aria-hidden="true"></span><time datetime="2027-01-16">Fri 16 Jan</time><b>First full page</b></li>
+                <li style="--at:76.7%"><span class="pearl" aria-hidden="true"></span><time datetime="2027-01-20">Tue 20 Jan</time><b>Review two</b></li>
+                <li class="end" style="--at:96.7%"><span class="pearl is-lit" aria-hidden="true"></span><time datetime="2027-01-23">Fri 23 Jan</time><b>Launch</b></li>
+              </ol>
+            </div>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>07 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=7" data-present="7" aria-label="Present from slide 7, Timeline"></a>
+      </section>
+
+      <!-- 08 scope and price · ground -->
+      <section class="frame" data-title="Scope and price" aria-label="Slide 8 of 12, Scope and price" data-reveal="rise" style="--r:3">
+        <p class="frame-label">08 <b>Scope and price</b><span class="g"><i class="dot" style="background:var(--bg)"></i>Ground</span></p>
+        <div class="scale">
+          <div class="slide is-ground s-price">
+            <p class="s-head"><span><b>08</b> · Scope and price</span><span>Sample prices</span></p>
+            <div class="copy">
+              <h2 class="t-h">What is included, and what it costs.</h2>
+              <p class="t-lede">Both include a 30-day window for fixes after launch. Prices are samples.</p>
+            </div>
+            <table>
+              <caption class="ln-sr">Scope and price for the two options (sample)</caption>
+              <thead><tr><th scope="col"><span class="ln-sr">Item</span></th><th scope="col" class="rec"><small>Recommended</small>Launch page</th><th scope="col"><small>With care</small>Page and care</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Brief and direction</th><td class="rec"><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+                <tr><th scope="row">Landing page, designed and built</th><td class="rec"><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+                <tr><th scope="row">Tested at four widths</th><td class="rec"><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+                <tr><th scope="row">Analytics set up</th><td class="rec"><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+                <tr><th scope="row">Two rounds of review</th><td class="rec"><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+                <tr><th scope="row">Monthly changes for three months</th><td class="rec"><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Price (sample)</th><td class="rec">$4,800<small>once</small></td><td>$6,600<small>then $600 a month</small></td></tr></tfoot>
+            </table>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>08 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=8" data-present="8" aria-label="Present from slide 8, Scope and price"></a>
+      </section>
+
+      <!-- 09 who builds it · second ground -->
+      <section class="frame" data-title="Who builds it" aria-label="Slide 9 of 12, Who builds it" data-reveal="rise" style="--r:6">
+        <p class="frame-label">09 <b>Who builds it</b><span class="g"><i class="dot" style="background:var(--bg-2)"></i>Ground 2</span></p>
+        <div class="scale">
+          <div class="slide is-ground-2 s-who">
+            <p class="s-head"><span><b>09</b> · Who builds it</span><span>Kadam · sample</span></p>
+            <div class="copy">
+              <h2 class="t-h">One person, from the first call to launch.</h2>
+              <p class="t-lede">You talk to the person who designs and builds your page. No hand-offs, no account managers.</p>
+              <p class="values"><span><i class="pearl" aria-hidden="true"></i>Clarity</span><span><i class="pearl" aria-hidden="true"></i>Craft</span><span><i class="pearl" aria-hidden="true"></i>Calm</span></p>
+            </div>
+            <div class="card">
+              <p class="who"><strong>Rishi</strong><span>Designer and builder</span></p>
+              <dl>
+                <div><dt>Does</dt><dd>Direction, design, build and testing, by hand</dd></div>
+                <div><dt>Brings in</dt><dd>A copywriter or photographer, when needed (sample)</dd></div>
+                <div><dt>Replies</dt><dd>Within one working day (sample)</dd></div>
+                <div><dt>Works from</dt><dd>India, with clients anywhere (sample)</dd></div>
+              </dl>
+            </div>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>09 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=9" data-present="9" aria-label="Present from slide 9, Who builds it"></a>
+      </section>
+
+      <!-- 10 case preview · contrast, the screenshot in a frame -->
+      <section class="frame" data-title="Case preview" aria-label="Slide 10 of 12, Case preview" data-reveal="rise">
+        <p class="frame-label">10 <b>Case preview</b><span class="g"><i class="dot ln-invert"></i>Contrast</span></p>
+        <div class="scale">
+          <div class="slide is-invert ln-invert s-case">
+            <p class="s-head"><span><b>10</b> · Recent work</span><span>Sample case</span></p>
+            <div class="copy">
+              <h2 class="t-h">Orchard Lane: a launch page in two weeks.</h2>
+              <dl>
+                <div><dt>Client</dt><dd>Orchard Lane (sample)</dd></div>
+                <div><dt>Scope</dt><dd>Direction, one landing page, analytics</dd></div>
+                <div><dt>Result</dt><dd>Sign-ups up 38% in the first month (sample)</dd></div>
+              </dl>
+            </div>
+            <figure><img src="previews/landing.webp" alt="The Orchard Lane launch page (sample): a light page headed “From a loose idea to a clear first page.” beside the seven-pearl mark" width="1440" height="900" decoding="async"></figure>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>10 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=10" data-present="10" aria-label="Present from slide 10, Case preview"></a>
+      </section>
+
+      <!-- 11 next steps · ground with a contrasting panel -->
+      <section class="frame" data-title="Next steps" aria-label="Slide 11 of 12, Next steps" data-reveal="rise" style="--r:3">
+        <p class="frame-label">11 <b>Next steps</b><span class="g"><i class="dot" style="background:var(--bg)"></i>Ground</span></p>
+        <div class="scale">
+          <div class="slide is-ground s-next">
+            <p class="s-head"><span><b>11</b> · Next steps</span><span>Sample dates</span></p>
+            <div class="copy">
+              <h2 class="t-h">Three things to start.</h2>
+              <ol>
+                <li><strong>Reply with a yes, or with questions</strong><span>By Friday 18 December (sample)</span></li>
+                <li><strong>Book a 30-minute brief call</strong><span>Any day in the week of 5 January (sample)</span></li>
+                <li><strong>Share what you have</strong><span>Words, logins and numbers, before the call</span></li>
+              </ol>
+            </div>
+            <div class="ask ln-invert">
+              <p>Questions before then?</p>
+              <p class="t-label">Sample contact</p>
+              <p>hello@rishi.studio<br>+91 00000 00000</p>
+            </div>
+            <p class="s-foot"><span>Rishi · Proposal for Kadam (sample)</span><span>11 / 12</span></p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=11" data-present="11" aria-label="Present from slide 11, Next steps"></a>
+      </section>
+
+      <!-- 12 end · contrast · the lockup carries the one lit pearl -->
+      <section class="frame" data-title="End" aria-label="Slide 12 of 12, End" data-reveal="rise" style="--r:6">
+        <p class="frame-label">12 <b>End</b><span class="g"><i class="dot ln-invert"></i>Contrast</span></p>
+        <div class="scale">
+          <div class="slide is-invert ln-invert s-end">
+            <img data-mark="lockup" src="../mark/lockup-night.svg" alt="Rishi" width="770" height="179">
+            <h2 class="t-h">Find the way.</h2>
+            <p class="t-label">hello@rishi.studio · sample</p>
+          </div>
+          <span class="hint" aria-hidden="true">Present from here <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></span>
+        </div>
+        <a class="open" href="?present=1&amp;s=12" data-present="12" aria-label="Present from slide 12, End"></a>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="howto" id="howto" aria-labelledby="howto-title">
+    <div class="wrap">
+      <h2 id="howto-title" data-reveal="words">How to use it</h2>
+      <ol>
+        <li data-reveal="rise"><strong>Present</strong><p>Click any slide, or add <code>?present=1</code> to the address. Click, swipe or use the arrow keys. <kbd>F</kbd> fills the screen.</p></li>
+        <li data-reveal="rise" style="--r:4"><strong>Print or save a PDF</strong><p>Press Ctrl P, set margins to none and turn on background graphics. Each slide prints on its own landscape page.</p></li>
+        <li data-reveal="rise" style="--r:8"><strong>Make it yours</strong><p>Replace every line marked sample. Keep the accent for the mark, use a pearl in the fill for the one point that matters, and let the contrasting slides mark the pauses.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="mask"><img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26" data-reveal="climb"></span>
+    <a href="../index.html">Back to the brand book</a>
+    <p class="cap">© 2026 Rishi · Find the way.</p>
+  </div>
+</footer>
+
+<nav class="hud" aria-label="Slide controls">
+  <button type="button" class="is-prev" aria-label="Previous slide"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-left"/></svg></button>
+  <span class="hud-sky" aria-hidden="true"></span>
+  <span class="hud-n" aria-hidden="true">01 / 12</span>
+  <button type="button" class="is-next" aria-label="Next slide"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></button>
+  <span class="hud-sep" aria-hidden="true"></span>
+  <button type="button" class="is-fs" aria-label="Full screen (F)"><svg class="fs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button type="button" class="is-out" aria-label="Back to the overview (Esc)"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-grid"/></svg></button>
+</nav>
+<p id="deck-live" class="ln-sr" aria-live="polite" aria-atomic="true"></p>
+
+<script>
+  /* every slide is drawn at 1920 x 1080 and scaled to its frame */
+  (() => {
+    const fit = (box) => box.style.setProperty('--k', box.clientWidth / 1920);
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.scale').forEach((b) => { fit(b); ro.observe(b); });
+    window.__deckFit = fit;
+  })();
+
+  /* present mode: one slide fills the window; the next one rises over it like a sheet */
+  (() => {
+    'use strict';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vt = typeof document.startViewTransition === 'function' && !reduce;
+    const body = document.body;
+    const deck = document.getElementById('slides');
+    const frames = [...deck.querySelectorAll('.frame')];
+    const N = frames.length;
+    const live = document.getElementById('deck-live');
+    const hud = document.querySelector('.hud');
+    const btn = (c) => hud.querySelector(c);
+    const count = hud.querySelector('.hud-n');
+    const fit = window.__deckFit;
+    const EASE = 'cubic-bezier(.16, 1, .3, 1)'; // --ease-out
+    const DUR = 600;
+    let i = 0, presenting = false, running = [];
+
+    /* the progress: seven pearls along the Dipper light as the deck goes on (never the accent: that stays in the mark) */
+    const sky = hud.querySelector('.hud-sky');
+    let dots = [], segs = [];
+    const drawSky = () => {
+      if (!window.SEVEN || dots.length) return;
+      const svg = window.SEVEN.svg({ line: true, boost: 1.9, upto: 7, label: '' });
+      svg.setAttribute('aria-hidden', 'true'); svg.removeAttribute('role');
+      const path = svg.querySelector('path');
+      (path.getAttribute('d').match(/M[^M]+/g) || []).forEach((d) => {
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d); svg.insertBefore(p, path); segs.push(p);
+      });
+      path.remove();
+      dots = [...svg.querySelectorAll('circle')];
+      dots.forEach((c) => c.setAttribute('class', ''));
+      sky.appendChild(svg);
+    };
+    const lit = (n) => Math.max(1, Math.round((n + 1) / N * 7));
+
+    const pad = (n) => String(n).padStart(2, '0');
+    function update(announce = true) {
+      const k = lit(i);
+      drawSky();
+      dots.forEach((d, j) => d.classList.toggle('on', j < k));
+      segs.forEach((s, j) => s.classList.toggle('on', j < k - 1));
+      count.textContent = `${pad(i + 1)} / ${N}`;
+      btn('.is-prev').disabled = i === 0;
+      btn('.is-next').disabled = i === N - 1;
+      if (announce) live.textContent = `Slide ${i + 1} of ${N}: ${frames[i].dataset.title}`;
+      const u = new URL(location.href);
+      u.searchParams.set('present', '1'); u.searchParams.set('s', String(i + 1));
+      history.replaceState(history.state, '', u);
+    }
+
+    function settle() {
+      running.forEach((a) => a.cancel());
+      running = [];
+      frames.forEach((f) => { f.classList.remove('is-leaving'); f.style.zIndex = ''; });
+    }
+
+    function go(n) {
+      n = Math.max(0, Math.min(N - 1, n));
+      if (!presenting || n === i) return;
+      settle();
+      const from = frames[i], to = frames[n], fwd = n > i;
+      frames.forEach((f) => f.classList.toggle('is-on', f === to));
+      i = n;
+      update();
+      wake();
+      if (reduce) return;
+      from.classList.add('is-leaving');
+      const a = from.querySelector('.scale'), b = to.querySelector('.scale');
+      fit(b);
+      // the later slide is always the sheet on top: it rises in going forward and lowers away going back
+      const top = fwd ? to : from, under = fwd ? from : to;
+      top.style.zIndex = 3; under.style.zIndex = 2;
+      const sheet = [{ clipPath: 'inset(100% 0 0 0 round 120px 120px 0 0)', transform: 'translate3d(0, 14%, 0)' }, { clipPath: 'inset(0 0 0 0 round 0 0 0 0)', transform: 'translate3d(0, 0, 0)' }];
+      const depth = [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.94)', opacity: .3 }];
+      const t = { duration: DUR, easing: EASE, fill: 'both' };
+      running = fwd
+        ? [b.animate(sheet, t), a.animate(depth, t)]
+        : [a.animate([...sheet].reverse(), t), b.animate([...depth].reverse(), t)];
+      Promise.all(running.map((x) => x.finished)).then(settle).catch(() => {});
+    }
+
+    function show(n) { frames.forEach((f, k) => f.classList.toggle('is-on', k === n)); i = n; fit(frames[n].querySelector('.scale')); }
+
+    function enter(n, from) {
+      if (presenting) return;
+      const run = () => {
+        body.classList.add('present'); presenting = true;
+        show(Math.max(0, Math.min(N - 1, n)));
+        update();
+      };
+      const box = from && frames[n]?.querySelector('.scale');
+      if (vt && box) {
+        box.style.viewTransitionName = 'deck-slide';
+        const tr = document.startViewTransition(run);
+        tr.finished.catch(() => {}).finally(() => { box.style.viewTransitionName = ''; });
+      } else run();
+      deck.focus({ preventScroll: true });
+      wake();
+    }
+
+    function exit() {
+      if (!presenting) return;
+      settle();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      const f = frames[i], box = f.querySelector('.scale');
+      const run = () => {
+        body.classList.remove('present', 'is-idle'); presenting = false;
+        frames.forEach((x) => x.classList.remove('is-on'));
+        const u = new URL(location.href); u.searchParams.delete('present'); u.searchParams.delete('s');
+        history.replaceState(history.state, '', u);
+        f.scrollIntoView({ block: 'center', behavior: 'instant' });
+        live.textContent = 'Overview';
+      };
+      if (vt) {
+        box.style.viewTransitionName = 'deck-slide';
+        const tr = document.startViewTransition(run);
+        tr.finished.catch(() => {}).finally(() => { box.style.viewTransitionName = ''; f.querySelector('.open').focus({ preventScroll: true }); });
+      } else { run(); f.querySelector('.open').focus({ preventScroll: true }); }
+    }
+
+    const toggleFull = () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    };
+
+    /* the controls hide while you talk; any key or movement brings them back */
+    let idle = 0;
+    function wake() {
+      body.classList.remove('is-idle');
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (presenting && !hud.contains(document.activeElement)) body.classList.add('is-idle'); }, 2800);
+    }
+
+    /* links into present mode stay real links; with script they open in place */
+    document.querySelectorAll('[data-present]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      enter(parseInt(a.dataset.present, 10) - 1, a.classList.contains('open'));
+    }));
+
+    btn('.is-prev').addEventListener('click', () => go(i - 1));
+    btn('.is-next').addEventListener('click', () => go(i + 1));
+    btn('.is-fs').addEventListener('click', toggleFull);
+    btn('.is-out').addEventListener('click', exit);
+    hud.addEventListener('focusin', wake);
+
+    addEventListener('keydown', (e) => {
+      if (!presenting || e.altKey || e.ctrlKey || e.metaKey) return;
+      const onButton = e.target.closest?.('button');
+      const k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey && !onButton)) go(i + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey && !onButton)) go(i - 1);
+      else if (k === 'Home') go(0);
+      else if (k === 'End') go(N - 1);
+      else if (k === 'f' || k === 'F') toggleFull();
+      else if (k === 'Escape') exit();
+      else { wake(); return; }
+      e.preventDefault();
+    });
+
+    /* click to advance, swipe either way */
+    let start = null;
+    deck.addEventListener('pointerdown', (e) => { if (presenting && e.isPrimary && e.button === 0) start = { x: e.clientX, y: e.clientY }; });
+    deck.addEventListener('pointerup', (e) => {
+      if (!presenting || !start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i + 1 : i - 1);
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) go(i + 1);
+    });
+    deck.addEventListener('pointercancel', () => { start = null; });
+    addEventListener('pointermove', () => { if (presenting) wake(); }, { passive: true });
+
+    /* opened with ?present=1 (and &s=n) */
+    const q = new URLSearchParams(location.search);
+    if (q.has('present')) enter((parseInt(q.get('s'), 10) || 1) - 1, false);
+    addEventListener('DOMContentLoaded', () => { drawSky(); if (presenting) update(false); });
+  })();
+</script>
+</body>
+</html>

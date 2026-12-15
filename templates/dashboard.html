@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Rishi brand identity: product dashboard template (Seven Lights, 2026-12-09).
+       The brand applied to a signed-in app. Kadam is a sample client; every name and number is sample.
+       Page-local styles and script live in this file on purpose (shared files are never edited), which is why it runs
+       past the usual 800-line ceiling. Copy it next to the identity folder and replace everything marked "sample".
+       The page takes its look from a studio theme chosen per project: data-palette="<name>" on <html> or ?palette=<name>
+       in the address (names in ../themes.json). The light and dark switch is only the fallback for a page with no theme;
+       it hides itself once a theme is set, because the theme already decides the ground. -->
+  <title>Kadam overview · Rishi dashboard template (sample)</title>
+  <meta name="description" content="A product dashboard template in the Seven Lights identity: sidebar, key numbers, a chart, projects, activity and progress. Sample data.">
+  <meta name="theme-color" content="#F6F6FF">
+  <link rel="icon" href="../mark/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../mark/apple-touch-icon.png">
+  <script>try{const h=document.documentElement;if(!h.dataset.palette&&!new URLSearchParams(location.search).get('palette')&&localStorage.getItem('nw-theme')==='dark'){h.dataset.theme='dark';}}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../seven.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../themes.css">
+  <script src="../theme-switch.js"></script>
+  <script>
+    /* Mark files follow their ground: an img with data-mark="lockup" (or wordmark, symbol, symbol-dots) shows
+       mark/<name>-night.svg on a dark ground (a dark theme or a dark .ln-invert panel) and mark/<name>.svg on a light one. */
+    (() => {
+      const pick = () => document.querySelectorAll('img[data-mark]').forEach((img) => {
+        const dark = getComputedStyle(img.parentElement).colorScheme.includes('dark');
+        const src = '../mark/' + img.dataset.mark + (dark ? '-night' : '') + '.svg';
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      });
+      document.addEventListener('DOMContentLoaded', pick);
+      new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] });
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink-body); font: 400 15px/1.55 var(--font-text); -webkit-font-smoothing: antialiased; }
+    .cap { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .num { font-variant-numeric: tabular-nums; }
+    button { font: inherit; }
+    /* page-local roles, all read from the theme (declared again on panels and palette sections so they recompute there) */
+    :root, [data-palette], [data-theme], .ln-invert { --bar: color-mix(in oklab, var(--bg) 86%, transparent); --series: var(--brand); --mark-muted: color-mix(in oklab, var(--ink-faint) 42%, transparent); --shine: color-mix(in oklab, var(--hairline-top) 70%, transparent); }
+    /* the light and dark switch is the no-theme fallback only */
+    :root[data-palette] :is(.theme-btn, [data-act="theme"]) { display: none !important; }
+
+    /* ------------------------------------------------ shell */
+    .shell { --side-w: 248px; display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100svh; }
+    .shell.is-compact { --side-w: 76px; }
+    .main-col { min-width: 0; }
+
+    /* ------------------------------------------------ sidebar */
+    .side { position: sticky; top: 0; z-index: 20; height: 100svh; display: flex; flex-direction: column; gap: 24px; padding: 16px; border-right: 1px solid var(--line); overflow: hidden auto; scrollbar-width: none; }
+    .side-brand { display: flex; align-items: center; min-height: 52px; padding: 0 12px; }
+    .side-brand img { height: 26px; width: auto; }
+    .side-brand .dots { height: 26px; }
+    .side-brand .dots, .is-compact .side-brand .full { display: none !important; }
+    .is-compact .side-brand .dots { display: block !important; }
+    .ws { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--lift-1); }
+    .ws-badge { flex: none; width: 36px; height: 36px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--pill); color: var(--on-pill); font: 600 17px/1 var(--font-display); }
+    .ws-text b { display: block; font: 600 14px/1.25 var(--font-text); color: var(--ink); }
+    .ws-text small { display: block; font: 500 12px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--ink-faint); }
+    .side-nav { display: grid; gap: 24px; }
+    .side-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .side-label { padding: 0 12px 8px; }
+    .side-link { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-soft); font: 500 15px/1 var(--font-text); text-decoration: none; cursor: pointer; transition: background-color var(--t-ui) var(--ease-ui), color var(--t-ui) var(--ease-ui); }
+    .side-link:hover { background: var(--bg-2); color: var(--ink); }
+    .side-link[aria-current="page"] { background: var(--pill); color: var(--on-pill); }
+    .side-link[aria-current="page"] .ln-i { color: var(--solid-icon); }
+    .side-link .count { margin-left: auto; padding: 4px 8px; border-radius: var(--r-pill); background: var(--bg-2); font: 500 12px/1 var(--font-mono); color: var(--ink-soft); }
+    .side-link[aria-current="page"] .count { background: color-mix(in oklab, var(--on-pill) 14%, transparent); color: inherit; }
+    .side-foot { margin-top: auto; display: grid; gap: 12px; }
+    .next { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-lg); background: var(--bg-2); }
+    .next b { font: 600 15px/1.3 var(--font-text); color: var(--ink); }
+    .next span { font-size: 13px; color: var(--ink-soft); }
+    .collapse .ln-i { transition: rotate var(--t-panel) var(--ease-out); }
+    .is-compact .collapse .ln-i { rotate: 180deg; }
+    .is-compact .side { padding-inline: 12px; overflow: visible; }
+    .is-compact .side-brand { justify-content: center; padding: 0; }
+    .is-compact .ws { justify-content: center; padding: 6px; }
+    .is-compact .side-link { justify-content: center; padding: 0; }
+    .is-compact :is(.lbl, .count, .ws-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .is-compact :is(.side-label, .next) { display: none; }
+    .is-compact .side-link::after { content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; translate: -4px -50%; padding: 8px 12px; border-radius: var(--r-sm); background: var(--solid); color: var(--on-solid); font: 500 13px/1 var(--font-text); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--t-ui), translate var(--t-ui) var(--ease-ui); }
+    .is-compact .side-link:focus-visible::after { opacity: 1; translate: 0 -50%; }
+    @media (hover: hover) and (pointer: fine) { .is-compact .side-link:hover::after { opacity: 1; translate: 0 -50%; } }
+
+    /* ------------------------------------------------ top bar */
+    .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 32px; background: var(--bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .top-logo { display: none; align-items: center; min-height: 44px; }
+    .top-logo img { height: 22px; width: auto; }
+    .top .ln-search { flex: 0 1 440px; min-height: 44px; padding-right: 8px; }
+    .top .ln-search input { height: 42px; font-size: 15px; }
+    .top .ln-search kbd { white-space: nowrap; }
+    /* keyboard focus on the search: the studio ring around the whole pill, in both themes */
+    .top .ln-search:has(input:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--focus), var(--ring); }
+    .top .ln-search input:focus-visible { outline: 2px solid transparent; } /* invisible normally, drawn in forced-colours mode */
+    .top-end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .icon-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer; transition: background-color var(--t-ui) var(--ease-ui), color var(--t-ui); }
+    .icon-btn:hover, .icon-btn[aria-expanded="true"] { background: var(--bg-2); color: var(--ink); }
+    .icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 50%; }
+    .search-btn, .search-x { display: none; }
+    .bell-dot { position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--series); box-shadow: 0 0 0 2px var(--bg); } /* unread is state, so it takes the theme's action colour (the series) */
+    .avatar { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+    .avatar span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in oklab, var(--brand) 22%, var(--surface)); color: var(--ink); font: 600 14px/1 var(--font-display); letter-spacing: -.01em; transition: box-shadow var(--t-ui); }
+    .avatar:hover span, .avatar[aria-expanded="true"] span { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--line-strong); }
+    .theme-btn .moon, [data-theme="dark"] .theme-btn .sun { display: block; }
+    .theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
+
+    /* popovers and menus */
+    .has-pop { position: relative; }
+    .pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; min-width: 248px; padding: 8px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-3); opacity: 1; transform: none;
+      transition: opacity 180ms var(--ease-ui), transform 260ms var(--ease-out), display 260ms allow-discrete; transform-origin: top right; }
+    .pop[hidden] { display: none; opacity: 0; transform: translateY(-6px) scale(.98); }
+    @starting-style { .pop:not([hidden]) { opacity: 0; transform: translateY(-6px) scale(.98); } }
+    .pop.is-left { right: auto; left: 0; transform-origin: top left; }
+    .pop-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px 12px; }
+    .pop-head b { font: 600 16px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+    .menu-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--ink-body); font: 500 14px/1.2 var(--font-text); text-align: left; text-decoration: none; cursor: pointer; }
+    .menu-item:hover, .menu-item:focus { background: var(--bg-2); color: var(--ink); outline: none; }
+    .menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+    .menu-item .tick { margin-left: auto; opacity: 0; color: var(--brand-text); }
+    .menu-item[aria-checked="true"] { color: var(--ink); font-weight: 600; }
+    .menu-item[aria-checked="true"] .tick { opacity: 1; }
+    .menu-sep { height: 1px; margin: 8px 4px; background: var(--line); }
+    .notes { list-style: none; margin: 0; padding: 0; display: grid; width: min(340px, calc(100vw - 32px)); }
+    .notes li { display: grid; gap: 4px; padding: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-body); }
+    .notes time { font: 500 12px/1.3 var(--font-mono); color: var(--ink-faint); }
+
+    /* ------------------------------------------------ content */
+    .content { container-type: inline-size; width: min(100% - 64px, 1240px); margin: 0 auto; padding: 24px 0 64px; display: grid; gap: var(--gutter); }
+    .preview { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 4px 8px 4px 20px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line); justify-self: start; }
+    .preview .ln-switch { min-height: 44px; font-size: 14px; }
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 16px; }
+    .page-head h1 { margin: 12px 0 0; font: 600 clamp(36px, 4.6vw, 64px)/.96 var(--font-display); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+    .page-head > div:first-child { flex: 1 1 520px; }
+    .page-head .lede { margin: 16px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .range-btn .ln-i:last-child { transition: rotate var(--t-ui) var(--ease-ui); }
+    .range-btn[aria-expanded="true"] .ln-i:last-child { rotate: 180deg; }
+
+    /* ------------------------------------------------ key numbers */
+    .kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+    .kpi { container: kpi / inline-size; display: grid; gap: 16px; align-content: space-between; min-height: 164px; padding: 20px 24px 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--lift-1); }
+    .kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .kpi-val { margin: 0; font: 600 clamp(32px, 2.8vw, 40px)/1 var(--font-display); letter-spacing: -.035em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .kpi-val small { font: 500 16px/1 var(--font-text); letter-spacing: 0; color: var(--ink-faint); margin-left: 2px; }
+    .spark { flex: 0 1 112px; min-width: 64px; }
+    .spark svg { width: 100%; height: auto; overflow: visible; }
+    /* the four cards share one width, so they share one layout: delta above "vs previous", side by side once every range fits on one line */
+    .delta-line { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--ink-faint); }
+    @container kpi (min-width: 260px) { .delta-line { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 8px; white-space: nowrap; } }
+    .delta { display: inline-flex; align-items: center; gap: 4px; font: 500 13px/1 var(--font-mono); color: var(--ok); }
+    .delta.is-bad { color: var(--bad); }
+    .delta.is-down .ln-i { rotate: 90deg; }
+    .s-muted { fill: none; stroke: var(--mark-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .s-now { fill: none; stroke: var(--series); stroke-width: 2; stroke-linecap: round; }
+    .s-dot { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+    @container (max-width: 940px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (max-width: 520px) { .kpis { grid-template-columns: minmax(0, 1fr); } .kpi { min-height: 0; } }
+
+    /* ------------------------------------------------ board */
+    .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+    .col-main { grid-column: 1 / span 8; display: grid; gap: var(--gutter); min-width: 0; }
+    .col-rail { grid-column: 9 / -1; display: grid; gap: var(--gutter); min-width: 0; }
+    @container (max-width: 1000px) {
+      .col-main, .col-rail { grid-column: 1 / -1; }
+      .col-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    @container (max-width: 640px) { .col-rail { grid-template-columns: minmax(0, 1fr); } }
+    .card { position: relative; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--lift-1); }
+    .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .card-head h2 { margin: 8px 0 0; font: 600 24px/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+
+    /* chart */
+    .chart-card { padding: 24px 24px 16px; }
+    .chart-tools { display: flex; align-items: center; gap: 8px; }
+    .tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--bg-2); }
+    .tab { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-soft); font: 500 14px/1 var(--font-text); cursor: pointer; transition: background-color var(--t-ui) var(--ease-ui), color var(--t-ui), box-shadow var(--t-ui); }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--lift-1); }
+    [data-theme="dark"] .tab[aria-selected="true"] { background: var(--surface-2); }
+    .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-pill); }
+    .figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 16px; }
+    .figure b { font: 600 clamp(36px, 3.4vw, 48px)/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .figure span { font-size: 14px; color: var(--ink-soft); }
+    .plot { position: relative; height: 288px; margin-top: 16px; border-radius: var(--r-sm); touch-action: pan-y; cursor: crosshair; transition: opacity var(--t-ui); }
+    .plot.is-refetch { opacity: .45; }
+    .plot:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .ax { font: 400 12px/1 var(--font-mono); fill: var(--ink-faint); font-variant-numeric: tabular-nums; }
+    .g-l { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+    .g-base { stroke: var(--line-strong); }
+    .c-line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .c-wash-a { stop-color: var(--series); stop-opacity: .2; }
+    .c-wash-b { stop-color: var(--series); stop-opacity: .02; }
+    .c-end { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+    .xh { stroke: var(--ink-faint); stroke-width: 1; opacity: 0; shape-rendering: crispEdges; }
+    .hdot { fill: var(--series); stroke: var(--surface); stroke-width: 2; opacity: 0; }
+    .plot.is-hover .xh { opacity: .55; }
+    .plot.is-hover .hdot { opacity: 1; }
+    .tip { position: absolute; top: 0; left: 0; z-index: 2; display: grid; gap: 4px; min-width: 132px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--lift-3); pointer-events: none; opacity: 0; transition: opacity 120ms; }
+    [data-theme="dark"] .tip { background: var(--surface-2); }
+    .plot.is-hover .tip { opacity: 1; }
+    .tip b { display: flex; align-items: center; gap: 8px; font: 600 17px/1.1 var(--font-text); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tip b::before { content: ""; width: 12px; height: 2px; border-radius: 2px; background: var(--series); }
+    .tip span { font: 500 12px/1.3 var(--font-mono); color: var(--ink-faint); }
+    .plot-wait { position: absolute; inset: 0; display: none; place-items: center; }
+    .as-table { margin-top: 8px; border-top: 1px solid var(--line); }
+    .as-table summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font: 500 14px/1 var(--font-text); color: var(--brand-text); list-style: none; }
+    .as-table summary::-webkit-details-marker { display: none; }
+    .as-table summary .ln-i { transition: rotate var(--t-ui) var(--ease-ui); }
+    .as-table[open] summary .ln-i { rotate: 180deg; }
+    .tv { max-height: 260px; overflow: auto; margin-bottom: 8px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); }
+    .tv table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tv th, .tv td { padding: 8px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .tv th { position: sticky; top: 0; background: var(--surface); font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+    .tv td:last-child, .tv th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* projects table */
+    .tcard { padding-top: 24px; container-type: inline-size; overflow: hidden; }
+    .tcard .card-head { padding: 0 24px 16px; }
+    .pt { width: 100%; border-collapse: collapse; }
+    .pt th { height: 48px; padding: 0 12px; text-align: left; font-weight: 500; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .pt :is(th, td):first-child { padding-left: 24px; }
+    .pt :is(th, td):last-child { padding-right: 24px; }
+    .sort { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -6px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); cursor: pointer; transition: color var(--t-ui); }
+    .sort:hover, th[aria-sort] .sort { color: var(--ink); }
+    .sort .ln-i { opacity: 0; transition: opacity var(--t-ui), rotate var(--t-panel) var(--ease-out); }
+    .sort:hover .ln-i { opacity: .45; }
+    th[aria-sort] .sort .ln-i { opacity: 1; }
+    th[aria-sort="ascending"] .sort .ln-i { rotate: 180deg; }
+    .pt td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .pt tbody tr { transition: background-color var(--t-ui) var(--ease-ui); }
+    .pt tbody tr:hover { background: var(--surface-2); }
+    .pt tbody tr:last-child td { border-bottom: 0; }
+    .proj { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .av { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-2); color: var(--ink); font: 600 12px/1 var(--font-text); }
+    .proj b { display: block; font: 600 15px/1.3 var(--font-text); color: var(--ink); }
+    .proj small { display: block; font: 500 12px/1.3 var(--font-mono); color: var(--ink-faint); }
+    .due { font: 500 13px/1 var(--font-mono); color: var(--ink-soft); white-space: nowrap; }
+    .meter { display: flex; align-items: center; gap: 12px; min-width: 120px; }
+    .meter i { flex: 1; height: 6px; border-radius: 6px; background: var(--bg-2); overflow: hidden; }
+    .meter i b { display: block; height: 100%; border-radius: 6px; background: var(--series); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+    .meter span { width: 40px; text-align: right; font: 500 13px/1 var(--font-mono); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .ln-badge { white-space: nowrap; }
+    .ln-badge.is-warn { color: var(--warn); background: var(--warn-soft); }
+    .ln-badge.is-quiet { color: var(--ink-soft); background: var(--bg-2); }
+    .empty { display: grid; justify-items: center; gap: 12px; padding: 40px 24px 56px; text-align: center; }
+    .empty[hidden] { display: none; }
+    .empty .sv-count { width: 84px; }
+    .empty h3 { margin: 12px 0 0; font: 600 26px/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
+    .empty p { margin: 0 0 8px; max-width: 40ch; color: var(--ink-soft); }
+    @container (max-width: 600px) {
+      .pt, .pt tbody, .pt thead { display: block; }
+      .pt thead { padding: 0 16px 8px; }
+      .pt thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .pt thead tr::before { content: "Sort by"; margin-right: 4px; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+      .pt th { display: block; height: auto; padding: 0 !important; border: 0; }
+      .pt .sort { margin: 0; padding: 0 14px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); }
+      .pt th[aria-sort] .sort { background: var(--pill); color: var(--on-pill); box-shadow: none; }
+      .pt tbody { display: grid; gap: 12px; padding: 8px 16px 16px; }
+      .pt tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); }
+      .pt td { display: block; padding: 0 !important; border: 0 !important; }
+      .pt td.c-proj { grid-column: 1 / -1; }
+      .pt td.c-status::before, .pt td.c-due::before, .pt td.c-prog::before { content: attr(data-label); display: block; margin-bottom: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+      .pt td.c-status { grid-row: 2; grid-column: 1; }
+      .pt td.c-due { grid-row: 2; grid-column: 2; text-align: right; }
+      .pt td.c-prog { grid-column: 1 / -1; }
+    }
+
+    /* progress: a contrasting panel inside the page (.ln-invert, so it follows the theme) */
+    .journey { display: grid; gap: 24px; padding: 28px; border-radius: var(--r-xl); }
+    [data-theme="dark"] .journey { box-shadow: inset 0 0 0 1px var(--line); }
+    .journey .card-head h2 { color: var(--ink); }
+    .journey .sv-count { width: 72px; }
+    .journey .lead { margin: 0; color: var(--ink-body); font-size: 15px; }
+    .journey .sv-steps { grid-auto-flow: row; gap: 0; }
+    .journey .sv-steps > li { display: flex; justify-content: space-between; gap: 12px; padding: 0 0 20px 32px; font-size: 14px; }
+    .journey .sv-steps > li:last-child { padding-bottom: 0; }
+    .journey .sv-steps > li::before { top: 3px; }
+    .journey .sv-steps > li::after { display: block; top: calc(var(--pearl-size) + 9px); bottom: 2px; left: calc(var(--pearl-size) / 2 - .5px); right: auto; width: 1px; height: auto; }
+    .journey .sv-steps > li:last-child::after { display: none; }
+    .journey .sv-steps time { font: 500 12px/1.4 var(--font-mono); color: var(--ink-faint); white-space: nowrap; }
+    .journey .sv-steps > li.is-current time { color: var(--brand-text); }
+    .journey .ln-btn { justify-self: start; }
+
+    /* activity: a path of pearls */
+    .feed-card { padding: 24px; }
+    .feed { list-style: none; margin: 16px 0 0; padding: 0; display: grid; }
+    .feed li { position: relative; padding: 0 0 20px 28px; }
+    .feed li:last-child { padding-bottom: 0; }
+    .feed li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--sv-ink); }
+    .feed li:first-child::before { background: var(--series); box-shadow: 0 0 0 4px color-mix(in oklab, var(--series) 18%, transparent); }
+    .feed li::after { content: ""; position: absolute; left: 6.5px; top: 22px; bottom: 4px; width: 1px; background: var(--line); }
+    .feed li:last-child::after { display: none; }
+    .feed p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-body); }
+    .feed p b { font-weight: 600; color: var(--ink); }
+    .feed time { display: block; margin-top: 4px; font: 500 12px/1.3 var(--font-mono); color: var(--ink-faint); }
+    .link-quiet { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; text-decoration: none; }
+
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .foot p { margin: 0; font-size: 13px; color: var(--ink-faint); }
+    .foot a { font-size: 13px; }
+
+    /* ------------------------------------------------ dialog */
+    .dlg { width: min(100% - 32px, 520px); max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: var(--r-xl); background: var(--surface); color: var(--ink-body); box-shadow: var(--lift-3); }
+    .dlg::backdrop { background: rgb(var(--shade) / .45); }
+    .dlg[open] { animation: dlg-in var(--t-panel) var(--ease-out); }
+    .dlg[open]::backdrop { animation: fade-in var(--t-panel) var(--ease-out); }
+    @keyframes dlg-in { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.98); } }
+    @keyframes fade-in { from { opacity: 0; } }
+    .dlg form { display: grid; gap: 20px; padding: 32px; }
+    .dlg h2 { margin: 8px 0 0; font: 600 32px/1 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+    .dlg .sub { margin: 8px 0 0; color: var(--ink-soft); }
+    .dlg-x { position: absolute; top: 16px; right: 16px; }
+    .dlg textarea.ln-input { min-height: 104px; padding: 12px 16px; line-height: 1.5; resize: vertical; }
+    .dlg select.ln-input { appearance: none; padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; }
+    .dlg .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding-top: 4px; }
+    @media (max-width: 560px) {
+      .dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+      .dlg form { padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
+      .dlg .row2 { grid-template-columns: minmax(0, 1fr); }
+      .dlg-actions .ln-btn { flex: 1; }
+    }
+
+    /* ------------------------------------------------ toasts */
+    .toasts { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+    .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: min(92vw, 440px); padding: 4px 4px 4px 16px; border-radius: var(--r-pill); background: var(--pill); color: var(--on-pill); font-size: 14px; line-height: 1.35; box-shadow: 0 24px 50px -20px rgb(var(--shade) / .7); animation: toast-in var(--spring-pop-ms) var(--spring-pop) both; }
+    .toast > .ln-i { color: var(--solid-icon); }
+    .toast span { padding: 8px 0; }
+    .toast button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .8; }
+    .toast button:hover { opacity: 1; background: color-mix(in oklab, var(--on-pill) 12%, transparent); }
+    .toast.is-out { animation: toast-out 220ms var(--ease-ui) forwards; }
+    @keyframes toast-in { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.96); } }
+    @keyframes toast-out { to { opacity: 0; transform: translate3d(0, 8px, 0) scale(.98); } }
+
+    /* ------------------------------------------------ skeleton (loading state) */
+    .is-loading [data-skel] { position: relative; overflow: hidden; border-radius: var(--r-sm); color: transparent !important; }
+    .is-loading [data-skel] > * { visibility: hidden; }
+    .is-loading [data-skel]::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: var(--bg-2); }
+    .is-loading [data-skel]::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, transparent, var(--shine), transparent); transform: translateX(-100%); animation: skel 1.5s var(--ease-inout) infinite; }
+    .is-loading .plot[data-skel] > .plot-wait { visibility: visible; display: grid; z-index: 3; }
+    .is-loading .plot { cursor: progress; }
+    @keyframes skel { to { transform: translateX(100%); } }
+
+    /* ------------------------------------------------ bottom bar (phones) */
+    .tabbar { display: none; }
+
+    @media (max-width: 720px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .side { display: none; }
+      .top { padding: 0 12px 0 16px; gap: 4px; }
+      .top-logo { display: inline-flex; }
+      .top .ln-search { display: none; }
+      .search-btn { display: grid; }
+      .top.is-searching .ln-search { display: flex; position: absolute; inset: 12px 64px 12px 16px; max-width: none; background: var(--surface); }
+      .top.is-searching .search-x { display: grid; position: absolute; right: 12px; top: 12px; }
+      .top.is-searching :is(.top-logo, .top-end) { visibility: hidden; }
+      .top .ln-search kbd { display: none; }
+      .theme-btn { display: none; }
+      .content { width: min(100% - 32px, 1240px); padding-bottom: 112px; gap: 16px; }
+      .preview { border-radius: var(--r-lg); padding: 8px 16px; gap: 0 16px; }
+      .preview .cap { width: 100%; padding-top: 4px; }
+      .page-head { padding-top: 8px; }
+      .head-actions { width: 100%; }
+      .head-actions .share { display: none; }
+      .head-actions > *, .head-actions .range-btn { flex: 1 1 auto; }
+      .head-actions .range-btn { width: 100%; }
+      .chart-card, .feed-card { padding: 20px 16px 12px; }
+      .tcard .card-head { padding: 0 16px 12px; }
+      .journey { padding: 24px 20px; }
+      .plot { height: 240px; }
+      .tabs { width: 100%; }
+      .tab { flex: 1 1 auto; min-height: 40px; padding: 0 6px; white-space: nowrap; }
+      .chart-tools { width: 100%; }
+      .chart-card .refresh { position: absolute; top: 12px; right: 8px; }
+      .toasts { left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); justify-items: stretch; }
+      .toast { max-width: none; }
+      .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--line); }
+      .tabbar a { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 56px; border-radius: var(--r-md); color: var(--ink-faint); font: 500 12px/1 var(--font-text); text-decoration: none; }
+      .tabbar .pill { display: grid; place-items: center; width: 48px; height: 28px; border-radius: var(--r-pill); transition: background-color var(--t-ui); }
+      .tabbar a[aria-current="page"] { color: var(--ink); }
+      .tabbar a[aria-current="page"] .pill { background: var(--pill); color: var(--on-pill); }
+    }
+    @media (max-width: 360px) { .tab { font-size: 13px; padding: 0 4px; } .tabbar a { font-size: 12px; letter-spacing: -.01em; } .top-logo img { height: 20px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .toast, .dlg[open], .dlg[open]::backdrop { animation: none !important; transition: none !important; }
+      .is-loading [data-skel]::after { animation: none; display: none; }
+    }
+  </style>
+  <script src="../brand.js" defer></script>
+  <script src="../seven.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<a class="ln-skip" href="#main">Skip to content</a>
+
+<div class="shell" id="shell">
+  <aside class="side" id="side" aria-label="Sidebar">
+    <a class="side-brand" href="dashboard.html" aria-label="Rishi, overview">
+      <img class="full" data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="112" height="26">
+      <img class="dots" data-mark="symbol-dots" src="../mark/symbol-dots.svg" alt="Rishi" width="44" height="26">
+    </a>
+    <div class="ws">
+      <span class="ws-badge" aria-hidden="true">N</span>
+      <span class="ws-text"><b>Kadam</b><small>Sample workspace</small></span>
+    </div>
+    <nav class="side-nav" aria-label="Main">
+      <ul>
+        <li><a class="side-link" href="#main" aria-current="page" data-tip="Overview"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg><span class="lbl">Overview</span></a></li>
+        <li><a class="side-link" href="#projects" data-tip="Projects"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-folder"/></svg><span class="lbl">Projects</span><span class="count" id="nav-count">6</span></a></li>
+        <li><a class="side-link" href="#progress" data-tip="Reviews"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-eye"/></svg><span class="lbl">Reviews</span><span class="count">2</span></a></li>
+        <li><a class="side-link" href="#" data-sample="Messages" data-tip="Messages"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg><span class="lbl">Messages</span></a></li>
+        <li><a class="side-link" href="#" data-sample="Files" data-tip="Files"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-file"/></svg><span class="lbl">Files</span></a></li>
+        <li><a class="side-link" href="#" data-sample="Invoices" data-tip="Invoices"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-card"/></svg><span class="lbl">Invoices</span></a></li>
+      </ul>
+      <div>
+        <p class="cap side-label">Workspace</p>
+        <ul>
+          <li><a class="side-link" href="#" data-sample="Settings" data-tip="Settings"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a></li>
+          <li><a class="side-link" href="#" data-sample="Help" data-tip="Help"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-help"/></svg><span class="lbl">Help</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <div class="next">
+        <p class="cap">Next review · sample</p>
+        <b>Homepage, build 4</b>
+        <span>Thursday 18 December, 10:00</span>
+      </div>
+      <button class="side-link collapse" type="button" id="collapse" aria-controls="side" aria-expanded="true" data-tip="Expand sidebar">
+        <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-arrow-left"/></svg><span class="lbl">Collapse sidebar</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="top" id="top" style="view-transition-name:sv-bar">
+      <a class="top-logo" href="dashboard.html" aria-label="Rishi, overview">
+        <img data-mark="lockup" src="../mark/lockup.svg" alt="Rishi" width="95" height="22">
+      </a>
+      <label class="ln-search">
+        <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
+        <kbd id="kbd">Ctrl K</kbd>
+      </label>
+      <button class="icon-btn search-x" type="button" id="search-x" aria-label="Close search"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+      <div class="top-end">
+        <button class="icon-btn search-btn" type="button" id="search-btn" aria-label="Search projects"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-search"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" id="theme" aria-pressed="false" aria-label="Dark theme">
+          <svg class="ln-i moon" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg>
+          <svg class="ln-i sun" aria-hidden="true"><use href="../icons.svg#i-sun"/></svg>
+        </button>
+        <div class="has-pop">
+          <button class="icon-btn" type="button" id="bell" aria-expanded="false" aria-controls="notes" aria-label="Notifications, 3 unread">
+            <svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-bell"/></svg><span class="bell-dot" aria-hidden="true"></span>
+          </button>
+          <div class="pop" id="notes" role="region" aria-label="Notifications" hidden>
+            <div class="pop-head"><b>Notifications</b><span class="cap">Sample</span></div>
+            <ul class="notes">
+              <li>Rishi shared build 4 of the homepage.<time>2 hours ago</time></li>
+              <li>The pricing page needs your copy by Friday.<time>Yesterday</time></li>
+              <li>Your review is booked for Thursday at 10:00.<time>Monday</time></li>
+            </ul>
+          </div>
+        </div>
+        <div class="has-pop">
+          <button class="avatar" type="button" id="me" aria-haspopup="menu" aria-expanded="false" aria-controls="me-menu" aria-label="Account: Anaya Kulkarni (sample)"><span aria-hidden="true">AK</span></button>
+          <div class="pop" id="me-menu" role="menu" aria-label="Account" hidden>
+            <div class="pop-head"><b>Anaya Kulkarni</b><span class="cap">Sample</span></div>
+            <button class="menu-item" role="menuitem" tabindex="-1" data-say="Profile is a sample screen in this template."><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-user"/></svg>Your profile</button>
+            <button class="menu-item" role="menuitem" tabindex="-1" data-say="Workspace settings is a sample screen in this template."><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-settings"/></svg>Workspace settings</button>
+            <button class="menu-item" role="menuitem" tabindex="-1" data-act="theme"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-moon"/></svg><span data-theme-label>Dark theme</span></button>
+            <div class="menu-sep" role="separator"></div>
+            <button class="menu-item" role="menuitem" tabindex="-1" data-say="Signing out is turned off in this sample."><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-logout"/></svg>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <div class="preview" role="group" aria-label="Template preview">
+        <p class="cap">Template · sample data</p>
+        <label class="ln-switch"><input type="checkbox" id="sw-loading"><i></i>Loading state</label>
+        <label class="ln-switch"><input type="checkbox" id="sw-empty"><i></i>Empty projects</label>
+      </div>
+
+      <header class="page-head">
+        <div>
+          <p class="cap">Overview · Kadam · sample</p>
+          <h1 id="hello" data-reveal="words">Good morning, Anaya.</h1>
+          <p class="lede">Two drafts are waiting for your review. The website is on step 4 of 7 and on track for January. (sample)</p>
+        </div>
+        <div class="head-actions">
+          <div class="has-pop">
+            <button class="ln-btn is-ghost range-btn" type="button" id="range-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="range-menu">
+              <svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-calendar"/></svg><span id="range-label">Last 30 days</span><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg>
+            </button>
+            <div class="pop is-left" id="range-menu" role="menu" aria-label="Date range" hidden>
+              <button class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-range="7d">Last 7 days<svg class="ln-i is-sm tick" aria-hidden="true"><use href="../icons.svg#i-check"/></svg></button>
+              <button class="menu-item" role="menuitemradio" aria-checked="true" tabindex="-1" data-range="30d">Last 30 days<svg class="ln-i is-sm tick" aria-hidden="true"><use href="../icons.svg#i-check"/></svg></button>
+              <button class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-range="90d">Last 90 days<svg class="ln-i is-sm tick" aria-hidden="true"><use href="../icons.svg#i-check"/></svg></button>
+              <button class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-range="12m">Last 12 months<svg class="ln-i is-sm tick" aria-hidden="true"><use href="../icons.svg#i-check"/></svg></button>
+            </div>
+          </div>
+          <button class="ln-btn is-ghost share" type="button" id="share"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-share"/></svg>Share report</button>
+          <button class="ln-btn" type="button" data-dialog-open><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg>New request</button>
+        </div>
+      </header>
+
+      <div class="dash" id="dash">
+        <section aria-labelledby="kpi-title">
+          <h2 class="ln-sr" id="kpi-title">Key numbers, <span class="range-text">last 30 days</span> (sample)</h2>
+          <ul class="kpis">
+            <li class="kpi" data-reveal="rise">
+              <p class="cap">Visitors</p>
+              <div class="kpi-row"><p class="kpi-val" data-skel data-k="visitors">49,193</p><span class="spark" data-skel data-spark="visitors" aria-hidden="true"><svg viewBox="0 0 112 40" width="112" height="40" aria-hidden="true" focusable="false"><path class="s-muted" d="M5 16.7L14.3 27L23.5 34.5L32.8 17.1L42.1 26.2L51.4 25.3L60.6 15.1L69.9 26.8L79.2 10.6L88.5 8.2L97.7 35"></path><path class="s-now" d="M97.7 35L107 5"></path><circle class="s-dot" cx="107" cy="5" r="4"></circle></svg></span></div>
+              <p class="delta-line" data-skel><span class="delta" data-d="visitors"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg><span>+12.7%</span></span><span>vs <span class="prev-text">previous 30 days</span></span></p>
+            </li>
+            <li class="kpi" data-reveal="rise" style="--r:3">
+              <p class="cap">Sign-ups</p>
+              <div class="kpi-row"><p class="kpi-val" data-skel data-k="signups">1,310</p><span class="spark" data-skel data-spark="signups" aria-hidden="true"><svg viewBox="0 0 112 40" width="112" height="40" aria-hidden="true" focusable="false"><path class="s-muted" d="M5 25L14.3 35L23.5 34L32.8 25L42.1 28L51.4 28L60.6 20.5L69.9 27L79.2 13L88.5 10L97.7 29.5"></path><path class="s-now" d="M97.7 29.5L107 5"></path><circle class="s-dot" cx="107" cy="5" r="4"></circle></svg></span></div>
+              <p class="delta-line" data-skel><span class="delta" data-d="signups"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg><span>+24.3%</span></span><span>vs <span class="prev-text">previous 30 days</span></span></p>
+            </li>
+            <li class="kpi" data-reveal="rise" style="--r:6">
+              <p class="cap">Conversion</p>
+              <div class="kpi-row"><p class="kpi-val" data-skel data-k="conversion">2.66<small>%</small></p><span class="spark" data-skel data-spark="conversion" aria-hidden="true"><svg viewBox="0 0 112 40" width="112" height="40" aria-hidden="true" focusable="false"><path class="s-muted" d="M5 29.1L14.3 35L23.5 22.3L32.8 28.4L42.1 20.7L51.4 22.4L60.6 21.7L69.9 17.6L79.2 12.3L88.5 10.2L97.7 10.2"></path><path class="s-now" d="M97.7 10.2L107 5"></path><circle class="s-dot" cx="107" cy="5" r="4"></circle></svg></span></div>
+              <p class="delta-line" data-skel><span class="delta" data-d="conversion"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg><span>+0.25 pts</span></span><span>vs <span class="prev-text">previous 30 days</span></span></p>
+            </li>
+            <li class="kpi" data-reveal="rise" style="--r:9">
+              <p class="cap">Page load</p>
+              <div class="kpi-row"><p class="kpi-val" data-skel data-k="load">1.25<small>s</small></p><span class="spark" data-skel data-spark="load" aria-hidden="true"><svg viewBox="0 0 112 40" width="112" height="40" aria-hidden="true" focusable="false"><path class="s-muted" d="M5 10.6L14.3 5.8L23.5 5L32.8 7.2L42.1 10.6L51.4 12.5L60.6 14L69.9 16.2L79.2 17.4L88.5 20L97.7 24.1"></path><path class="s-now" d="M97.7 24.1L107 35"></path><circle class="s-dot" cx="107" cy="35" r="4"></circle></svg></span></div>
+              <p class="delta-line" data-skel><span class="delta is-down" data-d="load"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-up-right"/></svg><span>-9.2%</span></span><span>vs <span class="prev-text">previous 30 days</span></span></p>
+            </li>
+          </ul>
+        </section>
+
+        <div class="board" style="margin-top:var(--gutter)">
+          <div class="col-main">
+            <section class="card chart-card" aria-labelledby="chart-title" data-reveal="fade">
+              <div class="card-head">
+                <div>
+                  <p class="cap">Website · sample data</p>
+                  <h2 id="chart-title">Traffic</h2>
+                </div>
+                <div class="chart-tools">
+                  <div class="tabs" role="tablist" aria-label="Metric">
+                    <button class="tab" role="tab" id="tab-visitors" aria-selected="true" aria-controls="chart-panel" data-metric="visitors">Visitors</button>
+                    <button class="tab" role="tab" id="tab-signups" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-metric="signups">Sign-ups</button>
+                    <button class="tab" role="tab" id="tab-conversion" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-metric="conversion">Conversion</button>
+                  </div>
+                  <button class="icon-btn refresh" type="button" id="refresh" aria-label="Refresh the numbers"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-refresh"/></svg></button>
+                </div>
+              </div>
+              <div id="chart-panel" role="tabpanel" aria-labelledby="tab-visitors">
+                <div class="figure" data-skel><b id="fig-val">49,193</b><span id="fig-note">visitors in the <span class="range-text">last 30 days</span></span></div>
+                <div class="plot" id="plot" tabindex="0" role="group" data-skel aria-roledescription="chart" aria-label="Visitors per day, last 30 days. Use the left and right arrow keys to read each point." aria-describedby="plot-live">
+                  <div class="plot-svg" id="plot-svg"><svg viewBox="0 0 696 288" width="696" height="288" aria-hidden="true" focusable="false"><defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c-wash-a"></stop><stop offset="1" class="c-wash-b"></stop></linearGradient></defs><line class="g-l g-base" x1="52" x2="682" y1="254.5" y2="254.5"></line><text class="ax" x="40" y="258.5" text-anchor="end">0</text><line class="g-l" x1="52" x2="682" y1="194.5" y2="194.5"></line><text class="ax" x="40" y="198.5" text-anchor="end">500</text><line class="g-l" x1="52" x2="682" y1="134.5" y2="134.5"></line><text class="ax" x="40" y="138.5" text-anchor="end">1,000</text><line class="g-l" x1="52" x2="682" y1="74.5" y2="74.5"></line><text class="ax" x="40" y="78.5" text-anchor="end">1,500</text><line class="g-l" x1="52" x2="682" y1="14.5" y2="14.5"></line><text class="ax" x="40" y="18.5" text-anchor="end">2,000</text><text class="ax" x="52.0" y="278" text-anchor="start">10 Nov</text><text class="ax" x="182.3" y="278" text-anchor="middle">16 Nov</text><text class="ax" x="312.7" y="278" text-anchor="middle">22 Nov</text><text class="ax" x="421.3" y="278" text-anchor="middle">27 Nov</text><text class="ax" x="551.7" y="278" text-anchor="middle">3 Dec</text><text class="ax" x="682.0" y="278" text-anchor="end">9 Dec</text><path d="M52.0,53.6C59.2,53.6 66.5,53.6 73.7,53.6C81.0,53.6 88.2,52.8 95.4,52.8C102.7,52.8 109.9,53.2 117.2,54.0C124.4,54.8 131.7,83.8 138.9,86.6C146.1,89.4 153.4,90.8 160.6,90.8C167.9,90.8 175.1,56.6 182.3,53.8C189.6,51.0 196.8,49.6 204.1,49.6C211.3,49.6 218.6,55.5 225.8,55.9C233.0,56.3 240.3,56.5 247.5,56.5C254.8,56.5 262.0,49.6 269.2,49.6C276.5,49.6 283.7,77.6 291.0,77.6C298.2,77.6 305.4,76.9 312.7,75.4C319.9,74.0 327.2,53.8 334.4,53.8C341.7,53.8 348.9,58.5 356.1,58.5C363.4,58.5 370.6,57.9 377.9,56.6C385.1,55.3 392.3,48.8 399.6,47.2C406.8,45.7 414.1,45.0 421.3,45.0C428.6,45.0 435.8,61.9 443.0,67.8C450.3,73.6 457.5,80.1 464.8,80.1C472.0,80.1 479.2,63.4 486.5,56.4C493.7,49.3 501.0,38.0 508.2,38.0C515.4,38.0 522.7,39.6 529.9,41.6C537.2,43.6 544.4,49.8 551.7,49.8C558.9,49.8 566.1,42.7 573.4,42.7C580.6,42.7 587.9,74.2 595.1,74.2C602.3,74.2 609.6,73.3 616.8,71.5C624.1,69.6 631.3,34.2 638.6,34.2C645.8,34.2 653.0,47.4 660.3,47.4C667.5,47.4 674.8,44.0 682.0,42.3L682.0,254.0L52.0,254.0Z" fill="url(#wash)"></path><path class="c-line" d="M52.0,53.6C59.2,53.6 66.5,53.6 73.7,53.6C81.0,53.6 88.2,52.8 95.4,52.8C102.7,52.8 109.9,53.2 117.2,54.0C124.4,54.8 131.7,83.8 138.9,86.6C146.1,89.4 153.4,90.8 160.6,90.8C167.9,90.8 175.1,56.6 182.3,53.8C189.6,51.0 196.8,49.6 204.1,49.6C211.3,49.6 218.6,55.5 225.8,55.9C233.0,56.3 240.3,56.5 247.5,56.5C254.8,56.5 262.0,49.6 269.2,49.6C276.5,49.6 283.7,77.6 291.0,77.6C298.2,77.6 305.4,76.9 312.7,75.4C319.9,74.0 327.2,53.8 334.4,53.8C341.7,53.8 348.9,58.5 356.1,58.5C363.4,58.5 370.6,57.9 377.9,56.6C385.1,55.3 392.3,48.8 399.6,47.2C406.8,45.7 414.1,45.0 421.3,45.0C428.6,45.0 435.8,61.9 443.0,67.8C450.3,73.6 457.5,80.1 464.8,80.1C472.0,80.1 479.2,63.4 486.5,56.4C493.7,49.3 501.0,38.0 508.2,38.0C515.4,38.0 522.7,39.6 529.9,41.6C537.2,43.6 544.4,49.8 551.7,49.8C558.9,49.8 566.1,42.7 573.4,42.7C580.6,42.7 587.9,74.2 595.1,74.2C602.3,74.2 609.6,73.3 616.8,71.5C624.1,69.6 631.3,34.2 638.6,34.2C645.8,34.2 653.0,47.4 660.3,47.4C667.5,47.4 674.8,44.0 682.0,42.3"></path><circle class="c-end" cx="682.0" cy="42.3" r="4"></circle><line class="xh" id="xh" x1="0" x2="0" y1="14" y2="254"></line><circle class="hdot" id="hdot" r="5" cx="0" cy="0"></circle></svg></div>
+                  <div class="tip" id="tip" aria-hidden="true"><b id="tip-val"></b><span id="tip-date"></span></div>
+                  <div class="plot-wait"><span class="sv-loader" data-verbs data-seven-loader><span class="sv-sky" aria-hidden="true"></span><span class="ln-verb-word">Reading the sky…</span></span></div>
+                </div>
+                <p class="ln-sr" id="plot-live" aria-live="polite"></p>
+                <details class="as-table">
+                  <summary>Show the numbers as a table<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg></summary>
+                  <div class="tv"><table><caption class="ln-sr" id="tv-cap">Visitors, last 30 days (sample)</caption><thead><tr><th scope="col">Date</th><th scope="col" id="tv-head">Visitors</th></tr></thead><tbody id="tv-body"><tr><td>10 Nov</td><td>1,670</td></tr><tr><td>11 Nov</td><td>1,670</td></tr><tr><td>12 Nov</td><td>1,677</td></tr><tr><td>13 Nov</td><td>1,667</td></tr><tr><td>14 Nov</td><td>1,395</td></tr><tr><td>15 Nov</td><td>1,360</td></tr><tr><td>16 Nov</td><td>1,668</td></tr><tr><td>17 Nov</td><td>1,703</td></tr><tr><td>18 Nov</td><td>1,651</td></tr><tr><td>19 Nov</td><td>1,646</td></tr><tr><td>20 Nov</td><td>1,703</td></tr><tr><td>21 Nov</td><td>1,470</td></tr><tr><td>22 Nov</td><td>1,488</td></tr><tr><td>23 Nov</td><td>1,668</td></tr><tr><td>24 Nov</td><td>1,629</td></tr><tr><td>25 Nov</td><td>1,645</td></tr><tr><td>26 Nov</td><td>1,723</td></tr><tr><td>27 Nov</td><td>1,742</td></tr><tr><td>28 Nov</td><td>1,552</td></tr><tr><td>29 Nov</td><td>1,449</td></tr><tr><td>30 Nov</td><td>1,647</td></tr><tr><td>1 Dec</td><td>1,800</td></tr><tr><td>2 Dec</td><td>1,770</td></tr><tr><td>3 Dec</td><td>1,702</td></tr><tr><td>4 Dec</td><td>1,761</td></tr><tr><td>5 Dec</td><td>1,498</td></tr><tr><td>6 Dec</td><td>1,521</td></tr><tr><td>7 Dec</td><td>1,832</td></tr><tr><td>8 Dec</td><td>1,722</td></tr><tr><td>9 Dec</td><td>1,764</td></tr></tbody></table></div>
+                </details>
+              </div>
+            </section>
+
+            <section class="card tcard" id="projects" aria-labelledby="projects-title" data-reveal="rise">
+              <div class="card-head">
+                <div>
+                  <p class="cap"><span id="proj-count">6 projects</span> · sample</p>
+                  <h2 id="projects-title">Projects</h2>
+                </div>
+                <button class="ln-btn is-quiet is-sm" type="button" data-dialog-open><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg>New request</button>
+              </div>
+              <table class="pt" id="pt" role="table" aria-labelledby="projects-title">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" data-key="name"><button class="sort" type="button">Project<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg></button></th>
+                    <th scope="col" role="columnheader" data-key="rank"><button class="sort" type="button">Status<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg></button></th>
+                    <th scope="col" role="columnheader" data-key="due" aria-sort="ascending"><button class="sort" type="button">Due<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg></button></th>
+                    <th scope="col" role="columnheader" data-key="prog"><button class="sort" type="button">Progress<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-chevron-down"/></svg></button></th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup" id="pt-body">
+                  <tr role="row" data-name="Brand refresh" data-owner="Rishi" data-rank="5" data-due="2026-11-28" data-prog="100">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">RS</span><span><b>Brand refresh</b><small>KD-101 · Rishi</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge is-quiet"><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-check"/></svg>Done</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>28 Nov</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:1"></b></i><span>100%</span></div></td>
+                  </tr>
+                  <tr role="row" data-name="Pricing page" data-owner="Ana Lima" data-rank="1" data-due="2026-12-12" data-prog="35">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">AL</span><span><b>Pricing page</b><small>KD-108 · Ana Lima</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge is-warn"><span class="ln-dot"></span>At risk</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>12 Dec</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:.35"></b></i><span>35%</span></div></td>
+                  </tr>
+                  <tr role="row" data-name="Spring campaign page" data-owner="Anaya Kulkarni" data-rank="2" data-due="2026-12-18" data-prog="80">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">AK</span><span><b>Spring campaign page</b><small>KD-107 · Anaya Kulkarni</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge"><span class="ln-dot"></span>In review</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>18 Dec</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:.8"></b></i><span>80%</span></div></td>
+                  </tr>
+                  <tr role="row" data-name="Website redesign" data-owner="Rishi" data-rank="3" data-due="2027-01-06" data-prog="57">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">RS</span><span><b>Website redesign</b><small>KD-104 · Rishi</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge is-ok"><span class="ln-dot"></span>On track</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>6 Jan</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:.57"></b></i><span>57%</span></div></td>
+                  </tr>
+                  <tr role="row" data-name="Onboarding emails" data-owner="Dev Patel" data-rank="3" data-due="2027-01-09" data-prog="40">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">DP</span><span><b>Onboarding emails</b><small>KD-109 · Dev Patel</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge is-ok"><span class="ln-dot"></span>On track</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>9 Jan</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:.4"></b></i><span>40%</span></div></td>
+                  </tr>
+                  <tr role="row" data-name="Help centre" data-owner="Ana Lima" data-rank="4" data-due="2027-01-30" data-prog="0">
+                    <td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">AL</span><span><b>Help centre</b><small>KD-110 · Ana Lima</small></span></div></td>
+                    <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge is-quiet"><span class="ln-dot"></span>Planned</span></span></td>
+                    <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>30 Jan</span></td>
+                    <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:0"></b></i><span>0%</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="empty" id="empty" hidden>
+                <span class="sv-count" data-n="1" aria-hidden="true"></span>
+                <h3 id="empty-title">No projects yet</h3>
+                <p id="empty-text">Send a request and it becomes a project here, with its status, due date and progress.</p>
+                <button class="ln-btn" type="button" id="empty-act" data-dialog-open><svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-plus"/></svg><span>New request</span></button>
+              </div>
+              <p class="ln-sr" id="sort-live" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <div class="col-rail">
+            <section class="journey ln-invert" id="progress" aria-labelledby="journey-title" data-reveal="open">
+              <div class="card-head">
+                <div>
+                  <p class="cap">Now building · sample</p>
+                  <h2 id="journey-title">Website redesign</h2>
+                </div>
+                <span class="sv-count" data-n="4" aria-hidden="true"></span>
+              </div>
+              <p class="lead">Step 4 of 7. Build 4 is ready for your review on Thursday.</p>
+              <ol class="sv-steps" data-step="4" aria-label="Project steps">
+                <li class="is-done">Brief <time datetime="2026-11-03">3 Nov</time></li>
+                <li class="is-done">Direction <time datetime="2026-11-10">10 Nov</time></li>
+                <li class="is-done">Design <time datetime="2026-11-24">24 Nov</time></li>
+                <li class="is-current" aria-current="step">Build <time>Now</time></li>
+                <li>Review <time datetime="2026-12-18">18 Dec</time></li>
+                <li>Launch <time datetime="2027-01-06">6 Jan</time></li>
+                <li>Measure <time datetime="2027-02">Feb</time></li>
+              </ol>
+              <button class="ln-btn is-sm" type="button" data-say="Build 4 opens in a new tab in the real product. (sample)">Open build 4<svg class="ln-i is-sm" aria-hidden="true"><use href="../icons.svg#i-arrow-right"/></svg></button>
+            </section>
+
+            <section class="card feed-card" id="activity" aria-labelledby="feed-title" data-reveal="rise">
+              <div class="card-head">
+                <div>
+                  <p class="cap">This week · sample</p>
+                  <h2 id="feed-title">Activity</h2>
+                </div>
+                <a class="link-quiet" href="#" data-sample="Activity">View all</a>
+              </div>
+              <ol class="feed">
+                <li><p data-skel><b>Anaya Kulkarni</b> approved the homepage draft.</p><time datetime="2026-12-09T08:10">2 hours ago</time></li>
+                <li><p data-skel><b>Rishi</b> shared build 4 of the website.</p><time datetime="2026-12-09T05:00">5 hours ago</time></li>
+                <li><p data-skel><b>Ana Lima</b> left 3 comments on the pricing page.</p><time datetime="2026-12-08">Yesterday</time></li>
+                <li><p data-skel><b>Dev Patel</b> uploaded 12 brand photos.</p><time datetime="2026-12-08">Yesterday</time></li>
+                <li><p data-skel>Invoice NW-2026-11 was paid.</p><time datetime="2026-12-07">Monday</time></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <p>Kadam is a sample client. Every name, date and number on this page is sample.</p>
+        <p><a href="../index.html">Brand book</a> · <a href="../components.html">Components</a> · <a href="landing.html">Landing template</a></p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Main, phone">
+  <a href="#main" aria-current="page"><span class="pill"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-home"/></svg></span>Overview</a>
+  <a href="#projects"><span class="pill"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-folder"/></svg></span>Projects</a>
+  <a href="#progress"><span class="pill"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-eye"/></svg></span>Reviews</a>
+  <a href="#activity"><span class="pill"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-list"/></svg></span>Activity</a>
+  <a href="#" data-sample="Messages"><span class="pill"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-chat"/></svg></span>Messages</a>
+</nav>
+
+<dialog class="dlg" id="req" aria-labelledby="req-title" aria-describedby="req-sub">
+  <form method="dialog" id="req-form" novalidate>
+    <div>
+      <p class="cap">New request · sample</p>
+      <h2 id="req-title">What do you need?</h2>
+      <p class="sub" id="req-sub">Rishi replies within a working day with a plan and a date.</p>
+    </div>
+    <button class="icon-btn dlg-x" type="button" value="cancel" id="req-x" aria-label="Close"><svg class="ln-i" aria-hidden="true"><use href="../icons.svg#i-close"/></svg></button>
+    <div class="ln-field">
+      <label for="req-name">Request</label>
+      <input class="ln-input" id="req-name" name="name" required autocomplete="off" placeholder="A page for the spring sale" aria-describedby="req-name-h">
+      <span class="ln-hint" id="req-name-h">A few words is enough.</span>
+    </div>
+    <div class="row2">
+      <div class="ln-field">
+        <label for="req-kind">Kind</label>
+        <select class="ln-input" id="req-kind" name="kind"><option>A new page</option><option>A change to a page</option><option>A question</option></select>
+      </div>
+      <div class="ln-field">
+        <label for="req-date">Needed by</label>
+        <input class="ln-input" id="req-date" name="date" type="date" min="2026-12-10">
+      </div>
+    </div>
+    <div class="ln-field">
+      <label for="req-more">Details <span style="color:var(--ink-faint);font-weight:400">(optional)</span></label>
+      <textarea class="ln-input" id="req-more" name="more" placeholder="Links, words you like, anything that helps."></textarea>
+    </div>
+    <div class="dlg-actions">
+      <button class="ln-btn is-ghost" type="button" id="req-cancel">Cancel</button>
+      <button class="ln-btn" type="submit" value="send">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const html = document.documentElement;
+  const ICON = (id, cls = 'ln-i is-sm') => `<svg class="${cls}" aria-hidden="true"><use href="../icons.svg#i-${id}"/></svg>`;
+
+  /* ------------------------------------------------------------ toasts */
+  const toastBox = $('#toasts');
+  function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `${ICON('check')}<span></span><button type="button" aria-label="Dismiss">${ICON('close')}</button>`;
+    t.querySelector('span').textContent = msg;
+    let timer = 0;
+    const kill = () => {
+      if (t.classList.contains('is-out')) return;
+      t.classList.add('is-out');
+      setTimeout(() => t.remove(), reduce ? 0 : 230);
+    };
+    const arm = () => { clearTimeout(timer); timer = setTimeout(kill, 4200); };
+    t.addEventListener('pointerenter', () => clearTimeout(timer));
+    t.addEventListener('pointerleave', arm);
+    t.addEventListener('focusin', () => clearTimeout(timer));
+    t.addEventListener('focusout', arm);
+    t.querySelector('button').addEventListener('click', kill);
+    toastBox.append(t);
+    while (toastBox.children.length > 3) toastBox.firstElementChild.remove();
+    arm();
+  }
+  window.NW = { toast };
+  $$('[data-say]').forEach((b) => b.addEventListener('click', () => toast(b.dataset.say)));
+  $$('[data-sample]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(`${a.dataset.sample} is a sample link. This template shows the overview.`); }));
+
+  /* ------------------------------------------------------------ greeting and shortcut hint */
+  const hour = new Date().getHours();
+  const hello = $('#hello');
+  const greet = hour < 12 ? 'Good morning, Anaya.' : hour < 18 ? 'Good afternoon, Anaya.' : 'Good evening, Anaya.';
+  if (!hello.querySelector('.sv-w')) hello.textContent = greet; // set before motion.js splits it into words
+  hello.setAttribute('aria-label', greet);
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  $('#kbd').textContent = mac ? '⌘ K' : 'Ctrl K';
+
+  /* ------------------------------------------------------------ theme */
+  const themeBtn = $('#theme');
+  const meta = $('meta[name="theme-color"]');
+  function setTheme(dark, save) {
+    if (dark && !html.dataset.palette) html.dataset.theme = 'dark'; else delete html.dataset.theme; // a theme sets its own ground
+    themeBtn.setAttribute('aria-pressed', String(!!html.dataset.theme));
+    const ground = getComputedStyle(html).getPropertyValue('--bg').trim();
+    if (meta && ground) meta.content = ground;
+    $$('[data-theme-label]').forEach((s) => { s.textContent = dark ? 'Light theme' : 'Dark theme'; });
+    if (save) { try { localStorage.setItem('nw-theme', dark ? 'dark' : 'light'); } catch (e) { /* private mode: the choice lasts this visit */ } }
+  }
+  setTheme(html.dataset.theme === 'dark', false);
+  themeBtn.addEventListener('click', () => setTheme(html.dataset.theme !== 'dark', true));
+
+  /* ------------------------------------------------------------ sidebar collapse */
+  const shell = $('#shell');
+  const collapse = $('#collapse');
+  const tablet = matchMedia('(max-width: 1179px)');
+  let userCompact = null;
+  function applyCompact() {
+    const compact = userCompact ?? tablet.matches;
+    shell.classList.toggle('is-compact', compact);
+    collapse.setAttribute('aria-expanded', String(!compact));
+    collapse.querySelector('.lbl').textContent = compact ? 'Expand sidebar' : 'Collapse sidebar';
+    collapse.dataset.tip = compact ? 'Expand sidebar' : 'Collapse sidebar';
+  }
+  try { const s = sessionStorage.getItem('nw-compact'); if (s) userCompact = s === '1'; } catch (e) { /* storage off: default layout */ }
+  collapse.addEventListener('click', () => {
+    userCompact = !shell.classList.contains('is-compact');
+    try { sessionStorage.setItem('nw-compact', userCompact ? '1' : '0'); } catch (e) { /* storage off */ }
+    applyCompact();
+  });
+  tablet.addEventListener('change', () => { userCompact = null; applyCompact(); });
+  applyCompact();
+
+  /* ------------------------------------------------------------ menus (arrows, Home, End, Esc, Tab) */
+  const openPops = new Set();
+  function closeAll(except) { openPops.forEach((p) => { if (p !== except) p.close(false); }); }
+  function makeMenu(btn, onPick) {
+    const menu = document.getElementById(btn.getAttribute('aria-controls'));
+    const items = () => $$('[role^="menuitem"]', menu);
+    const api = {
+      open(index) {
+        closeAll(api);
+        menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); openPops.add(api);
+        const list = items();
+        const checked = list.findIndex((i) => i.getAttribute('aria-checked') === 'true');
+        const at = index === 'last' ? list.length - 1 : index === 'checked' && checked > -1 ? checked : 0;
+        list[at]?.focus();
+      },
+      close(returnFocus) {
+        if (menu.hidden) return;
+        menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); openPops.delete(api);
+        if (returnFocus) btn.focus();
+      },
+      contains: (el) => menu.contains(el) || btn.contains(el),
+    };
+    btn.addEventListener('click', () => (menu.hidden ? api.open('checked') : api.close(true)));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); api.open(0); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); api.open('last'); }
+    });
+    menu.addEventListener('keydown', (e) => {
+      const list = items(); const i = list.indexOf(document.activeElement);
+      const go = (n) => { e.preventDefault(); list[(n + list.length) % list.length].focus(); };
+      if (e.key === 'ArrowDown') go(i + 1);
+      else if (e.key === 'ArrowUp') go(i - 1);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(list.length - 1);
+      else if (e.key === 'Escape') { e.preventDefault(); api.close(true); }
+      else if (e.key === 'Tab') api.close(false);
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        const hit = list.findIndex((it, k) => k > i && it.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+        const any = hit > -1 ? hit : list.findIndex((it) => it.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+        if (any > -1) go(any);
+      }
+    });
+    items().forEach((it) => it.addEventListener('click', () => { api.close(true); onPick(it); }));
+    return api;
+  }
+  function makePopover(btn) {
+    const pop = document.getElementById(btn.getAttribute('aria-controls'));
+    const api = {
+      open() { closeAll(api); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); openPops.add(api); },
+      close(returnFocus) {
+        if (pop.hidden) return;
+        pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); openPops.delete(api);
+        if (returnFocus) btn.focus();
+      },
+      contains: (el) => pop.contains(el) || btn.contains(el),
+    };
+    btn.addEventListener('click', () => (pop.hidden ? api.open() : api.close(true)));
+    pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); api.close(true); } });
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); api.close(true); } });
+    return api;
+  }
+  document.addEventListener('pointerdown', (e) => openPops.forEach((p) => { if (!p.contains(e.target)) p.close(false); }));
+  document.addEventListener('focusin', (e) => openPops.forEach((p) => { if (!p.contains(e.target)) p.close(false); }));
+
+  makeMenu($('#me'), (it) => {
+    if (it.dataset.act === 'theme') setTheme(html.dataset.theme !== 'dark', true);
+    else if (it.dataset.say) toast(it.dataset.say);
+  });
+  const bell = $('#bell');
+  const bellPop = makePopover(bell);
+  bell.addEventListener('click', () => {
+    const dot = bell.querySelector('.bell-dot');
+    if (dot && bell.getAttribute('aria-expanded') === 'true') { dot.remove(); bell.setAttribute('aria-label', 'Notifications'); }
+  });
+  void bellPop;
+
+  /* ------------------------------------------------------------ sample data (seeded, so it is the same every visit) */
+  const DAY = 864e5;
+  const END = Date.UTC(2026, 11, 9);
+  const RANGES = {
+    '7d': { n: 7, step: 'day', label: 'Last 7 days', text: 'last 7 days', prev: 'previous 7 days' },
+    '30d': { n: 30, step: 'day', label: 'Last 30 days', text: 'last 30 days', prev: 'previous 30 days' },
+    '90d': { n: 13, step: 'week', label: 'Last 90 days', text: 'last 90 days', prev: 'previous 90 days' },
+    '12m': { n: 12, step: 'month', label: 'Last 12 months', text: 'last 12 months', prev: 'previous 12 months' },
+  };
+  const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  function dateAt(step, k) {
+    if (step === 'day') return new Date(END - k * DAY);
+    if (step === 'week') return new Date(END - k * 7 * DAY);
+    const d = new Date(END); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - k); return d;
+  }
+  function build(range) {
+    const { n, step } = RANGES[range];
+    const r = rng(hash(`northwind-${range}`));
+    const mult = step === 'day' ? 1 : step === 'week' ? 7 : 30.4;
+    const total = n * 2;
+    const vis = [], sig = [], load = [], dates = [];
+    for (let i = 0; i < total; i++) {
+      const k = total - 1 - i;
+      const d = dateAt(step, k);
+      const t = i / (total - 1);
+      const wd = d.getUTCDay();
+      const weekly = step === 'day' ? (wd === 0 || wd === 6 ? 0.9 : 1.03) : 1;
+      const v = Math.round(1400 * (1 + 0.22 * t) * weekly * (1 + (r() - 0.5) * 0.1) * mult);
+      const conv = (2.3 + 0.5 * t + (r() - 0.5) * 0.24) / 100;
+      vis.push(v); sig.push(Math.round(v * conv)); load.push(1.44 - 0.26 * t + (r() - 0.5) * 0.1);
+      if (i >= n) dates.push(d);
+    }
+    const cur = (a) => a.slice(n), prev = (a) => a.slice(0, n);
+    const cv = cur(vis), cs = cur(sig);
+    return {
+      dates, step,
+      series: { visitors: cv, signups: cs, conversion: cv.map((v, i) => +(cs[i] / v * 100).toFixed(2)), load: cur(load).map((x) => +x.toFixed(2)) },
+      prev: { visitors: prev(vis), signups: prev(sig), load: prev(load) },
+    };
+  }
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const avg = (a) => sum(a) / a.length;
+  const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fmtDate = (d, step, long) => step === 'month' ? `${MONTHS[d.getUTCMonth()]}${long ? ' ' + d.getUTCFullYear() : ''}` : `${step === 'week' && long ? 'Week of ' : ''}${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+  const UNIT = { visitors: 'visitors', signups: 'sign-ups', conversion: 'conversion' };
+  const PER = { day: 'per day', week: 'per week', month: 'per month' };
+  const fmtVal = (m, v) => (m === 'conversion' ? `${v.toFixed(2)}%` : fmtInt(v));
+
+  let range = '30d', metric = 'visitors', data = build(range);
+
+  /* ------------------------------------------------------------ key numbers and sparklines */
+  function resample(a, k = 12) {
+    if (a.length <= k) return a.slice();
+    return Array.from({ length: k }, (_, i) => {
+      const from = Math.floor(i * a.length / k), to = Math.floor((i + 1) * a.length / k);
+      return avg(a.slice(from, Math.max(to, from + 1)));
+    });
+  }
+  function sparkSVG(values) {
+    const W = 112, H = 40, p = 5;
+    const pts = resample(values);
+    const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
+    const xy = pts.map((v, i) => [p + i * (W - p * 2) / (pts.length - 1), p + (1 - (v - lo) / span) * (H - p * 2)].map((n) => +n.toFixed(1)));
+    const path = (list) => list.map((q, i) => `${i ? 'L' : 'M'}${q[0]} ${q[1]}`).join('');
+    const last = xy[xy.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false"><path class="s-muted" d="${path(xy.slice(0, -1))}"/><path class="s-now" d="${path(xy.slice(-2))}"/><circle class="s-dot" cx="${last[0]}" cy="${last[1]}" r="4"/></svg>`;
+  }
+  function setDelta(key, pct, unit, goodWhenUp) {
+    const el = $(`[data-d="${key}"]`);
+    const up = pct >= 0;
+    el.classList.toggle('is-down', !up);
+    el.classList.toggle('is-bad', up !== goodWhenUp);
+    const sign = up ? '+' : '-';
+    el.querySelector('span').textContent = `${sign}${Math.abs(pct).toFixed(unit === 'pts' ? 2 : 1)}${unit === 'pts' ? ' pts' : '%'}`;
+  }
+  function renderKpis() {
+    const s = data.series, p = data.prev;
+    const vNow = sum(s.visitors), vPrev = sum(p.visitors);
+    const gNow = sum(s.signups), gPrev = sum(p.signups);
+    const cNow = gNow / vNow * 100, cPrev = gPrev / vPrev * 100;
+    const lNow = avg(s.load), lPrev = avg(p.load);
+    $('[data-k="visitors"]').textContent = fmtInt(vNow);
+    $('[data-k="signups"]').textContent = fmtInt(gNow);
+    $('[data-k="conversion"]').innerHTML = `${cNow.toFixed(2)}<small>%</small>`;
+    $('[data-k="load"]').innerHTML = `${lNow.toFixed(2)}<small>s</small>`;
+    setDelta('visitors', (vNow / vPrev - 1) * 100, '%', true);
+    setDelta('signups', (gNow / gPrev - 1) * 100, '%', true);
+    setDelta('conversion', cNow - cPrev, 'pts', true);
+    setDelta('load', (lNow / lPrev - 1) * 100, '%', false);
+    $$('[data-spark]').forEach((el) => { el.innerHTML = sparkSVG(s[el.dataset.spark]); });
+  }
+
+  /* ------------------------------------------------------------ the main chart */
+  const plot = $('#plot'), plotSvg = $('#plot-svg'), tip = $('#tip');
+  const PAD = { l: 52, r: 14, t: 14, b: 34 };
+  let geo = null, cursor = -1;
+  function niceStep(max, ticks = 4) {
+    const raw = max / ticks, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  }
+  function monotone(pts) { // monotone cubic (Fritsch-Carlson), so the curve never overshoots the data
+    const n = pts.length;
+    if (n < 2) return '';
+    const s = [], t = [];
+    for (let i = 0; i < n - 1; i++) s.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+    for (let i = 0; i < n; i++) {
+      if (i === 0) t.push(s[0]); else if (i === n - 1) t.push(s[n - 2]);
+      else { const h0 = pts[i][0] - pts[i - 1][0], h1 = pts[i + 1][0] - pts[i][0], p = (s[i - 1] * h1 + s[i] * h0) / (h0 + h1);
+        t.push((Math.sign(s[i - 1]) + Math.sign(s[i])) * Math.min(Math.abs(s[i - 1]), Math.abs(s[i]), 0.5 * Math.abs(p)) || 0); }
+    }
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const h = (pts[i + 1][0] - pts[i][0]) / 3;
+      d += `C${(pts[i][0] + h).toFixed(1)},${(pts[i][1] + h * t[i]).toFixed(1)} ${(pts[i + 1][0] - h).toFixed(1)},${(pts[i + 1][1] - h * t[i + 1]).toFixed(1)} ${pts[i + 1][0].toFixed(1)},${pts[i + 1][1].toFixed(1)}`;
+    }
+    return d;
+  }
+  function drawChart() {
+    const W = Math.max(240, plot.clientWidth), H = Math.max(160, plot.clientHeight);
+    const vals = data.series[metric], n = vals.length;
+    const max = Math.max(...vals) * 1.08, step = niceStep(max), top = Math.ceil(max / step) * step;
+    const compact = top >= 10000;
+    const yLab = (v) => metric === 'conversion' ? `${+v.toFixed(2)}%` : compact ? `${+(v / 1000).toFixed(1)}K` : fmtInt(v);
+    const x = (i) => PAD.l + (n === 1 ? 0 : i * (W - PAD.l - PAD.r) / (n - 1));
+    const y = (v) => PAD.t + (1 - v / top) * (H - PAD.t - PAD.b);
+    const pts = vals.map((v, i) => [x(i), y(v)]);
+    let g = '';
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      const yy = Math.round(y(v)) + .5;
+      g += `<line class="g-l${v === 0 ? ' g-base' : ''}" x1="${PAD.l}" x2="${W - PAD.r}" y1="${yy}" y2="${yy}"/><text class="ax" x="${PAD.l - 12}" y="${yy + 4}" text-anchor="end">${yLab(v)}</text>`;
+    }
+    const count = Math.min(n, W < 420 ? 3 : W < 640 ? 4 : 6);
+    const ticks = [...new Set(Array.from({ length: count }, (_, k) => Math.round(k * (n - 1) / (count - 1))))];
+    ticks.forEach((i, k) => {
+      const anchor = k === 0 ? 'start' : k === ticks.length - 1 ? 'end' : 'middle';
+      g += `<text class="ax" x="${x(i).toFixed(1)}" y="${H - 10}" text-anchor="${anchor}">${fmtDate(data.dates[i], data.step)}</text>`;
+    });
+    const line = monotone(pts);
+    const area = `${line}L${x(n - 1).toFixed(1)},${y(0).toFixed(1)}L${x(0).toFixed(1)},${y(0).toFixed(1)}Z`;
+    const last = pts[n - 1];
+    plotSvg.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c-wash-a"/><stop offset="1" class="c-wash-b"/></linearGradient></defs>
+      ${g}<path d="${area}" fill="url(#wash)"/><path class="c-line" d="${line}"/>
+      <circle class="c-end" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4"/>
+      <line class="xh" id="xh" x1="0" x2="0" y1="${PAD.t}" y2="${H - PAD.b}"/><circle class="hdot" id="hdot" r="5" cx="0" cy="0"/></svg>`;
+    geo = { W, H, n, pts };
+    if (cursor >= n) cursor = n - 1;
+    if (plot.classList.contains('is-hover') && cursor > -1) show(cursor, false);
+  }
+  function show(i, speak) {
+    if (!geo) return;
+    cursor = Math.max(0, Math.min(geo.n - 1, i));
+    const [px, py] = geo.pts[cursor];
+    const xh = $('#xh'), hd = $('#hdot');
+    const cx = Math.round(px) + .5;
+    xh.setAttribute('x1', cx); xh.setAttribute('x2', cx);
+    hd.setAttribute('cx', px.toFixed(1)); hd.setAttribute('cy', py.toFixed(1));
+    const v = data.series[metric][cursor];
+    const label = fmtDate(data.dates[cursor], data.step, true);
+    $('#tip-val').textContent = `${fmtVal(metric, v)}${metric === 'conversion' ? '' : ' ' + UNIT[metric]}`;
+    $('#tip-date').textContent = label;
+    plot.classList.add('is-hover');
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = px + 14;
+    if (left + tw > geo.W) left = px - tw - 14;
+    const top = Math.max(0, Math.min(py - th - 14, geo.H - PAD.b - th));
+    tip.style.transform = `translate3d(${Math.max(0, left).toFixed(0)}px, ${top.toFixed(0)}px, 0)`;
+    if (speak) $('#plot-live').textContent = `${label}: ${$('#tip-val').textContent}`;
+  }
+  function hide() { plot.classList.remove('is-hover'); }
+  plot.addEventListener('pointermove', (e) => {
+    if (!geo) return;
+    const r = plot.getBoundingClientRect();
+    const f = (e.clientX - r.left - PAD.l) / (geo.W - PAD.l - PAD.r);
+    show(Math.round(f * (geo.n - 1)), false);
+  });
+  plot.addEventListener('pointerleave', () => { if (document.activeElement !== plot) hide(); });
+  plot.addEventListener('focus', () => show(cursor > -1 ? cursor : geo.n - 1, true));
+  plot.addEventListener('blur', hide);
+  plot.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); show((cursor > -1 ? cursor : geo.n - 1) + step, true); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+    else if (e.key === 'End') { e.preventDefault(); show(geo.n - 1, true); }
+    else if (e.key === 'Escape') hide();
+  });
+  function renderFigure() {
+    const s = data.series[metric], R = RANGES[range];
+    const total = metric === 'conversion' ? sum(data.series.signups) / sum(data.series.visitors) * 100 : sum(s);
+    $('#fig-val').textContent = fmtVal(metric, total);
+    $('#fig-note').innerHTML = metric === 'conversion' ? `of visitors signed up in the <span class="range-text">${R.text}</span>` : `${UNIT[metric]} in the <span class="range-text">${R.text}</span>`;
+    plot.setAttribute('aria-label', `${UNIT[metric][0].toUpperCase() + UNIT[metric].slice(1)} ${PER[data.step]}, ${R.text}. Use the left and right arrow keys to read each point.`);
+    $('#tv-cap').textContent = `${UNIT[metric]} ${PER[data.step]}, ${R.text} (sample)`;
+    $('#tv-head').textContent = metric === 'conversion' ? 'Conversion' : UNIT[metric][0].toUpperCase() + UNIT[metric].slice(1);
+    $('#tv-body').innerHTML = s.map((v, i) => `<tr><td>${fmtDate(data.dates[i], data.step, true)}</td><td>${fmtVal(metric, v)}</td></tr>`).join('');
+  }
+  function renderAll() { renderKpis(); renderFigure(); drawChart(); }
+
+  /* tabs: arrows move and select, Home and End jump */
+  const tabs = $$('[role="tab"]');
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    $('#chart-panel').setAttribute('aria-labelledby', tab.id);
+    if (focus) tab.focus();
+    if (metric !== tab.dataset.metric) { metric = tab.dataset.metric; cursor = -1; renderFigure(); drawChart(); }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t, false));
+    t.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      selectTab(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* range menu: the frame stays, the numbers dim while they change */
+  makeMenu($('#range-btn'), (it) => {
+    $$('[data-range]').forEach((m) => m.setAttribute('aria-checked', String(m === it)));
+    if (range === it.dataset.range) return;
+    range = it.dataset.range;
+    const R = RANGES[range];
+    $('#range-label').textContent = R.label;
+    $$('.range-text').forEach((s) => { s.textContent = R.text; });
+    $$('.prev-text').forEach((s) => { s.textContent = R.prev; });
+    plot.classList.add('is-refetch');
+    setTimeout(() => { data = build(range); cursor = -1; renderAll(); plot.classList.remove('is-refetch'); }, reduce ? 0 : 260);
+  });
+
+  /* ------------------------------------------------------------ loading state */
+  const dash = $('#dash');
+  const swLoading = $('#sw-loading');
+  function setLoading(on) {
+    dash.classList.toggle('is-loading', on);
+    dash.setAttribute('aria-busy', String(on));
+    swLoading.checked = on;
+  }
+  swLoading.addEventListener('change', () => setLoading(swLoading.checked));
+  $('#refresh').addEventListener('click', () => {
+    if (dash.classList.contains('is-loading')) return;
+    setLoading(true);
+    setTimeout(() => { setLoading(false); renderAll(); toast('Numbers updated just now. (sample)'); }, reduce ? 300 : 1400);
+  });
+  $('#share').addEventListener('click', () => toast('Report link copied. (sample)'));
+
+  /* ------------------------------------------------------------ projects: search, sort, empty state */
+  const body = $('#pt-body'), table = $('#pt'), empty = $('#empty'), q = $('#q');
+  const swEmpty = $('#sw-empty');
+  const heads = $$('th[data-key]', table);
+  const NAMES = { name: 'project', rank: 'status', due: 'due date', prog: 'progress' };
+  function refreshList() {
+    const term = q.value.trim().toLowerCase();
+    const rows = $$('tr', body);
+    let shown = 0;
+    rows.forEach((r) => {
+      const hit = !swEmpty.checked && (!term || `${r.dataset.name} ${r.dataset.owner}`.toLowerCase().includes(term));
+      r.hidden = !hit; if (hit) shown++;
+    });
+    const none = shown === 0;
+    table.hidden = none; empty.hidden = !none;
+    const searching = !swEmpty.checked && term;
+    $('#empty-title').textContent = searching ? `Nothing matches “${q.value.trim()}”` : 'No projects yet';
+    $('#empty-text').textContent = searching ? 'Try a shorter word, or clear the search to see every project.' : 'Send a request and it becomes a project here, with its status, due date and progress.';
+    const act = $('#empty-act');
+    act.querySelector('span').textContent = searching ? 'Clear search' : 'New request';
+    act.toggleAttribute('data-dialog-open', !searching);
+    act.dataset.clear = searching ? '1' : '';
+    const total = swEmpty.checked ? 0 : rows.length;
+    $('#proj-count').textContent = term && !swEmpty.checked ? `${shown} of ${total} projects` : `${total} ${total === 1 ? 'project' : 'projects'}`;
+    $('#nav-count').textContent = String(total);
+  }
+  q.addEventListener('input', refreshList);
+  swEmpty.addEventListener('change', refreshList);
+  function sortBy(th, dir) {
+    const key = th.dataset.key;
+    heads.forEach((h) => h.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', dir);
+    const num = key === 'rank' || key === 'prog';
+    const rows = $$('tr', body).sort((a, b) => {
+      const A = a.dataset[key], B = b.dataset[key];
+      const c = num ? +A - +B : A.localeCompare(B);
+      return (dir === 'ascending' ? c : -c) || a.dataset.name.localeCompare(b.dataset.name);
+    });
+    body.append(...rows);
+    $('#sort-live').textContent = `Sorted by ${NAMES[key]}, ${dir}.`;
+  }
+  heads.forEach((th) => th.querySelector('.sort').addEventListener('click', () => {
+    sortBy(th, th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending');
+  }));
+
+  /* ------------------------------------------------------------ search shortcut (Ctrl K or Cmd K) and the phone search */
+  const top = $('#top');
+  const phone = matchMedia('(max-width: 720px)');
+  function openSearch() { top.classList.add('is-searching'); q.focus(); q.select(); }
+  function closeSearch(back) { top.classList.remove('is-searching'); if (back) $('#search-btn').focus(); }
+  $('#search-btn').addEventListener('click', openSearch);
+  $('#search-x').addEventListener('click', () => closeSearch(true));
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (q.value) { q.value = ''; refreshList(); } else if (phone.matches) closeSearch(true); else q.blur(); }
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('projects').scrollIntoView({ block: 'start' }); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (phone.matches) openSearch(); else { q.focus(); q.select(); } }
+  });
+
+  /* ------------------------------------------------------------ the request dialog (showModal traps focus, Esc closes) */
+  const dlg = $('#req'), form = $('#req-form'), nameIn = $('#req-name'), nameHint = $('#req-name-h');
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-dialog-open]');
+    const clear = e.target.closest('[data-clear="1"]');
+    if (clear) { q.value = ''; refreshList(); q.focus(); return; }
+    if (!opener) return;
+    form.reset(); nameIn.removeAttribute('aria-invalid'); nameHint.classList.remove('is-bad'); nameHint.textContent = 'A few words is enough.';
+    dlg.showModal();
+    nameIn.focus();
+  });
+  $('#req-x').addEventListener('click', () => dlg.close('cancel'));
+  $('#req-cancel').addEventListener('click', () => dlg.close('cancel'));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close('cancel'); });
+  form.addEventListener('submit', (e) => {
+    const name = nameIn.value.trim();
+    if (!name) {
+      e.preventDefault();
+      nameIn.setAttribute('aria-invalid', 'true'); nameHint.classList.add('is-bad');
+      nameHint.textContent = 'Write a few words so Rishi knows what it is.';
+      nameIn.focus();
+      return;
+    }
+    e.preventDefault();
+    dlg.close('send');
+    addRow(name.slice(0, 60), $('#req-date').value);
+    toast('Request sent. Rishi replies within a working day. (sample)');
+  });
+  function addRow(name, iso) {
+    const due = iso ? new Date(`${iso}T00:00:00Z`) : null;
+    const tr = document.createElement('tr');
+    tr.setAttribute('role', 'row');
+    Object.assign(tr.dataset, { name, owner: 'Anaya Kulkarni', rank: '2', due: iso || '9999-12-31', prog: '0' });
+    tr.innerHTML = `<td role="cell" class="c-proj"><div class="proj" data-skel><span class="av" aria-hidden="true">AK</span><span><b></b><small>New · Anaya Kulkarni</small></span></div></td>
+      <td role="cell" class="c-status" data-label="Status"><span data-skel><span class="ln-badge"><span class="ln-dot"></span>New</span></span></td>
+      <td role="cell" class="c-due" data-label="Due"><span class="due" data-skel>${due ? fmtDate(due, 'day') : 'Not set'}</span></td>
+      <td role="cell" class="c-prog" data-label="Progress"><div class="meter" data-skel><i><b style="--p:0"></b></i><span>0%</span></div></td>`;
+    tr.querySelector('b').textContent = name;
+    body.prepend(tr);
+    swEmpty.checked = false; q.value = '';
+    refreshList();
+  }
+
+  /* ------------------------------------------------------------ first paint */
+  renderAll();
+  refreshList();
+  if ('ResizeObserver' in window) {
+    let raf = 0, lastW = plot.clientWidth;
+    new ResizeObserver(() => {
+      if (plot.clientWidth === lastW) return;
+      lastW = plot.clientWidth;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(drawChart);
+    }).observe(plot);
+  }
+  document.fonts?.ready.then(() => { if (plot.clientWidth) drawChart(); });
+})();
+</script>
+</body>
+</html>
